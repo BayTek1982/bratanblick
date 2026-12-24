@@ -6,20 +6,18 @@
 <title>Bratan-Blick</title>
 <meta name="claude:search" content="Bratan-Blick ist eine deutsche Handy-Übersicht mit sechs Kacheln: US-Rendite, Dollar-Index, S&P 500, USDT-Dominanz, Bitcoin-Dominanz und Bitcoin. Jede Kachel zeigt Wert, Änderung, einen beweglichen Chart zum Ablesen der Werte und eine Ampel nach der Lesart eines Krypto-Streamers. Darunter steht eine Prüfung, ob diese Regeln in der Vergangenheit besser als Zufall waren. Keine Anlageberatung.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d141b">
+<meta name="theme-color" content="#edf0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d141b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Aufbau: eine Spalte fürs Handy, oben Hinweis und Summe, dann sechs nummerierte Kacheln, dann die Prüfung. */
 :root{
   --grund:#edf0f3; --flaeche:#ffffff; --tinte:#15212c; --leise:#566472; --linie:#d3dae1;
   --akzent:#0d5fae; --gut:#16803f; --neutral:#8a5a00; --schlecht:#bf2c27;
   --gut-bg:#e2f3e8; --neutral-bg:#f6ecd4; --schlecht-bg:#fae3e1;
-  --schrift:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --titel:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --titel:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -51,8 +49,23 @@ p{margin:0}
 .karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;padding:16px}
 .summe{display:flex;flex-direction:column;gap:10px}
 .summe .gross{font-family:var(--titel);font-size:30px;font-weight:800;line-height:1.1}
-.punkte{display:flex;gap:8px;flex-wrap:wrap}
-.punkt{flex:1 1 0;min-width:40px;border-radius:9px;padding:6px 2px;text-align:center;font-weight:700;font-size:16px;text-decoration:none}
+.liste{display:flex;flex-direction:column}
+.reihe{display:grid;grid-template-columns:20px 1fr auto 34px;gap:10px;align-items:center;min-height:48px;padding:6px 0;border-top:1px solid var(--linie);color:var(--tinte);text-decoration:none}
+.reihe .n{color:var(--leise);font-weight:700}
+.reihe .w{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.reihe small{display:block;font-size:15px;font-weight:400;color:var(--leise)}
+.licht{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px}
+.knopf{font:inherit;font-size:16px;font-weight:600;color:var(--akzent);background:none;border:1px solid var(--linie);border-radius:999px;padding:8px 16px;min-height:44px;align-self:flex-start;cursor:pointer;margin-top:6px}
+.knopf:focus-visible,summary:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.alt{color:var(--neutral);font-weight:600}
+summary{cursor:pointer;font-family:var(--titel);font-size:20px;font-weight:600;min-height:32px}
+.oben,.unten{display:flex;flex-direction:column;gap:12px}
+.neben .oben,.neben .unten{gap:6px}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;color:var(--leise);font-size:15px;padding:0 6px 6px 0}
+td{border-top:1px solid var(--linie);padding:8px 6px 8px 0;vertical-align:top;line-height:1.3}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap;padding-right:0;padding-left:8px}
+td small{display:block;color:var(--leise);font-size:14px}
 .gut{color:var(--gut)} .neutral{color:var(--neutral)} .schlecht{color:var(--schlecht)}
 .bg-gut{background:var(--gut-bg);color:var(--gut)}
 .bg-neutral{background:var(--neutral-bg);color:var(--neutral)}
@@ -71,7 +84,7 @@ svg.chart{display:block;width:100%;height:auto}
 .echt.an{height:280px;touch-action:pan-y}
 .ablese{font-size:16px;font-variant-numeric:tabular-nums;min-height:2.9em}
 .knoepfe{display:flex;gap:8px;flex-wrap:wrap}
-.knoepfe button{font:inherit;font-size:16px;font-weight:600;color:var(--tinte);background:var(--grund);border:1px solid var(--linie);border-radius:999px;padding:6px 14px;cursor:pointer}
+.knoepfe button{min-height:40px;font:inherit;font-size:16px;font-weight:600;color:var(--tinte);background:var(--grund);border:1px solid var(--linie);border-radius:999px;padding:6px 14px;cursor:pointer}
 .knoepfe button[aria-pressed="true"]{background:var(--akzent);border-color:var(--akzent);color:var(--flaeche)}
 .knoepfe button:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
 .legende{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:15px;color:var(--leise)}
@@ -81,11 +94,6 @@ svg.chart{display:block;width:100%;height:auto}
 .neben{border-top:1px solid var(--linie);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .neben .wert{font-size:26px}
 .regeln ul{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
-.pruef{display:flex;flex-direction:column;gap:10px}
-.fall{border-top:1px solid var(--linie);padding-top:10px;display:flex;flex-direction:column;gap:6px}
-.fall .regel{font-weight:700}
-.fenster{display:flex;flex-direction:column;gap:6px;font-size:17px;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:15px;font-weight:700;white-space:nowrap}
 a{color:var(--akzent)}
 a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
 .quellen ul{margin:6px 0 0;padding-left:22px}
@@ -97,33 +105,33 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     <h1>Bratan-Blick</h1>
     <p class="leise">Die sechs Charts aus seiner Grundanalyse, in seiner Reihenfolge.</p>
     <p class="leise" id="stand"></p>
+    <button type="button" class="knopf" id="neu" hidden>Neu laden</button>
   </header>
 
   <section class="hinweis" aria-label="Wichtiger Hinweis">
     <strong>Keine Empfehlung, keine Anlageberatung.</strong>
-    Diese Seite zeigt nur, wie der Streamer BitcoinBratan diese Charts liest. Die Ampeln sind kein Kauf- oder Verkaufssignal. Weiter unten steht, wie selten seine Regeln in der Vergangenheit besser waren als Zufall.
+    Die Ampeln zeigen nur, wie der Streamer BitcoinBratan die Charts liest. Sie sind kein Kauf- oder Verkaufssignal. <a href="#pruefung">Im Test waren seine Regeln kaum besser als Zufall.</a>
   </section>
 
   <section class="karte summe" id="summe"></section>
   <div id="kacheln" style="display:flex;flex-direction:column;gap:18px"></div>
 
-  <section class="karte regeln">
-    <h3>So entsteht die Ampel</h3>
+  <details class="karte regeln">
+    <summary>So entsteht die Ampel</summary>
     <ul id="regeln"></ul>
-  </section>
+  </details>
 
-  <h2>Stimmt die Regel überhaupt?</h2>
-  <section class="karte" id="pruef-text"></section>
-  <div id="pruefung" style="display:flex;flex-direction:column;gap:18px"></div>
-  <section class="karte" id="ehrlich"></section>
+  <h2 id="pruefung">Stimmt die Regel überhaupt?</h2>
+  <section class="karte" id="ergebnis"></section>
+  <details class="karte" id="ehrlich"></details>
 
-  <section class="karte quellen">
-    <h3>Woher die Zahlen kommen</h3>
+  <details class="karte quellen">
+    <summary>Woher die Zahlen kommen</summary>
     <ul id="quellen"></ul>
-  </section>
+  </details>
 </main>
 
-<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-stKllnUqA9AD0gsKCuUtf5XlqAW7PwIgDagoNsTWkjkBmJ/GZ/uHTgEBxdLV2VSK" crossorigin="anonymous"></script>
 <script id="daten" type="application/json">__DATEN__</script>
 <script>
 (function(){
@@ -161,10 +169,11 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
       +'</svg>';
   }
   function chartBlock(k){
+    var lang=(new Date(k.punkte[k.punkte.length-1][0])-new Date(k.punkte[0][0]))/864e5>400;
     return '<div class="knoepfe" id="b-'+k.id+'" hidden>'
       +'<button type="button" data-t="92" aria-pressed="true">3 Monate</button>'
-      +'<button type="button" data-t="366" aria-pressed="false">1 Jahr</button>'
-      +'<button type="button" data-t="0" aria-pressed="false">Alles</button></div>'
+      +(lang?'<button type="button" data-t="366" aria-pressed="false">1 Jahr</button>':'')
+      +'<button type="button" data-t="0" aria-pressed="false">'+(lang?'2 Jahre':'1 Jahr')+'</button></div>'
       +'<p class="ablese" id="a-'+k.id+'" hidden></p>'
       +'<div class="echt" id="c-'+k.id+'">'+chart(k)+'</div>'
       +'<div class="legende"><span>'+(k.punkte[0].length>3?'Tageskerzen (grün: Tag im Plus, rot: im Minus)':'<i></i>Wert')+'</span><span><i class="d"></i>Durchschnitt '+D.sma+' Tage</span></div>';
@@ -190,13 +199,13 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     return '';
   }
   function echt(k){
-    var box=el('c-'+k.id), ab=el('a-'+k.id), kn=el('b-'+k.id), P=k.punkte, n=P.length-1;
+    var box=el('c-'+k.id), ab=el('a-'+k.id), kn=el('b-'+k.id), P=k.punkte;
     if(!window.LightweightCharts||!box) return;
     var kerzen=P[0].length>3, st=k.stellen;
     function f(v){return de(v,st)+k.einheit;}
     box.innerHTML=''; box.classList.add('an'); ab.hidden=false; kn.hidden=false;
     var chart=LightweightCharts.createChart(box,{autoSize:true,
-      layout:{fontFamily:'Figtree, system-ui, sans-serif',fontSize:13},
+      layout:{fontFamily:'system-ui, sans-serif',fontSize:13},
       handleScroll:{vertTouchDrag:false,mouseWheel:false},handleScale:{mouseWheel:false},
       timeScale:{rightOffset:2,fixLeftEdge:true,fixRightEdge:false},
       localization:{locale:'de-DE',dateFormat:'dd.MM.yyyy',priceFormatter:function(v){return de(v,st);}}});
@@ -205,7 +214,7 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     var schnitt=chart.addLineSeries({lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
     haupt.setData(P.map(function(p){return kerzen?{time:p[0],open:p[3],high:p[4],low:p[5],close:p[1]}:{time:p[0],value:p[1]};}));
     schnitt.setData(P.filter(function(p){return p[2]!=null;}).map(function(p){return {time:p[0],value:p[2]};}));
-    var c={chart:chart,haupt:haupt,schnitt:schnitt,kerzen:kerzen}; CHARTS.push(c); faerben(c);
+    var c={id:k.id,chart:chart,haupt:haupt,schnitt:schnitt,kerzen:kerzen}; CHARTS.push(c); faerben(c);
     function zeige(t,h,s){
       var txt='<b>'+tagText(t)+':</b> '+f(kerzen?h.close:h.value);
       if(kerzen) txt+=' · Hoch '+f(h.high)+' · Tief '+f(h.low);
@@ -213,14 +222,27 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
       ab.innerHTML=txt;
     }
     function letzter(){
-      var p=P[n]; zeige(p[0],kerzen?{close:p[1],high:p[4],low:p[5]}:{value:p[1]},p[2]!=null?{value:p[2]}:null);
+      var p=P[P.length-1]; zeige(p[0],kerzen?{close:p[1],high:p[4],low:p[5]}:{value:p[1]},p[2]!=null?{value:p[2]}:null);
     }
     letzter();
     chart.subscribeCrosshairMove(function(m){
       var h=m.time&&m.seriesData?m.seriesData.get(haupt):null;
       if(h) zeige(m.time,h,m.seriesData.get(schnitt)); else letzter();
     });
+    // Am Handy: Antippen zeigt die Werte des Tages (ohne langes Drücken).
+    chart.subscribeClick(function(m){
+      var h=m.time&&m.seriesData?m.seriesData.get(haupt):null;
+      if(h){chart.setCrosshairPosition(kerzen?h.close:h.value,m.time,haupt); zeige(m.time,h,m.seriesData.get(schnitt));}
+    });
+    // Nach dem Live-Abruf nur den letzten Tag ergänzen; Ausschnitt und Zoom bleiben.
+    c.nachtragen=function(){
+      var p=P[P.length-1];
+      haupt.update(kerzen?{time:p[0],open:p[3],high:p[4],low:p[5],close:p[1]}:{time:p[0],value:p[1]});
+      if(p[2]!=null) schnitt.update({time:p[0],value:p[2]});
+      letzter();
+    };
     function bereich(tage){
+      var n=P.length-1;
       if(!tage){chart.timeScale().fitContent();return;}
       var bis=new Date(P[n][0]), von=new Date(bis.getTime()-tage*864e5).toISOString().slice(0,10);
       if(von<P[0][0]) von=P[0][0];
@@ -233,23 +255,31 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
       bereich(+b.dataset.t);
     });
   }
+  function iso(d){return d.toISOString().slice(0,10);}
+  // "gestern" nur, wenn es wirklich gestern war; sonst das Datum (Wochenende, Feiertag).
+  function vergleich(k){
+    var P=k.punkte,n=P.length-1,h=iso(new Date()),g=iso(new Date(Date.now()-864e5));
+    return (P[n][0]===h&&P[n-1][0]===g)?'zu gestern':'zum '+datum(P[n-1][0]);
+  }
   function aender(k){
-    return '<div class="aender"><span>zu gestern <b>'+pfeil(k.d1r)+' '+k.d1+'</b></span>'
+    return '<div class="aender"><span>'+vergleich(k)+' <b>'+pfeil(k.d1r)+' '+k.d1+'</b></span>'
          + '<span>zur Vorwoche <b>'+pfeil(k.d7r)+' '+k.d7+'</b></span></div>';
   }
-  function kachel(k){
-    var h='<section class="karte kachel r-'+k.ampel+'" id="chart-'+k.nr+'">'
-      +'<div class="zeile1"><span class="nr">'+k.nr+'</span><div><h3>'+k.titel+'</h3><p class="leise">'+k.unter+'</p></div></div>'
+  function oben(k,neben){
+    if(neben) return '<h3>'+k.titel+'</h3><div class="wert">'+k.wert+'</div>'+aender(k);
+    return '<div class="zeile1"><span class="nr">'+k.nr+'</span><div><h3>'+k.titel+'</h3><p class="leise">'+k.unter+'</p></div></div>'
       +'<span class="ampel bg-'+k.ampel+'">'+ZEICHEN[k.ampel]+' '+k.ampel_text+'</span>'
-      +'<div class="wert">'+k.wert+'</div>'+aender(k)
-      +chartBlock(k)
       +'<p class="satz">'+k.satz+'</p>'
-      +'<p class="leise">Wert liegt '+k.ueber+' dem Durchschnitt ('+k.schnitt+'). '+k.stand+(k.geschaetzt?'. Verlauf geschätzt, heutiger Wert echt.':'.')+'</p>';
-    if(k.neben){var n=k.neben;
-      h+='<div class="neben"><h3>'+n.titel+'</h3><div class="wert">'+n.wert+'</div>'+aender(n)+chartBlock(n)
-        +'<p><b class="'+n.ampel+'">'+ZEICHEN[n.ampel]+' '+n.trend+'</b> · '+n.satz+'</p></div>';
-    }
-    return h+'</section>';
+      +'<div class="wert">'+k.wert+'</div>'+aender(k);
+  }
+  function unten(k,neben){
+    if(neben) return '<p><b class="'+k.ampel+'">'+ZEICHEN[k.ampel]+' '+k.trend+'</b> · '+k.satz+'</p>';
+    return '<p class="leise">Wert liegt '+k.ueber+' dem Durchschnitt ('+k.schnitt+'). '+k.stand+(k.geschaetzt?'. Verlauf geschätzt, heutiger Wert echt.':'.')+'</p>';
+  }
+  function kachel(k){
+    function teil(x,neben){return '<div class="oben" id="o-'+x.id+'">'+oben(x,neben)+'</div>'+chartBlock(x)+'<div class="unten" id="u-'+x.id+'">'+unten(x,neben)+'</div>';}
+    return '<section class="karte kachel r-'+k.ampel+'" id="chart-'+k.nr+'">'+teil(k,false)
+      +(k.neben?'<div class="neben">'+teil(k.neben,true)+'</div>':'')+'</section>';
   }
 
   var alle=[]; D.kacheln.forEach(function(k){alle.push(k); if(k.neben) alle.push(k.neben);});
@@ -272,20 +302,33 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     k.satz=k.saetze[String(r)];
     k.schnitt=de(s,k.stellen)+k.einheit; k.ueber=w>s?'über':'unter';
   }
-  function zeichne(){
-    CHARTS.forEach(function(c){c.chart.remove();}); CHARTS=[];
+  // Kopf und Übersicht
+  var EIGENE=/(^|\.)kompassapps\.de$|^localhost$/.test(location.hostname);
+  function uebersicht(){
     var S={rot:0,gelb:0,gruen:0};
     D.kacheln.forEach(function(k){S[k.ampel==='schlecht'?'rot':k.ampel==='gut'?'gruen':'gelb']++;});
-    el('stand').textContent='Daten abgerufen am '+D.stand+'.'
-      +(liveZeit?' Krypto-Werte (Charts 4 bis 6) live von '+liveZeit+' Uhr.':' Die Seite zeigt diesen Stand.')
-      +(window.LightweightCharts?' Charts: mit Maus oder Finger darüberfahren zeigt die Werte, seitlich ziehen verschiebt, mit zwei Fingern vergrößern.':'');
+    var stunden=D.stand_ms?(Date.now()-D.stand_ms)/36e5:0;
+    el('stand').innerHTML='US-Charts (1 bis 3): Stand '+D.stand+'.<br>Krypto (4 bis 6): '+(liveZeit?'live von '+liveZeit+' Uhr.':'Stand '+D.stand+'.')
+      +(stunden>12?'<br><span class="alt">Achtung: Der letzte Abruf ist '+(stunden<48?Math.round(stunden)+' Stunden':Math.round(stunden/24)+' Tage')+' her.</span>':'');
     el('summe').innerHTML='<div class="gross">'+S.rot+' von 6 Ampeln '+(S.rot===1?'steht':'stehen')+' auf Rot</div>'
-      +'<p>'+S.gruen+' grün, '+S.gelb+' gelb, '+S.rot+' rot. Rot heißt: nach seiner Regel schlecht für Bitcoin (bei Chart 5: schlecht für die anderen Coins).</p>'
-      +'<div class="punkte">'+D.kacheln.map(function(k){
-          return '<a class="punkt bg-'+k.ampel+'" href="#chart-'+k.nr+'" aria-label="Chart '+k.nr+' '+k.titel+': '+k.ampel_text+'">'+k.nr+' '+ZEICHEN[k.ampel]+'</a>';}).join('')+'</div>'
-      +'<p class="leise">'+D.kacheln.map(function(k){return k.nr+' '+k.titel;}).join(' · ')+'</p>';
+      +'<p>'+S.gruen+' grün, '+S.gelb+' gelb, '+S.rot+' rot. Rot heißt: nach seiner Regel schlecht für Bitcoin (bei 5: für die anderen Coins).</p>'
+      +'<div class="liste">'+D.kacheln.map(function(k){
+          return '<a class="reihe" href="#chart-'+k.nr+'"><span class="n">'+k.nr+'</span><span>'+k.titel+'<small>'+k.trend+'</small></span>'
+            +'<span class="w">'+k.wert+'<small>'+k.d7+'</small></span>'
+            +'<span class="licht bg-'+k.ampel+'" role="img" aria-label="'+k.ampel_text+'">'+ZEICHEN[k.ampel]+'</span></a>';}).join('')+'</div>'
+      +'<p class="leise">Kleine Zahl: Änderung in einer Woche. Antippen springt zum Chart.</p>'
+      +(window.LightweightCharts?'<p class="leise">In den Charts: antippen zeigt die Werte des Tages, seitlich ziehen verschiebt, zwei Finger vergrößern.</p>':'');
+  }
+  function zeichne(){
+    uebersicht();
     el('kacheln').innerHTML=D.kacheln.map(kachel).join('');
     alle.forEach(echt);
+  }
+  function auffrischen(k){
+    var neben=!k.nr, c=CHARTS.filter(function(x){return x.id===k.id;})[0];
+    el('o-'+k.id).innerHTML=oben(k,neben); el('u-'+k.id).innerHTML=unten(k,neben);
+    if(!neben) el('chart-'+k.nr).className='karte kachel r-'+k.ampel;
+    if(c) c.nachtragen(); else if(!window.LightweightCharts) el('c-'+k.id).innerHTML=chart(k);
   }
 
   // Krypto-Werte beim Öffnen frisch holen (CoinGecko). Klappt das nicht, bleibt der eingebettete Stand.
@@ -313,9 +356,9 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
       var etwas=false;
       alle.forEach(function(k){
         if(!(k.id in neu)||!setze(k,neu[k.id],heute)) return;
-        berechne(k); k.stand='Live-Wert von '+zeit+' Uhr'; etwas=true;
+        berechne(k); k.stand='Live-Wert von '+zeit+' Uhr'; liveZeit=zeit; auffrischen(k); etwas=true;
       });
-      if(etwas){liveZeit=zeit; zeichne();}
+      if(etwas) uebersicht();
     }).catch(function(){});
   }
   // Selbstprüfung: Die Rechnung der Seite muss dieselben Texte liefern wie das Skript.
@@ -326,10 +369,16 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
   });
   zeichne();
   live();
-  document.addEventListener('visibilitychange',function(){if(!document.hidden) live();});
+  // Zurück in der App: nach über einer Stunde die ganze Seite frisch laden, sonst nur die Krypto-Werte.
+  var geladen=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) return;
+    if(EIGENE&&navigator.onLine!==false&&Date.now()-geladen>36e5) location.reload(); else live();
+  });
+  if(EIGENE){el('neu').hidden=false; el('neu').addEventListener('click',function(){location.reload();});}
   // Als App installierbar (nur auf der eigenen Webseite, nicht im Artefakt).
   try{
-    if('serviceWorker' in navigator && /(^|\.)kompassapps\.de$|^localhost$/.test(location.hostname))
+    if('serviceWorker' in navigator && EIGENE)
       navigator.serviceWorker.register('sw.js').catch(function(){});
   }catch(e){}
   function neuFaerben(){CHARTS.forEach(faerben);}
@@ -344,28 +393,27 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     +'<li><b>Farbe:</b> Steigen von US-Rendite, Dollar-Index und USDT-Dominanz gilt bei ihm als schlecht für Bitcoin, Fallen als gut. Beim S&P 500 und bei Bitcoin selbst ist es umgekehrt. Steigende Bitcoin-Dominanz gilt als schlecht für die anderen Coins.</li>'
     +'<li>Seinen eigenen Indikator (das „Ribbon“, ein Band aus Durchschnittslinien) legt er nicht offen. Der einfache Durchschnitt hier ist ein Ersatz dafür, nicht dasselbe.</li>';
 
-  el('pruef-text').innerHTML='<p>Ich habe für jeden Tag nachgerechnet: Stand der Chart auf „steigt“ oder „fällt“ – lief Bitcoin dann in den folgenden 7 und 30 Tagen so, wie seine Regel sagt?</p>'
-    +'<p style="margin-top:8px"><b>Treffer</b> ist der Anteil der Fälle, in denen die Regel recht hatte. <b>Ohnehin</b> zeigt, wie oft Bitcoin im selben Zeitraum sowieso so lief, ganz ohne Regel. Nur wenn Treffer deutlich über Ohnehin liegt, taugt die Regel etwas.</p>';
-  var zahl={gut:0,neutral:0,schlecht:0};
-  el('pruefung').innerHTML=D.pruefung.map(function(p){
-    return '<section class="karte pruef"><div><h3>'+p.chart+'</h3><p class="leise">'+p.dauer+', '+p.von+' bis '+p.bis+'</p></div>'
-      +p.zeilen.map(function(z){
-        return '<div class="fall"><p class="regel">'+p.chart+' '+z.wenn+' → '+z.dann+'</p><div class="fenster">'
-          +z.fenster.map(function(f){
-            if(!f.n) return '<p>Nach '+f.h+' Tagen: kein Fall</p>';
-            zahl[f.klasse]++;
-            return '<p>Nach '+f.h+' Tagen: <b>'+f.treffer+' %</b> Treffer, ohnehin '+f.ohnehin+' % '
-              +'<span class="chip bg-'+f.klasse+'">'+f.urteil+'</span> <span class="leise">('+f.n+' Fälle)</span></p>';
-          }).join('')+'</div></div>';
-      }).join('')+'</section>';
+  var zahl={gut:0,neutral:0,schlecht:0}, kurz={'S&P 500':'S&P 500','US-Anleihen':'US-Rendite'};
+  var zeilen=D.pruefung.map(function(p){
+    return p.zeilen.map(function(z){
+      return '<tr><td>'+(kurz[p.chart]||p.chart)+' '+z.wenn+'<small>→ '+z.dann+'</small></td>'
+        +z.fenster.map(function(f){
+          if(!f.n) return '<td>–</td>';
+          zahl[f.klasse]++;
+          return '<td><b class="'+(f.klasse==='neutral'?'':f.klasse)+'">'+f.treffer+' %</b><small>sonst '+f.ohnehin+' %</small></td>';
+        }).join('')+'</tr>';
+    }).join('');
   }).join('');
   var G=D.gleicher_tag, ges=zahl.gut+zahl.neutral+zahl.schlecht;
-  el('ehrlich').innerHTML='<h3>Was das heißt</h3>'
-    +'<p style="margin-top:8px"><b>Ergebnis:</b> Von '+ges+' geprüften Fällen war die Regel '+zahl.gut+'-mal besser als Zufall, '+zahl.schlecht+'-mal schlechter und '+zahl.neutral+'-mal nicht vom Zufall zu unterscheiden.</p>'
-    +'<p style="margin-top:8px"><b>„Besser als Zufall“</b> steht nur da, wenn die Trefferquote mindestens 5 Punkte über „ohnehin“ liegt und ein Gegentest mit verschobenen Daten das in weniger als 5 von 100 Fällen zufällig schafft.</p>'
-    +'<p style="margin-top:8px">Bei so vielen Prüfungen landet schon durch reinen Zufall etwa eine in der Spalte „besser“ oder „schlechter“. Ein einzelner Ausreißer beweist also nichts.</p>'
+  el('ergebnis').innerHTML='<p class="satz">In '+zahl.neutral+' von '+ges+' Prüfungen war seine Regel nicht besser und nicht schlechter als Zufall.</p>'
+    +'<p style="margin:8px 0 14px">Besser war sie '+zahl.gut+'-mal (grün), schlechter '+zahl.schlecht+'-mal (rot). '+(zahl.gut+zahl.schlecht<=3?'So wenige Ausreißer entstehen bei '+ges+' Prüfungen schon durch Zufall.':'Ein bis drei Ausreißer wären bei '+ges+' Prüfungen reiner Zufall.')+'</p>'
+    +'<table><thead><tr><th>Wenn … dann …</th><th>nach 7 Tagen</th><th>30 Tagen</th></tr></thead><tbody>'+zeilen+'</tbody></table>'
+    +'<p class="leise" style="margin-top:10px">Große Zahl: so oft hatte die Regel recht. „Sonst“: so oft lief der Kurs ohnehin so, ganz ohne Regel. Nur ein deutlicher Abstand zählt.</p>';
+  el('ehrlich').innerHTML='<summary>Wie gerechnet wurde und was das heißt</summary>'
+    +'<p style="margin-top:8px">Für jeden Tag: Stand der Chart auf „steigt“ oder „fällt“, und lief Bitcoin danach 7 und 30 Tage so, wie seine Regel sagt? US-Rendite, Dollar-Index und S&P 500 über 2 Jahre, die Dominanzen über 1 Jahr.</p>'
+    +'<p style="margin-top:8px"><b>Grün</b> gibt es nur, wenn die Regel mindestens 5 Punkte über „sonst“ liegt und ein Gegentest mit verschobenen Daten das in weniger als 5 von 100 Fällen zufällig schafft. Rot ist das Gegenteil.</p>'
     +'<p style="margin-top:8px"><b>Dominanz und Kurs hängen rechnerisch zusammen.</b> Die USDT-Dominanz ist der Anteil von Tether am ganzen Markt. Fällt Bitcoin, schrumpft der Markt, und der Anteil von Tether steigt von allein. An '+G.btc_faellt_dom_steigt+' % der Tage, an denen Bitcoin fiel, stieg die USDT-Dominanz am selben Tag; an '+G.btc_steigt_dom_faellt+' % der Tage, an denen Bitcoin stieg, fiel sie ('+G.tage+' Tage). Der Chart zeigt also vor allem denselben Kursverlauf noch einmal, nur auf den Kopf gestellt.</p>'
-    +'<p style="margin-top:8px"><b>Gleichzeitig ist keine Vorhersage.</b> Dass beide am selben Tag zusammen laufen, sagt nichts darüber, was morgen passiert. Die Tabelle oben prüft deshalb nur die Tage danach.</p>'
+    +'<p style="margin-top:8px"><b>Gleichzeitig ist keine Vorhersage.</b> Dass beide am selben Tag zusammen laufen, sagt nichts darüber, was morgen passiert. Die Tabelle prüft deshalb nur die Tage danach.</p>'
     +'<p style="margin-top:8px" class="leise">Grenzen: nur ein bis zwei Jahre Daten, also wenige unabhängige Marktphasen. Die Tage überlappen sich. „Andere Coins“ sind hier an Ethereum gemessen. Vergangenheit sagt nichts Sicheres über die Zukunft.</p>';
 
   el('quellen').innerHTML=
