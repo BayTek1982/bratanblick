@@ -54,6 +54,10 @@ p{margin:0}
 .reihe .n{color:var(--leise);font-weight:700}
 .reihe .w{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .reihe small{display:block;font-size:15px;font-weight:400;color:var(--leise)}
+.sprung{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;color:var(--akzent)}
+.sprung b{font-size:19px}
+.sprung small{display:block;font-size:16px;color:var(--leise);margin-top:2px}
+.sprung>span:last-child{font-size:26px;font-weight:700}
 .licht{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px}
 .knopf{font:inherit;font-size:16px;font-weight:600;color:var(--akzent);background:none;border:1px solid var(--linie);border-radius:999px;padding:8px 16px;min-height:44px;align-self:flex-start;cursor:pointer;margin-top:6px}
 .knopf:focus-visible,summary:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
@@ -114,6 +118,10 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
   </section>
 
   <section class="karte summe" id="summe"></section>
+  <a class="karte sprung" href="https://krypto-boss.de/intelligence" target="_blank" rel="noopener">
+    <span><b>Marktdaten bei KryptoBOSS</b><small>Long/Short, Funding (Gebühr für Hebel) und mehr. Fremde Seite, öffnet in neuem Fenster.</small></span>
+    <span aria-hidden="true">↗</span>
+  </a>
   <div id="kacheln" style="display:flex;flex-direction:column;gap:18px"></div>
 
   <details class="karte regeln">
