@@ -1,5 +1,5 @@
 // Bratan-Blick: holt immer zuerst die frische Seite; ohne Netz die zuletzt gesehene.
-const LAGER = 'bratan-blick-2';
+const LAGER = 'bratan-blick-3';
 const BIBLIOTHEK = 'https://unpkg.com/lightweight-charts@';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
