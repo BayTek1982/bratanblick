@@ -89,7 +89,7 @@ def coingecko_cache(name, url, verlauf=False):
     return daten
 
 
-def marktwerte(coin_id, heute, feld="market_caps"):
+def marktwerte(coin_id, heute, feld="market_caps", nur_schluss=False):
     """Marktwert (oder Kurs) je Tag (Tagesschluss, UTC) fuer 365 Tage."""
     d = coingecko_cache(coin_id, "https://api.coingecko.com/api/v3/coins/" + coin_id
                         + "/market_chart?vs_currency=usd&days=365&interval=daily", verlauf=True)
@@ -97,6 +97,8 @@ def marktwerte(coin_id, heute, feld="market_caps"):
     punkte = [p for p in d.get(feld, []) if p[1]]
     for i, (ts, v) in enumerate(punkte):
         zeit = datetime.fromtimestamp(ts / 1000, UTC)
+        if i == len(punkte) - 1 and nur_schluss:
+            break
         if i == len(punkte) - 1:
             # letzter Punkt = jetzt. Kurz nach Mitternacht (UTC) fehlt der Schluss von
             # gestern noch: dann steht der Jetzt-Wert fuer gestern.
@@ -365,14 +367,16 @@ def main():
     # Yahoo liefert den gerade beendeten Tag kurz nach Mitternacht (UTC) manchmal leer:
     # fehlende Tage bei Bitcoin und Ethereum aus CoinGecko ergaenzen.
     for k, cid in (("btc", "bitcoin"), ("eth", "ethereum")):
+        # 1. echte Tagesschluesse aus CoinGecko ergaenzen, 2. fehlt gestern dann immer noch,
+        #    steht der Jetzt-Wert fuer gestern (wie bei den Dominanzen).
+        for t, v in marktwerte(cid, heute, "prices", nur_schluss=True).items():
+            if t not in y[k] and t < heute:
+                y[k][t] = v
         gestern = heute - timedelta(days=1)
         if gestern not in y[k] and heute in y[k]:
             y[k][gestern] = y[k].pop(heute)
             if heute in y[k + "_kerzen"]:
                 y[k + "_kerzen"][gestern] = y[k + "_kerzen"].pop(heute)
-        for t, v in marktwerte(cid, heute, "prices").items():
-            if t not in y[k] and t < heute:
-                y[k][t] = v
         y[k] = dict(sorted(y[k].items()))
     heute = max(mw["bitcoin"])        # letzter Tag der Krypto-Reihen
     summe_jetzt = sum(m.get(heute, 0) for m in mw.values())
