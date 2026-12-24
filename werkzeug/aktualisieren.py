@@ -71,12 +71,18 @@ def yahoo(symbol):
     return dict(sorted(reihe.items())), meta.get("regularMarketTime"), kerzen
 
 
-def coingecko_cache(name, url):
+def coingecko_cache(name, url, verlauf=False):
     datei = ROH / f"cg_{name}.json"
     frisch = (datei.exists() and time.time() - datei.stat().st_mtime < CACHE_STUNDEN * 3600
               and datetime.fromtimestamp(datei.stat().st_mtime, UTC).date() == datetime.now(UTC).date())
     if frisch:
-        return json.loads(datei.read_text(encoding="utf-8"))
+        daten = json.loads(datei.read_text(encoding="utf-8"))
+        # Kurz nach Mitternacht (UTC) fehlt dem Dienst noch der Schlusswert von gestern.
+        # Ein solcher Abruf wird nach 20 Minuten nicht mehr wiederverwendet.
+        mitternacht = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000
+        fehlt = verlauf and not any(p[0] == mitternacht for p in daten.get("market_caps", []))
+        if not (fehlt and time.time() - datei.stat().st_mtime > 1200):
+            return daten
     daten = hole_json(url)
     datei.write_text(json.dumps(daten), encoding="utf-8")
     time.sleep(4)   # oeffentliche Schnittstelle: nur wenige Abrufe je Minute
@@ -86,7 +92,7 @@ def coingecko_cache(name, url):
 def marktwerte(coin_id, heute, feld="market_caps"):
     """Marktwert (oder Kurs) je Tag (Tagesschluss, UTC) fuer 365 Tage."""
     d = coingecko_cache(coin_id, "https://api.coingecko.com/api/v3/coins/" + coin_id
-                        + "/market_chart?vs_currency=usd&days=365&interval=daily")
+                        + "/market_chart?vs_currency=usd&days=365&interval=daily", verlauf=True)
     aus = {}
     punkte = [p for p in d.get(feld, []) if p[1]]
     for i, (ts, v) in enumerate(punkte):
@@ -248,6 +254,8 @@ def kachel(kennung, reihe, stand_text, geschaetzt=False, kerzen=None):
         schwelle=zahl(thr * 100, 1), schnitt=zahl(s, c["stellen"]) + c["einheit"],
         ueber="über" if wert > s else "unter",
         stand=stand_text, geschaetzt=geschaetzt, stellen=c["stellen"],
+        thr=thr, wirkung=c["wirkung"], ziel=c["ziel"], art=c["art"],
+        saetze={str(k): v for k, v in c["satz"].items()},
         einheit=c["einheit"], punkte=punkte)
 
 

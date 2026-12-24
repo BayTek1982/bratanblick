@@ -1,0 +1,39 @@
+name: Daten aktualisieren
+
+# Holt alle 3 Stunden frische Werte und erzeugt index.html neu.
+# Von Hand: auf GitHub unter "Actions" -> "Daten aktualisieren" -> "Run workflow".
+on:
+  schedule:
+    - cron: '40 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['werkzeug/**', '.github/workflows/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aktualisieren
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Europe/Berlin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Werte holen und Seite erzeugen
+        run: python werkzeug/aktualisieren.py
+      - name: Seite speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Daten aktualisiert"
+          git push

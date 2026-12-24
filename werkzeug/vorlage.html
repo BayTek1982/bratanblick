@@ -248,18 +248,81 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     return h+'</section>';
   }
 
-  el('stand').textContent='Daten abgerufen am '+D.stand+'. Die Seite zeigt diesen Stand, sie lädt nicht selbst nach.'
-    +(window.LightweightCharts?' Charts: mit Maus oder Finger darüberfahren zeigt die Werte, seitlich ziehen verschiebt, mit zwei Fingern vergrößern.':'');
-  var S=D.summe;
-  el('summe').innerHTML='<div class="gross">'+S.rot+' von 6 Ampeln '+(S.rot===1?'steht':'stehen')+' auf Rot</div>'
-    +'<p>'+S.gruen+' grün, '+S.gelb+' gelb, '+S.rot+' rot. Rot heißt: nach seiner Regel schlecht für Bitcoin (bei Chart 5: schlecht für die anderen Coins).</p>'
-    +'<div class="punkte">'+D.kacheln.map(function(k){
-        return '<a class="punkt bg-'+k.ampel+'" href="#chart-'+k.nr+'" aria-label="Chart '+k.nr+' '+k.titel+': '+k.ampel_text+'">'+k.nr+' '+ZEICHEN[k.ampel]+'</a>';}).join('')+'</div>'
-    +'<p class="leise">'+D.kacheln.map(function(k){return k.nr+' '+k.titel;}).join(' · ')+'</p>';
-  el('kacheln').innerHTML=D.kacheln.map(kachel).join('');
-
   var alle=[]; D.kacheln.forEach(function(k){alle.push(k); if(k.neben) alle.push(k.neben);});
-  alle.forEach(echt);
+  var liveZeit='';
+
+  // Rechnet Anzeige und Ampel einer Kachel aus ihren Zahlen (gleiche Regel wie werkzeug/aktualisieren.py).
+  function vz(x,st){return (x>0?'+':x<0?'−':'±')+de(Math.abs(x),st);}
+  function berechne(k){
+    var P=k.punkte,n=P.length-1,w=P[n][1],vor=P[n-1][1],s=P[n][2],wo=vor,i;
+    var z=new Date(P[n][0]); z=new Date(z.getTime()-7*864e5).toISOString().slice(0,10);
+    for(i=n;i>=0;i--){ if(P[i][0]<=z){wo=P[i][1];break;} }
+    var a=w/wo-1, r=(a>k.thr&&w>s)?1:(a<-k.thr&&w<s)?-1:0, u=r*k.wirkung;
+    k.wert=de(w,k.stellen)+k.einheit;
+    if(k.art==='punkte'){k.d1=vz(w-vor,2)+' Punkte';k.d7=vz(w-wo,2)+' Punkte';}
+    else{k.d1=vz((w/vor-1)*100,1)+' %';k.d7=vz((w/wo-1)*100,1)+' %';}
+    k.d1r=w>vor?1:w<vor?-1:0; k.d7r=w>wo?1:w<wo?-1:0;
+    k.trend=r>0?'steigt':r<0?'fällt':'seitwärts';
+    k.ampel=u>0?'gut':u<0?'schlecht':'neutral';
+    k.ampel_text=u===0?'neutral':k.ampel+' für '+k.ziel;
+    k.satz=k.saetze[String(r)];
+    k.schnitt=de(s,k.stellen)+k.einheit; k.ueber=w>s?'über':'unter';
+  }
+  function zeichne(){
+    CHARTS.forEach(function(c){c.chart.remove();}); CHARTS=[];
+    var S={rot:0,gelb:0,gruen:0};
+    D.kacheln.forEach(function(k){S[k.ampel==='schlecht'?'rot':k.ampel==='gut'?'gruen':'gelb']++;});
+    el('stand').textContent='Daten abgerufen am '+D.stand+'.'
+      +(liveZeit?' Krypto-Werte (Charts 4 bis 6) live von '+liveZeit+' Uhr.':' Die Seite zeigt diesen Stand.')
+      +(window.LightweightCharts?' Charts: mit Maus oder Finger darüberfahren zeigt die Werte, seitlich ziehen verschiebt, mit zwei Fingern vergrößern.':'');
+    el('summe').innerHTML='<div class="gross">'+S.rot+' von 6 Ampeln '+(S.rot===1?'steht':'stehen')+' auf Rot</div>'
+      +'<p>'+S.gruen+' grün, '+S.gelb+' gelb, '+S.rot+' rot. Rot heißt: nach seiner Regel schlecht für Bitcoin (bei Chart 5: schlecht für die anderen Coins).</p>'
+      +'<div class="punkte">'+D.kacheln.map(function(k){
+          return '<a class="punkt bg-'+k.ampel+'" href="#chart-'+k.nr+'" aria-label="Chart '+k.nr+' '+k.titel+': '+k.ampel_text+'">'+k.nr+' '+ZEICHEN[k.ampel]+'</a>';}).join('')+'</div>'
+      +'<p class="leise">'+D.kacheln.map(function(k){return k.nr+' '+k.titel;}).join(' · ')+'</p>';
+    el('kacheln').innerHTML=D.kacheln.map(kachel).join('');
+    alle.forEach(echt);
+  }
+
+  // Krypto-Werte beim Öffnen frisch holen (CoinGecko). Klappt das nicht, bleibt der eingebettete Stand.
+  function setze(k,v,heute){
+    var P=k.punkte,n=P.length-1,kerzen=P[0].length>3,i,sum=0;
+    if(!(v>0)||Math.abs(v/P[n][1]-1)>0.3) return false;
+    if(P[n][0]>=heute){P[n][1]=v; if(kerzen){P[n][4]=Math.max(P[n][4],v);P[n][5]=Math.min(P[n][5],v);}}
+    else{P.push(kerzen?[heute,v,null,v,v,v]:[heute,v,null]); n++;}
+    for(i=n-D.sma+1;i<=n;i++) sum+=P[i][1];
+    P[n][2]=sum/D.sma;
+    return true;
+  }
+  var letzterAbruf=0;
+  function live(){
+    if(!window.fetch||Date.now()-letzterAbruf<120000) return;
+    letzterAbruf=Date.now();
+    function hole(u){return fetch(u).then(function(r){if(!r.ok) throw new Error(r.status);return r.json();});}
+    Promise.all([hole('https://api.coingecko.com/api/v3/global'),
+                 hole('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd')])
+    .then(function(r){
+      var m=r[0].data.market_cap_percentage, jetzt=new Date();
+      var neu={usdt:m.usdt,usdc:m.usdc,btcd:m.btc,btc:r[1].bitcoin.usd,eth:r[1].ethereum.usd};
+      var heute=jetzt.toISOString().slice(0,10);
+      var zeit=jetzt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+      var etwas=false;
+      alle.forEach(function(k){
+        if(!(k.id in neu)||!setze(k,neu[k.id],heute)) return;
+        berechne(k); k.stand='Live-Wert von '+zeit+' Uhr'; etwas=true;
+      });
+      if(etwas){liveZeit=zeit; zeichne();}
+    }).catch(function(){});
+  }
+  // Selbstprüfung: Die Rechnung der Seite muss dieselben Texte liefern wie das Skript.
+  alle.forEach(function(k){
+    var alt={}, f=['wert','d1','d7','trend','ampel','ampel_text','satz','schnitt','ueber'];
+    f.forEach(function(x){alt[x]=k[x];}); berechne(k);
+    f.forEach(function(x){if(alt[x]!==k[x]) console.warn('Abweichung',k.id,x,alt[x],k[x]);});
+  });
+  zeichne();
+  live();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) live();});
   function neuFaerben(){CHARTS.forEach(faerben);}
   if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change',neuFaerben);
   new MutationObserver(neuFaerben).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
