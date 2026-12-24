@@ -25,7 +25,7 @@ ROH = ORDNER / "daten" / "roh"
 ROH.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (bratan-blick)", "Accept": "application/json"}
 ANZAHL_COINS = 30          # so viele der groessten Coins bilden den geschaetzten Gesamtmarkt
-CACHE_STUNDEN = 6          # CoinGecko-Verlauf so lange wiederverwenden
+CACHE_STUNDEN = 24         # CoinGecko-Verlauf bis Tagesende (UTC) wiederverwenden
 TAGE_CHART = 90
 SMA = 20
 UTC = timezone.utc
@@ -40,7 +40,7 @@ def hole_json(url, versuche=6):
             with urllib.request.urlopen(req, timeout=40) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code == 429 and n < versuche - 1:
+            if (e.code == 429 or e.code >= 500) and n < versuche - 1:
                 print(f"   (Dienst bremst, warte {warte} s)")
                 time.sleep(warte)
                 warte = min(warte + 20, 90)
@@ -364,8 +364,9 @@ def main():
     time.sleep(3)
 
     print(f"3/4 CoinGecko: Marktwerte der {ANZAHL_COINS} größten Coins (kann einige Minuten dauern)")
-    liste = coingecko_cache("liste", "https://api.coingecko.com/api/v3/coins/markets"
-                            "?vs_currency=usd&order=market_cap_desc&per_page=%d&page=1" % ANZAHL_COINS)
+    liste = hole_json("https://api.coingecko.com/api/v3/coins/markets"
+                      "?vs_currency=usd&order=market_cap_desc&per_page=%d&page=1" % ANZAHL_COINS)
+    time.sleep(3)
     ids = [c["id"] for c in liste]
     for pflicht in ("bitcoin", "tether", "usd-coin"):
         if pflicht not in ids:
@@ -374,6 +375,12 @@ def main():
     for i, cid in enumerate(ids, 1):
         mw[cid] = marktwerte(cid, heute)
         print(f"   {i}/{len(ids)} {cid}")
+    # Der Verlauf kann einige Stunden alt sein: letzten Punkt durch den frischen Marktwert
+    # ersetzen. Sonst passt er nicht zum Gesamtmarkt von jetzt und der Verlauf verschiebt sich.
+    frisch = {c["id"]: c["market_cap"] for c in liste if c.get("market_cap")}
+    for cid, reihe in mw.items():
+        if cid in frisch and reihe:
+            reihe[max(reihe)] = float(frisch[cid])
     # Yahoo liefert den gerade beendeten Tag kurz nach Mitternacht (UTC) manchmal leer:
     # fehlende Tage bei Bitcoin und Ethereum aus CoinGecko ergaenzen.
     for k, cid in (("btc", "bitcoin"), ("eth", "ethereum")):
@@ -444,6 +451,7 @@ def main():
 
     daten = dict(
         stand=jetzt.strftime("%d.%m.%Y, %H:%M") + " Uhr",
+        stand_ms=int(jetzt.timestamp() * 1000),
         kacheln=kacheln,
         summe=dict(rot=rot, gelb=gelb, gruen=gruen),
         pruefung=pruefung,

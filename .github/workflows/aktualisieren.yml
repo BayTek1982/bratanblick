@@ -1,10 +1,11 @@
 name: Daten aktualisieren
 
-# Holt alle 3 Stunden frische Werte und erzeugt index.html neu.
+# Holt stuendlich frische Werte und erzeugt index.html neu. GitHub laesst geplante Laeufe
+# oft aus oder startet sie spaeter; darum stuendlich, damit alle paar Stunden einer klappt.
 # Von Hand: auf GitHub unter "Actions" -> "Daten aktualisieren" -> "Run workflow".
 on:
   schedule:
-    - cron: '40 */3 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,9 +26,17 @@ jobs:
       TZ: Europe/Berlin
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main      # immer der neueste Stand, auch wenn der Lauf warten musste
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      # Kurs-Verlauf des Tages aufheben: nur der erste Lauf am Tag dauert lange.
+      - uses: actions/cache@v4
+        with:
+          path: daten/roh
+          key: verlauf-${{ github.run_id }}
+          restore-keys: verlauf-
       - name: Werte holen und Seite erzeugen
         run: python werkzeug/aktualisieren.py
       - name: Seite speichern
@@ -36,4 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
           git diff --cached --quiet || git commit -m "Daten aktualisiert"
+          git pull --rebase -q
           git push
