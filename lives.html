@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seine Lives erklärt · Bratan-Blick</title>
+<meta name="description" content="Was BitcoinBratan in seinen Livestreams sagt, einfach erklärt. Keine Anlageberatung.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Farben wie auf der Hauptseite. Feste Leiste oben, eine Lesespalte, breite Tabellen rollen im eigenen Kasten. */
+:root{
+  --grund:#edf0f3; --flaeche:#ffffff; --tinte:#15212c; --leise:#566472; --linie:#d3dae1;
+  --akzent:#0d5fae; --kopf:#dfe8f1; --gut:#16803f; --neutral:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --grund:#0d141b; --flaeche:#16202a; --tinte:#e9eef3; --leise:#9aa8b6; --linie:#2b3846;
+    --akzent:#74b6ff; --kopf:#1f2d3b; --gut:#56c986; --neutral:#e6b84a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--grund);border-bottom:1px solid var(--linie)}
+.reihe{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);text-decoration:none;font-weight:600;font-size:16px}
+nav a[aria-current]{background:var(--akzent);border-color:var(--akzent);color:var(--grund)}
+main,footer{max-width:760px;margin:0 auto;padding:8px 16px 32px}
+section[hidden]{display:none}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:27px;margin:20px 0 10px}
+h2{font-size:22px;margin:30px 0 10px;color:var(--akzent)}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px;display:grid;gap:6px}
+hr{border:0;border-top:1px solid var(--linie);margin:26px 0}
+a{color:var(--akzent);overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.hinweis{font-size:16px;color:var(--leise);border-left:3px solid var(--neutral);padding:2px 0 2px 12px;margin:14px 0 0}
+.tabelle{overflow-x:auto;margin:14px 0;border:1px solid var(--linie);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;min-width:100%;background:var(--flaeche);font-size:16px;line-height:1.4}
+th,td{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:8px 10px;text-align:left;vertical-align:top;min-width:92px}
+tr>:last-child{border-right:0}
+tbody tr:last-child>*{border-bottom:0}
+thead th{background:var(--kopf);white-space:nowrap}
+tbody th{font-weight:600;min-width:120px;max-width:150px;background:var(--flaeche)}
+tr>:first-child{position:sticky;left:0;z-index:1}
+td.m{text-align:center;font-weight:700;min-width:60px}
+td.ja{color:var(--gut)}
+td.halb,td.nein{color:var(--leise)}
+footer{color:var(--leise);font-size:16px}
+</style>
+</head>
+<body>
+<nav aria-label="Ansichten"><div class="reihe"><a href="./">← Charts</a><a href="#uebersicht">Übersicht</a><a href="#live-23-12">23.12.</a><a href="#live-22-12">22.12.</a><a href="#live-21-12">21.12.</a><a href="#live-20-12-wolf">Wolf 20.12.</a><a href="#live-19-12">19.12.</a><a href="#live-17-12">17.12.</a><a href="#live-16-12">16.12.</a><a href="#live-15-12">15.12.</a><a href="#live-14-12">14.12.</a><a href="#live-11-12">11.12.</a><a href="#live-22-11">22.11.</a></div></nav>
+<main>
+<p class="hinweis">Hier steht, was der Streamer BitcoinBratan sagt und wie es gemeint ist. Das ist keine Anlageberatung und kein Kauf- oder Verkaufssignal. Die Texte hat eine KI aus den automatischen YouTube-Untertiteln geschrieben. Zahlen und Zitate können falsch sein; maßgeblich ist das jeweilige Video.</p>
+<section id="uebersicht">
+<h1>Bratan-Lives – Vergleich und Statistik</h1>
+<p>Stand: 24.12.2026, zehn Lives ausgewertet. Bei jedem neuen Live wird diese Datei ergänzt.<br>Grundlage sind die automatischen Untertitel; die Charts selbst habe ich nicht gesehen.</p>
+<div class="tabelle"><table><thead><tr><th>Datum</th><th>Tag</th><th>Titel (gekürzt)</th><th>Datei</th></tr></thead><tbody><tr><th>22.11.2026</th><td>So</td><td>Bitcoin vor der Explosion?</td><td><a href="#live-22-11">22.11.</a></td></tr><tr><th>11.12.2026</th><td>Fr</td><td>Alle haben Angst, die Wale kaufen</td><td><a href="#live-11-12">11.12.</a></td></tr><tr><th>14.12.2026</th><td>Mo</td><td>Bitcoin billiger als sein Strom</td><td><a href="#live-14-12">14.12.</a></td></tr><tr><th>15.12.2026</th><td>Di</td><td>Bitcoin-Short – wann schließe ich?</td><td><a href="#live-15-12">15.12.</a></td></tr><tr><th>16.12.2026</th><td>Mi</td><td>Ich schließe meine Shorts</td><td><a href="#live-16-12">16.12.</a></td></tr><tr><th>17.12.2026</th><td>Do</td><td>Bitcoin Ausbruch – Long oder Falle?</td><td><a href="#live-17-12">17.12.</a></td></tr><tr><th>19.12.2026</th><td>Sa</td><td>Bitcoin Fakeout – echt oder Falle?</td><td><a href="#live-19-12">19.12.</a></td></tr><tr><th>21.12.2026</th><td>Mo</td><td>Bitcoin jetzt doch tiefer?</td><td><a href="#live-21-12">21.12.</a></td></tr><tr><th>22.12.2026</th><td>Di</td><td>Ethereum in Gefahr</td><td><a href="#live-22-12">22.12.</a></td></tr><tr><th>23.12.2026</th><td>Mi</td><td>Bitcoin, ETH &amp; Ondo – entscheiden</td><td><a href="#live-23-12">23.12.</a></td></tr></tbody></table></div>
+<p>Dazu ein Video eines anderen Kanals zum Vergleich: <a href="#live-20-12-wolf">Wolf, 20.12.2026</a> (14 Minuten, mit Prüfung seiner Aussagen, unter anderem zum Dollar). Es zählt in den Tabellen unten nicht mit.</p>
+<hr>
+<h2>1. Kurze Antwort: Macht er jedes Mal dasselbe?</h2>
+<p><strong>Ja, er macht jedes Mal dasselbe.</strong> In allen zehn Lives nennt er dieselben Charts als seine „Grundanalyse“. Am 22.12. sagt er es selbst: Vor jeder Entscheidung braucht er „sechs Bestätigungen“, und das sind genau diese Charts.</p>
+<ol><li>US-Anleihen (der Zins der 10-jährigen US-Staatsanleihe; in den Untertiteln steht oft „US Online“ oder „USline“)</li><li>Dollar-Index (DXY)</li><li>S&amp;P 500 (US-Aktien)</li><li>USDT-Dominanz, dazu USDC-Dominanz (Dollar-Coins)</li><li>Bitcoin-Dominanz</li><li>erst danach Bitcoin, Ethereum und einzelne Coins auf Zuschauerwunsch</li></ol>
+<p>Die ersten drei tauschen manchmal die Plätze. Am Wochenende lässt er sie teilweise weg, weil die Börsen zu sind.</p>
+<p><strong>Die Grundanalyse ist kurz.</strong> Am 11.12. dauerte sie drei Minuten, am 14.12. sieben, am 21. und 22.12. je fünf, am 23.12. wieder drei Minuten, bei Streams von zweieinhalb bis dreieinhalb Stunden. Der Rest sind Zuschauerfragen, einzelne Coins, alte Clips, Werbung und Wiederholungen.</p>
+<p><strong>Sein wichtigster Chart ist die USDT-Dominanz.</strong> An ihr macht er seine Entscheidungen fest, auch das Schließen der Shorts. Das sagt er am 14. und 15.12. ausdrücklich.</p>
+<hr>
+<h2>2. Welche Charts in welchem Live vorkamen</h2>
+<p>✔ = mit Zahl oder klarer Einschätzung besprochen, (✔) = nur erwähnt, – = kam nicht vor</p>
+<div class="tabelle"><table><thead><tr><th>Chart</th><th>22.11.</th><th>11.12.</th><th>14.12.</th><th>15.12.</th><th>16.12.</th><th>17.12.</th><th>19.12.</th><th>21.12.</th><th>22.12.</th><th>23.12.</th><th>von 10</th></tr></thead><tbody><tr><th>US-Anleihen (Rendite)</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td>10</td></tr><tr><th>Dollar-Index (DXY)</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td>10</td></tr><tr><th>S&amp;P 500</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td>10</td></tr><tr><th>USDT-Dominanz</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td>10</td></tr><tr><th>USDC-Dominanz</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m halb">(✔)</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m halb">(✔)</td><td>10</td></tr><tr><th>Bitcoin-Dominanz</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td>10</td></tr><tr><th>Zwangsverkäufe / Liquidationen</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td>10</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td class="m halb">(✔)</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td>10</td></tr><tr><th>Stimmung der YouTuber</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td>7</td></tr><tr><th>Gold</th><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td>7</td></tr><tr><th>Öl</th><td class="m nein">–</td><td class="m nein">–</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td>6</td></tr><tr><th>Nvidia</th><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td>5</td></tr><tr><th>Coin gegen Bitcoin (z. B. ETH/BTC)</th><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m nein">–</td><td class="m nein">–</td><td>5</td></tr><tr><th>Miner-Kosten</th><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m halb">(✔)</td><td>4</td></tr></tbody></table></div>
+<hr>
+<h2>3. Die Zahlen im Verlauf</h2>
+<div class="tabelle"><table><thead><tr><th></th><th>22.11.</th><th>11.12.</th><th>14.12.</th><th>15.12.</th><th>16.12.</th><th>17.12.</th><th>19.12.</th><th>21.12.</th><th>22.12.</th><th>23.12.</th></tr></thead><tbody><tr><th>Bitcoin (ungefähr)</th><td>61.000 $</td><td>46.500 $</td><td>46.300 $</td><td>45.500 $</td><td>44.000 $</td><td>46.000 $</td><td>47.000 $</td><td>44.800 $</td><td>45.000 → 49.300 $</td><td>47.000 $</td></tr><tr><th>USDT-Dominanz</th><td>8,69 %</td><td>9,96–10,2 %</td><td>10,27 %</td><td>10,30–10,35 %</td><td>10,65 %</td><td>Ziele 9,84 / 9,49 %</td><td>9,91 %</td><td>Widerstand 10,35 %</td><td>9,88 → 9,52 %</td><td>9,87–9,94 %</td></tr><tr><th>US-Anleihen</th><td>4,969</td><td>um 4,8</td><td>4,808</td><td>schwach</td><td>über 4,885</td><td>4,969 als Marke</td><td>oberer Rand</td><td>„Kästen funktionieren“</td><td>Mitte, neutral</td><td>5,023–5,042, „vorsichtig bullisch“</td></tr><tr><th>Dollar-Index</th><td>Ziel 104,683</td><td>1 % Luft nach oben</td><td>Ziel 107,3</td><td>Ziel 107,303</td><td>steigt</td><td>106,014</td><td>106,461</td><td>im Ribbon, „keine Kraft“</td><td>im Ribbon, „Millimeter“</td><td>könnte noch einmal steigen</td></tr><tr><th>Angst-Index (0–100)</th><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td>5</td><td>6</td><td class="m nein">–</td><td class="m nein">–</td><td>14</td><td>12</td><td class="m nein">–</td></tr><tr><th>Ausgewertete YouTube-Kanäle</th><td>516</td><td>664</td><td class="m nein">–</td><td>715</td><td>721</td><td class="m nein">–</td><td>723</td><td class="m nein">–</td><td class="m nein">–</td><td>721</td></tr><tr><th>Geld zurückgehalten</th><td>20–25 %</td><td>10–15 %</td><td>15–20 %</td><td>10–15 %</td><td>15–17 %</td><td>15 %</td><td>10–15 %</td><td>10–15 %</td><td>10–15 %</td><td>12–15 %</td></tr><tr><th>Seine Bitcoin-Shorts</th><td>offen</td><td>offen, „kein Grund zu schließen“</td><td>offen, wartet auf Zeichen</td><td>„diese Woche schließe ich“</td><td>geschlossen</td><td>zu</td><td>zu</td><td>zu</td><td>zu, „genug geshortet“</td><td>zu; kleine Shorts auf andere Coins</td></tr><tr><th>Seine Haltung</th><td>neutral</td><td>neutral</td><td>neutral</td><td>„50/50“</td><td>„noch nicht über den Berg“</td><td>neutral, kein neuer Long</td><td>„Boden zu 99 % drin“</td><td>„nichts bestätigt“, tiefer möglich</td><td>„nichts bestätigt“, vom Anstieg überrascht</td><td>kein neuer Long, wartet nicht auf tiefer</td></tr></tbody></table></div>
+<p>Zwischen dem 22.11. und dem 16.12. ist Bitcoin um rund 28 % gefallen. Die USDT-Dominanz ist in derselben Zeit von 8,7 auf 10,65 % gestiegen. Als sie danach unter 10 % fiel, stieg Bitcoin wieder. Das passt zu seiner Regel: Steigt sie, fällt Bitcoin.</p>
+<hr>
+<h2>4. Was er jedes Mal sagt</h2>
+<div class="tabelle"><table><thead><tr><th>Aussage</th><th>22.11.</th><th>11.12.</th><th>14.12.</th><th>15.12.</th><th>16.12.</th><th>17.12.</th><th>19.12.</th><th>21.12.</th><th>22.12.</th><th>23.12.</th></tr></thead><tbody><tr><th>„Seid öfter dabei“ / „schaut den letzten Stream“</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>„Das erkläre ich nicht noch mal“ / Hausaufgabe</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Neutral bleiben</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Coins direkt kaufen, keine Hebelgeschäfte</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Das Gegenteil der Masse und der Influencer tun</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Bei 85.000/86.000 $ waren alle positiv, er nicht</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Nicht auf das Tief warten, in Stufen kaufen</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Long behalten und Short dazusetzen</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td></tr><tr><th>Alter Clip „das habe ich vor Jahren gesagt“</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Werbung Paket</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Werbung Kraken</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Tausch-Geschichte Bitcoin in Ethereum</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td></tr><tr><th>Großes Update / Geschenk angekündigt</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Streams werden bald offline genommen</th><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m nein">–</td></tr><tr><th>„Ich kann den Markt nicht manipulieren“</th><td class="m nein">–</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>Wende in zwei bis drei Wochen</th><td class="m nein">–</td><td class="m halb">(✔)</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m ja">✔</td></tr><tr><th>„Ich bewerbe keine Börse“</th><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td></tr><tr><th>„Ich bin kein Anlageberater“</th><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td></tr><tr><th>Wochenend-Bewegungen zählen nicht</th><td class="m ja">✔</td><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m halb">(✔)</td><td class="m nein">–</td><td class="m nein">–</td></tr><tr><th>Gute Nachricht kommt wohl nächste Woche</th><td class="m ja">✔</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td class="m nein">–</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m ja">✔</td><td class="m halb">(✔)</td></tr></tbody></table></div>
+<p>Zehn Aussagen kommen in allen zehn Lives vor.</p>
+<hr>
+<h2>5. Wo er sich widerspricht oder etwas nicht aufgeht</h2>
+<ul><li><strong>Gute Nachricht „nächste Woche“:</strong> am 22.11. angekündigt. In den vier Wochen danach fiel Bitcoin von 61.000 auf 44.000 $. Am 19.12. kündigt er sie wieder an, am 21.12. noch einmal für „diese Woche“.</li><li><strong>Boden und Bestätigung:</strong> am 14.12. „letzte Woche war das Tief“; am 19.12. „Boden zu 99 % drin“, Entscheidung in 10 bis 14 Tagen; am 21.12. „das war nicht der letzte Docht nach unten“, Bestätigung „in 10 bis 12 Tagen ab heute“. Die Frist rückt mit jedem Stream nach hinten.</li><li><strong>Shorts:</strong> am 22.12. „keine Shorts, ich habe genug geshortet“. Am selben Tag ein kleiner Short im Discord, am 23.12. ein weiterer im Stream (aus Versehen, Hebel 5x).</li><li><strong>Stop-Loss am 23.12.:</strong> vier verschiedene Aussagen in einem Stream, von „ohne Stop, wie bei jeder Position“ bis „ich handle eigentlich mit Stop“. Ondo steht ohne Stop bei minus 93 %.</li><li><strong>USDT-Dominanz:</strong> am 22.12. bei 9,52 % mit Ziel 8,84 %, am 23.12. wieder bei 9,9 %.</li><li><strong>Öl:</strong> am 21.12. „steigt bis 83, tankt diese Woche“, am 23.12. minus 2 % und „bisschen falsch“.</li><li><strong>Ethereum-Nachkauf:</strong> am 21.12. geplant bei 1.071 und 854, am 23.12. abgesagt, weil der Kurs nicht so tief fiel.</li><li><strong>Wochenschluss für die Bestätigung des Tiefs:</strong> rund 60.200 $ (11.12.), 59.700 $ (19.12.), 58.700 $ (23.12.).</li><li><strong>Titel gegen Verlauf:</strong> Am 21.12. hieß der Stream „jetzt doch tiefer?“, am 22.12. „Ethereum in Gefahr“. Am Abend des 22.12. stieg Bitcoin von 45.000 auf 49.300 $. Er sagt selbst: „Hätte nicht gedacht, dass wir so weit hochkommen.“</li><li><strong>Bitcoin-Dominanz:</strong> am 21.12. „Trend gebrochen, eigentlich schon Altcoin-Season“, am 22.12. steigt sie und ist die Gefahr für die anderen Coins.</li><li><strong>Dollar-Index:</strong> am 21.12. „keine Kraft mehr hochzukommen“, am 22.12. zu Beginn „sehr hohe Wahrscheinlichkeit, dass er hochbricht“.</li><li><strong>Gute Nachricht am 22.12.:</strong> Ein Zuschauer meldet eine Nachricht. Er sagt erst „diese Woche ist falsch gesagt“, am Ende wieder „diese Woche“. Welche Nachricht er meint, hat er nie gesagt.</li><li><strong>Anzahl seiner Shorts:</strong> „14 Stück“ und „sieben Stück“ im selben Stream (22.12.).</li><li><strong>„Morgen Ausbruch“:</strong> am 15.12. gesagt („kann falsch liegen“). Am 16.12. stand Bitcoin tiefer.</li><li><strong>Die Longs vom November:</strong> Am 22.11. hat er bei rund 58.000 bis 60.000 $ Longs mit Hebel 2x, 4x, 6x aufgebaut. Am 11. und 15.12. sagt er, er habe Longs im Minus geschlossen und neue eröffnet. Am 21.12. nennt er seinen Bitcoin-Long „den ersten Long seit ein, zwei Jahren“.</li><li><strong>Stop-Loss:</strong> am 21.12. „ich arbeite immer mit Stop-Loss“ und im selben Stream „bei den meisten keine Stop-Loss“. Bei XRP hat er den Stop vergessen und alles verloren.</li><li><strong>„Bitcoin-Maximalist“</strong> (21.12.) mit zehn Longs auf andere Coins.</li><li><strong>Der Tausch Bitcoin in Ethereum:</strong> In Bitcoin gerechnet nennt er 23 %, 28 % und 36 % Gewinn. In Dollar steht derselbe Tausch nach seinen Worten 50.000 $ im Minus (11.12.).</li><li><strong>Größe des Ethereum-Depots:</strong> 21,5 Ethereum (11.12.), 44,8 (14.12.), 21,8 (17.12.).</li><li><strong>Kraken:</strong> In sieben Lives sagt er „ich bewerbe keine Börse“, wirbt aber in allen zehn für Kraken. Am 16.12. erst „ich bekomme kein Geld“, dann „vielleicht 0,2 %“. Am 21.12. „registriert euch über unseren Link“.</li><li><strong>„Keine Hebelgeschäfte“:</strong> Er selbst hat Shorts, Longs mit Hebel 2x bis 6x und einen Roboter mit Hebel 30x.</li><li><strong>Shorts schließen:</strong> am 11.12. „kein einziger Grund“, am 15.12. „diese Woche, so wahr ich hier stehe“, später im selben Stream „vielleicht“. Geschlossen am 16.12.</li><li><strong>Uhrzeit des Schließens:</strong> am 16.12. „19:55 Uhr“, am 17. und 19.12. „19:23 Uhr“.</li><li><strong>Seit wann die Shorts liefen:</strong> „seit Oktober“ (22.11.), „seit Februar“ (11., 16., 17.12.), „seit elf Monaten“ (19.12.).</li><li><strong>Nächstes Rekordhoch:</strong> 3. September 2029 (meistens), 10. September 2029 (15.12.), 3. September bis 24. Oktober 2029 (21.12.). Kurs dazu: 220.000 $ (22.11.), 250.000 $ (14.12.), 150.000 $ (15.12.), 150.000 bis 200.000 $ (21.12.).</li><li><strong>Miner:</strong> „müssten abschalten“ und im selben Stream „haben Reserven“ (14.12.).</li><li><strong>Fibonacci:</strong> am 22.11. sein Werkzeug für Kursziele, am 17.12. „brauche ich nicht“.</li><li><strong>Karten der Zwangsverkäufe:</strong> an fünf Tagen ein Argument, am 16.12. „gut für Content, bringt nicht viel“.</li><li><strong>Gold:</strong> am 16.12. „sieht gut aus“, am 15., 17. und 21.12. „noch nicht bullisch“ bzw. „sieht nicht gut aus“.</li><li><strong>Streams offline:</strong> in sieben Lives angekündigt, alle Videos waren am 22.12. noch abrufbar.</li><li><strong>Wie tief Bitcoin gefallen ist:</strong> 68 % (an vier Tagen), 63 % (19.12.), 67 % und 49 % (21.12.). Bei einem Hoch um 120.000 $ wären 45.000 $ etwa 62 %.</li><li><strong>Erfahrung:</strong> 11 Jahre und 12 Jahre im selben Stream (21.12.).</li></ul>
+<hr>
+<h2>6. Was er selbst zugibt</h2>
+<ul><li>Seine Daten für das Tief (5. Oktober und 9. November) waren falsch; er schlägt die fehlenden 56 Tage jetzt auf das nächste Hoch drauf.</li><li>Der Rückgang war größer als von ihm vorhergesagt (40 % gesagt, 47 % gekommen; 10 % gesagt, 20 % gekommen).</li><li>Trefferquote nach eigener Schätzung etwa 40 %.</li><li>Trading ist sein Hobby. „Ich bin nicht reich. Nicht mehr.“ „Ich hatte nur Glück.“</li><li>Longs wurden im Minus geschlossen. Bei XRP wurde er wegen eines vergessenen Stops zwangsweise geschlossen, „vor kurzem wieder passiert“.</li><li>Ondo hat er zu stark nachgekauft, die Position steht bei minus 93 % und wurde nur durch Glück nicht zwangsweise geschlossen (23.12.).</li><li>„Ich bin nicht der beste Trader“ (23.12.).</li><li>Die Altcoin-Season im letzten Jahr war eine Fehlprognose.</li><li>Beim Dollar-Index hat er sich getäuscht.</li><li>Er hat Bitcoin bei 78.450 $ verkauft, um eine Rechnung zu bezahlen.</li><li>Sein Handels-Roboter ist nach einem Jahr nicht fertig und nimmt zu hohe Hebel.</li><li>46 offene Positionen im November waren „viel zu viel“.</li><li>Früher hat er mit Hebel 25x ohne Stop Geld verloren.</li></ul>
+<hr>
+<h2>7. Seine festen Vorhersagen (zum späteren Nachprüfen)</h2>
+<div class="tabelle"><table><thead><tr><th>Vorhersage</th><th>genannt am</th><th>Stand 24.12.</th></tr></thead><tbody><tr><th>Wochenend-Anstieg am 19./20.12. ist nicht nachhaltig</th><td>19.12.</td><td><strong>eingetroffen:</strong> am 21.12. wieder auf dem Stand vom Freitag</td></tr><tr><th>Gute Nachricht in dieser Woche</th><td>19.12., 21.12., 22.12.</td><td><strong>unklar:</strong> am 22.12. Anstieg auf 49.300 $; er weiß selbst nicht, ob das „die Nachricht“ war</td></tr><tr><th>Wenn der Dollar steigt, 38.500 $ noch in dieser Woche</th><td>21.12.</td><td>bisher nicht eingetreten, Bitcoin stieg</td></tr><tr><th>„Kleiner Push“ in den nächsten 10 bis 12 Tagen (bis etwa 3.1.)</th><td>22.12., 23.12.</td><td>offen</td></tr><tr><th>„Morgen passiert etwas“ (24.12.)</th><td>23.12.</td><td>offen</td></tr><tr><th>Ethereum bis 31.1.2027 bei 2.000 $</th><td>23.12.</td><td>offen (Kurs 1.515 $)</td></tr><tr><th>Große Ankündigung „ab morgen“</th><td>22.12.</td><td><strong>eingetroffen:</strong> am 23.12. ein eigenes Chart-Programm angekündigt, ohne Termin</td></tr><tr><th>Ethereum 2.450 $ in den nächsten Wochen</th><td>22.12.</td><td>offen</td></tr><tr><th>Tief bestätigt in 10 bis 12 Tagen (etwa 31.12. bis 2.1.)</th><td>21.12.</td><td>offen</td></tr><tr><th>Wende nach oben bis etwa Anfang Januar 2027</th><td>14.12., 15.12., 19.12.</td><td>offen</td></tr><tr><th>Bärenmarkt vorbei erst nach Wochenschluss über rund 60.000 $</th><td>11.12., 15.12., 19.12.</td><td>nicht eingetreten, am 21.12. nicht mehr genannt</td></tr><tr><th>„Letzte Woche war das Tief“ (Woche ab 7.12.)</th><td>14.12.</td><td>offen; am 21.12. hält er tiefere Kurse für möglich</td></tr><tr><th>Bitcoin am 1.2.2027 höher als am 21.12. (44.800 $)</th><td>21.12.</td><td>offen</td></tr><tr><th>Bis März 2027 über dem Kurs vom 15.12. (45.500 $)</th><td>15.12.</td><td>offen</td></tr><tr><th>2027 mindestens 85.000 $, vielleicht 100.000 $ zum Jahresende</th><td>15.12., 17.12.</td><td>offen</td></tr><tr><th>Andere Coins steigen stark in 10 bis 14 Tagen</th><td>21.12.</td><td>offen</td></tr><tr><th>„Golden Cross“ im Wochen-Chart steht bevor</th><td>17.12., 19.12.</td><td>offen</td></tr><tr><th>Nächstes Rekordhoch September/Oktober 2029, 150.000 bis 250.000 $</th><td>alle</td><td>offen</td></tr><tr><th>Großer Absturz an allen Märkten 2029/2030</th><td>22.11., 14.12.</td><td>offen</td></tr><tr><th>Ethereum und die meisten Coins 3- bis 6-fach</th><td>alle</td><td>offen</td></tr><tr><th>Aus 30.000 $ im Ethereum-Depot werden 200.000 $ und dann rund eine Million</th><td>11.12., 16.12., 17.12., 19.12., 21.12.</td><td>offen (am 21.12.: 0,69 Bitcoin wert)</td></tr><tr><th>Gute Nachricht in der Woche nach dem 22.11.</th><td>22.11.</td><td>nicht eingetreten</td></tr><tr><th>Ausbruch nach oben am 16.12.</th><td>15.12.</td><td>nicht eingetreten</td></tr></tbody></table></div>
+</section>
+<section id="live-23-12" hidden>
+<h1>Bratan-Live vom 23.12.2026 (Mittwoch)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin, ETH &amp; ONDO – jetzt muss ich mich entscheiden“<br>Video: <a href="https://www.youtube.com/watch?v=WlrjqXgvbVA">https://www.youtube.com/watch?v=WlrjqXgvbVA</a> – Dauer 2:43 Std.<br>Grundlage: die automatischen YouTube-Untertitel, ausgewertet mit KI. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind an vielen Stellen verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<p><strong>Was seit dem Vortag passiert ist:</strong> Den Anstieg vom 22.12. (bis 49.300 $) hat Bitcoin „zur Hälfte wieder abgebaut“. Im Stream lag der Kurs bei 46.800 bis 47.200 $.</p>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>46.800 bis 47.200 $</td><td>„mit Absicht“ nicht analysiert. Marken: 47.713 $ oben, 46.480 $ unten, Tief der Woche etwa 44.000 $. Ziele 48.300 und 57.000 $. Kein neuer Long, aber er sucht auch kein tieferes Tief.</td></tr><tr><th>Ethereum</th><td>1.511 bis 1.521 $</td><td>Marken 1.600, 1.822 („Best Case“), 2.800 $</td></tr><tr><th>Ondo</th><td>kein Kurs genannt</td><td>seine Position steht bei minus 91 bis 93 %, siehe Teil B Punkt 1</td></tr><tr><th>US-Anleihen (Rendite)</th><td>5,023 bis 5,042</td><td>Widerstand gebrochen, „vorsichtig bullisch“. Das ist der höchste Wert in allen zehn Streams.</td></tr><tr><th>Dollar-Index (DXY)</th><td>kein Wert</td><td>Die Abweisung am Widerstand überzeugt ihn nicht. Er könnte noch einmal steigen.</td></tr><tr><th>S&amp;P 500</th><td>kein Wert</td><td>„gefährlich“, wenn das Hoch nicht fällt; könnte Bitcoin mit herunterziehen</td></tr><tr><th>USDT-Dominanz</th><td>9,87 bis 9,94 %</td><td>wieder gestiegen (am Vortag 9,52 %)</td></tr><tr><th>USDC-Dominanz, Bitcoin-Dominanz</th><td>nur erwähnt</td><td>„haben wir gestern analysiert“</td></tr><tr><th>Gold</th><td></td><td>„zu teuer“, für ihn erst ab 3.200 interessant</td></tr><tr><th>Öl</th><td>minus 2 %, Widerstand 81,30</td><td>eher schwach. Am 21.12. hatte er steigende Preise erwartet („bisschen falsch“).</td></tr><tr><th>Stimmung der YouTuber</th><td>721 Kanäle, Wert 53 von 100</td><td>„leicht bullisch“; europäische Kanäle eher negativ</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>kurz 0,0321</td><td>„leicht bullisch“</td></tr><tr><th>Miner</th><td>keine Zahl</td><td>Schürfen ist ein Verlustgeschäft, die Rechenleistung fällt</td></tr></tbody></table></div>
+<p><strong>Die Grundanalyse</strong> dauerte etwa drei Minuten (ab Minute 24): US-Anleihen, Dollar-Index, S&amp;P 500, dann nur der Hinweis auf die Dollar-Coins. Vorher sagte er: „Brauchen wir nicht.“</p>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Zehn Longs mit Hebel 2x. Zwei bis drei leicht im Minus, Ondo bei minus 91 bis 93 %.</li><li>Die ersten Longs hat er „mit leichtem Minus geschlossen“; die jetzigen sind die zweiten.</li><li>Ethereum-Long: plus 453 %.</li><li>Am Vortag ein kleiner Short auf einen Coin (wohl Zcash) im Discord: „läuft nicht gut“.</li><li>Im Stream ein neuer Short (500 $, Hebel 5x, wohl auf den Coin XLM), offenbar aus Versehen: „Ich wollte eigentlich nicht.“ Am Ende „fast ausgestoppt“.</li><li>12 bis 15 % Geld zurückgehalten.</li><li>Der geplante Nachkauf bei Ethereum fällt aus, weil der Kurs nicht so tief gefallen ist.</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>Bitcoin steigt „in den nächsten 11 bis 12 Tagen“. Er weiß nicht mehr genau, was er am Vortag gesagt hat.</li><li>„Ich gehe davon aus, dass morgen etwas passiert.“</li><li>Ethereum bis 31. Januar 2.000 $ „easy“, erst 1.822, dann 2.800 $.</li><li>Bitcoin nächstes Jahr „locker 100.000“.</li><li>Das Tief ist noch nicht bestätigt. Es fehlt ein Wochenschluss über rund 58.700 $.</li><li>„Ab Februar wird's spannend.“</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>„Ich bin nicht der beste Trader.“</li><li>Ondo: nur durch Glück nicht zwangsweise geschlossen.</li><li>Die ersten Longs wurden im Minus geschlossen.</li><li>Der Short vom Vortag läuft schlecht.</li><li>Beim Öl und beim Datum des Rekordhochs lag er falsch.</li></ul>
+<p><strong>Werbung und Ankündigungen</strong></p>
+<ul><li>Die „große Ankündigung“: ein eigenes Chart-Programm mit Orderbuch, Zwangsverkaufs-Karten und Wallet-Verfolgung. Nur für Unterstützer des Kanals, ohne Termin.</li><li>Kostenlose kleine Spiele auf seiner Webseite, die er mehrfach im Stream spielt.</li><li>Kraken, Paket, Intensivkurs ab etwa 10. Januar.</li></ul>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Die Ondo-Position: minus 93 %</h3>
+<p><strong>Stellen:</strong> 0:08:44, 0:30:30 bis 0:31:31, 1:45:00</p>
+<p><strong>Was er sagt:</strong> Er lässt die Position laufen und „beißt in den sauren Apfel“. Kein Nachkauf, kein Stop. Die anderen Positionen tragen den Verlust.</p>
+<p><strong>Was die Zahl bedeutet:</strong></p>
+<ul><li>Minus 93 % heißt: Von dem Geld, das er für diese Position hinterlegt hat, sind 93 % weg.</li><li>Bei Hebel 2x wäre dafür ein Kursrückgang von rund 46 % nötig. Er hat aber nachgekauft und dabei wohl den Hebel erhöht; genau sagt er es nicht.</li><li>Bei minus 100 % schließt die Börse die Position zwangsweise, und das Geld ist ganz weg. Am 21.12. fehlten dazu 0,2 %.</li></ul>
+<p><strong>Warum er hält:</strong> Schließt er jetzt, sind die 93 % sicher verloren. Hält er, kann die Position sich erholen oder die letzten 7 % auch noch verlieren. Viel zu retten ist nicht mehr, deshalb lässt er sie stehen.</p>
+<p><strong>Was daran wichtig ist:</strong> Am 21.12. nannte er den Betrag „nur 1.700 $“. Der Fall zeigt, was ohne Stop passiert. Er selbst sagt in diesem Stream viermal etwas anderes dazu: „ohne Stop, wie bei jeder Position“, „ich handle eigentlich mit Stop“, „Stops von 0,5 bis 1 %“ und „normalerweise nutzen wir den Stop nicht“.</p>
+<h3>2. Was er mit „entscheiden“ meint</h3>
+<p>Der Satz aus dem Titel fällt im Stream nicht. Die drei Entscheidungen sind:</p>
+<ul><li><strong>Ondo:</strong> halten (siehe oben).</li><li><strong>Ethereum:</strong> nicht mehr auf tiefere Kurse zum Nachkaufen warten.</li><li><strong>Bitcoin:</strong> kein neuer Long, aber auch nicht auf 38.000 bis 40.000 $ warten.</li></ul>
+<p>Das Vorschaubild mit „minus 93 %“ hat er nach eigenen Worten absichtlich gewählt, um Kritiker „herauszufiltern“. Es bringt auch Klicks.</p>
+<h3>3. Der „Zauberchart“</h3>
+<p><strong>Stelle:</strong> 0:51:27 bis 0:53:33</p>
+<p><strong>Was er sagt:</strong> Als Hausaufgabe: im langen Bitcoin-Chart alle Halvings, Hochs und Tiefs einzeichnen und die Tage dazwischen zählen. „Ich hoffe, du kommst selber drauf.“</p>
+<p><strong>Auflösung:</strong> Die Abstände waren in den bisherigen Durchläufen ähnlich lang. Daraus liest er seine Daten ab. Der jetzige Bärenmarkt ist nach seiner Zählung 56 Tage länger als üblich und damit der längste bisher. Das ist derselbe Vier-Jahres-Takt, den auch Wolf beschreibt (Datei vom 20.12.).</p>
+<p><strong>Hinweis:</strong> Das Wort „Zauberchart“ fällt auch in anderen Streams. Gemeint ist immer dieser Zyklus-Chart, den er am 15.12. schon einmal als Hausaufgabe aufgegeben hat.</p>
+<h3>4. Kerze über dem „Ribbon“</h3>
+<p><strong>Stelle:</strong> 0:10:48</p>
+<p><strong>Was er sagt:</strong> Schließt eine Kerze über seinem Band, muss der Kurs danach schnell über das letzte Hoch steigen. Sonst gilt das Zeichen nicht.</p>
+<p><strong>Was das bedeutet:</strong> Sein „Ribbon“ ist ein Band aus Durchschnittslinien. Ein Schluss darüber ist für ihn nur der erste Schritt, die Bestätigung ist das neue Hoch. Bei den Dominanz-Charts ist es umgekehrt: Dort ist ein Anstieg schlecht für Bitcoin.</p>
+<h3>5. Warum fallende Kurse die Käufer später antreiben</h3>
+<p><strong>Stellen:</strong> 0:50:23 und 0:57:42</p>
+<p><strong>Was er sagt:</strong> Wer auf 30.000 $ wartet, muss bei steigendem Kurs teurer kaufen und treibt den Kurs damit weiter.</p>
+<p><strong>Was das bedeutet:</strong> Viele halten Geld zurück und warten auf tiefere Kurse. Steigt der Kurs stattdessen, kaufen sie aus Angst, etwas zu verpassen. Diese Käufe verstärken den Anstieg. Sein Gegenmittel ist das Kaufen in sechs Stufen; in seinem Beispiel ergibt das einen Durchschnittspreis von 52.000 $, also über dem heutigen Kurs.</p>
+<h3>6. Die Miner als Stütze</h3>
+<p><strong>Stelle:</strong> 2:10:46</p>
+<p><strong>Was er sagt:</strong> „Das wissen viele nicht.“ Schürfen kostet zurzeit mehr, als es bringt. Große Miner kaufen deshalb selbst Bitcoin, um den Kurs zu stützen.</p>
+<p><strong>Was man wissen muss:</strong> Der erste Teil passt zu seinen Zahlen vom 14.12. (Kosten rund 59.300 $). Dass Miner den Kurs durch eigene Käufe stützen, ist seine Vermutung. Üblicher ist das Gegenteil: Miner in Not verkaufen ihre Bestände, um Rechnungen zu bezahlen.</p>
+<h3>7. Warum er kein Erklärvideo zu seinem Indikator macht</h3>
+<p><strong>Stelle:</strong> 1:19:41 bis 1:20:42</p>
+<p><strong>Was er sagt:</strong> Mit Video würden die Leute nur nachschauen statt lernen. „Learning by doing.“</p>
+<p><strong>Was das bedeutet:</strong> Wer wissen will, wie der Indikator gelesen wird, muss die Streams schauen oder das Paket kaufen. Das hält die Zuschauer im Stream.</p>
+</section>
+<section id="live-22-12" hidden>
+<h1>Bratan-Live vom 22.12.2026 (Dienstag)</h1>
+<p>Titel: „LIVE TRADING: Ethereum in Gefahr – Boden oder nächster Drop?“<br>Video: <a href="https://www.youtube.com/watch?v=pDXA54TzDu0">https://www.youtube.com/watch?v=pDXA54TzDu0</a> – Dauer 3:17 Std.<br>Grundlage: die automatischen YouTube-Untertitel, ausgewertet mit KI. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind an vielen Stellen verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<p><strong>Was an diesem Abend passiert ist:</strong> Bitcoin stieg während des Streams von rund 45.000 auf bis zu 49.300 $ und lag am Ende bei etwa 48.300 bis 48.900 $. Der Titel warnte vor dem Gegenteil.</p>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>Anfang etwa 45.000 $, Hoch 49.300 $</td><td>„Hätte nicht gedacht, dass wir so weit hochkommen.“ Marken oben: 47.713, 48.378, 48.700, etwa 50.150 $. Unten: 40.800, 38.600, 32.500 $.</td></tr><tr><th>Ethereum</th><td>etwa 1.500 bis 1.553 $</td><td>„in Gefahr“, falls Geld aus den anderen Coins zurück in Bitcoin fließt. Marken 1.577, 1.592, 1.672 $. Ziel 2.868 $, „wo ich erst aufstehe“.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>Mitte der Seitwärtsphase</td><td>neutral</td></tr><tr><th>Dollar-Index (DXY)</th><td>in seinem „Ribbon“, es geht um „Millimeter“</td><td>Bleibt er drin, ist „die Puste aus“. Bricht er nach oben: S&amp;P minus 2 %, Bitcoin fällt.</td></tr><tr><th>S&amp;P 500</th><td>kein Wert</td><td>Risiko minus 2 %</td></tr><tr><th>Bitcoin-Dominanz</th><td>über seinem „Ribbon“ geschlossen</td><td>steigt. Das ist die Gefahr für Ethereum und die anderen Coins.</td></tr><tr><th>USDT-Dominanz</th><td>von 9,88 % auf 9,52 % gefallen</td><td>fällt, gut für Bitcoin. Nächste Marke 8,84 %.</td></tr><tr><th>USDC-Dominanz</th><td>nicht gezeigt</td><td>„könnt ihr euch selber anschauen“</td></tr><tr><th>Angst-Index</th><td>12 von 100</td><td></td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>0,006 bis 0,013</td><td>leicht über neutral</td></tr><tr><th>Zwangsverkäufe</th><td>3 bis 8 Mio. $ Shorts in kurzer Zeit</td><td>der Anstieg hat Shorts aus dem Markt gedrückt</td></tr><tr><th>Gekauft wurde vor allem mit Hebel</th><td>65 Mio. $ Hebel gegen 6,6 Mio. $ direkte Käufe</td><td></td></tr><tr><th>Gold, Öl, Nvidia, Miner-Kosten, YouTuber-Stimmung</th><td>nicht gezeigt</td><td></td></tr></tbody></table></div>
+<p><strong>Die Grundanalyse</strong> lief von Minute 14 bis 19, etwa fünf Minuten: US-Anleihen, Dollar-Index, S&amp;P 500, Bitcoin-Dominanz.</p>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Keine Shorts, kein neuer geplant: „Ich habe genug geshortet.“</li><li>Die Longs der letzten zwei bis drei Wochen laufen weiter, meist Hebel 2x.</li><li>Den Coin Inj hat er am Vortag gekauft und mit Verlust verloren. Im Stream eröffnet er ihn neu mit Hebel 4x, offenbar aus Versehen echt („wollte nur zeigen, dass ihr das nicht machen sollt“). Am Ende plus 28 %.</li><li>Ondo ist weiter im Minus. Am Vortag fehlten 0,2 % bis zur Zwangsschließung: „einfach nur Glück“.</li><li>Ethereum mit Hebel: plus 450 bis 556 %.</li><li>Keine Nachkäufe. 10 bis 15 % Geld zurückgehalten; bis Jahresende soll alles investiert sein.</li><li>Gemeinsames Depot: am Vortag 0,69 Bitcoin wert.</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>„In den nächsten 10 bis 12 Tagen sehe ich noch einen kleinen Push.“</li><li>„In zwei Monaten, wenn nicht sogar einem, lachen wir drüber.“</li><li>Ethereum 2.450 $ in den nächsten Wochen.</li><li>Eine Weihnachtsrally auf 100.000 $: „gehe ich nicht davon aus“.</li><li>Schlimmstenfalls noch 5 % unter die Unterstützung.</li><li>Die meisten Coins 5-fach.</li><li>Große Ankündigung „ab morgen“.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>„Ich lag ja auch falsch mit dem Bärenmarkt-Tief.“</li><li>40 % Rückgang vorhergesagt, es wurde mehr.</li><li>Verlust mit Inj am Vortag. „Ich bin schon kaputt mit Futures.“</li><li>Den Anstieg des Abends hat er nicht erwartet.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Kraken (schon in Minute 2), Paket (nur über Bewerbung), Intensivkurs ab Januar, Verlosung, Adventskalender (beendet). Er verlangt 100 Likes, sonst gehe er offline.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Die Stelle bei 2:38</h3>
+<p><strong>Stelle:</strong> 2:38:12 bis 2:39</p>
+<p><strong>Was er sagt:</strong></p>
+<ul><li>Wer bei Kraken über seinen Link angemeldet ist und dort Coins direkt kauft, bekommt im Discord die „Kraken-Rolle“. Hebelgeschäfte zählen nicht.</li><li>„Wir sind mit dem Bärenmarkt im tiefsten Punkt.“</li><li>Das gemeinsame Depot (Einsatz 30.000 bis 35.000 $) war gestern 0,69 Bitcoin wert. Ziel: erst 200.000 $, dann eine Million. In Bitcoin: erst 4 bis 7, später 15.</li><li>Er würde den Stream „gerne offline nehmen“, lässt ihn aber online.</li></ul>
+<p><strong>Was das bedeutet:</strong></p>
+<ul><li>Die „Kraken-Rolle“ ist ein Zugang zu einem Bereich in seinem Discord. Man bekommt ihn nur als Kunde über seinen Link. Daran verdient er nach eigener Aussage mit (16.12.: „vielleicht 0,2 %“). Das ist Werbung.</li><li>Der Weg von 0,69 auf 15 Bitcoin soll über mehrfaches Tauschen laufen: Ethereum steigen lassen, in Bitcoin tauschen, wieder in einen Coin, der stärker steigen soll, und zurück. Jeder Schritt muss dafür klappen. Der Plan ist seit Wochen derselbe, die Zahlen schwanken (15 bis 20 Bitcoin).</li><li>„Tiefster Punkt“ sagt er an einem Abend mit starkem Anstieg. Zwei Stunden vorher sagte er im selben Stream „nichts bestätigt“.</li></ul>
+<h3>2. Direkt davor: Kann man einen Long bis in den Bullenmarkt halten?</h3>
+<p><strong>Stelle:</strong> 2:32 bis 2:34</p>
+<p><strong>Was er sagt:</strong> Nein. Die Funding-Gebühren „fressen die Position auf“. Sie werden alle acht Stunden fällig, an diesem Abend 0,0058 %.</p>
+<p><strong>Was das bedeutet:</strong> 0,0058 % klingt winzig. Dreimal am Tag über ein Jahr sind es aber rund 6 % des Positionswerts, in heißen Phasen ein Vielfaches. Bei Hebel trifft das den eigenen Einsatz entsprechend stärker.</p>
+<p><strong>Sein Weg stattdessen:</strong> Erst kaufen, wenn der Kurs noch einmal mit viel Handel fällt. Dann Long mit 2x, später eine zweite Position mit 4x. Im Anstieg an Widerständen kleine Shorts setzen und dreimal Gewinn nehmen. Er sagt selbst: Dafür braucht man Erfahrung.</p>
+<h3>3. Warum „Ethereum in Gefahr“</h3>
+<p><strong>Stellen:</strong> 0:17 bis 0:18 und 2:44 bis 2:46</p>
+<p><strong>Was er sagt:</strong> Die Bitcoin-Dominanz steigt. Steigt sie, ohne dass Bitcoin selbst steigt, „bluten die Altcoins aus“. Fällt Bitcoin, falle Ethereum um mindestens 10 %. Er rät, Kaufaufträge herauszunehmen.</p>
+<p><strong>Was das bedeutet:</strong> Die Bitcoin-Dominanz ist der Anteil von Bitcoin am ganzen Krypto-Markt. Steigt sie, fließt Geld aus den anderen Coins zu Bitcoin. Dann fallen Ethereum und die kleinen Coins, auch wenn Bitcoin stabil bleibt.</p>
+<p><strong>Was daraus wurde:</strong> An diesem Abend stieg Bitcoin um rund 4.000 $, Ethereum stieg mit. Die Warnung aus dem Titel ist nicht eingetreten. Am 21.12. hatte er noch gesagt, die Bitcoin-Dominanz habe ihren Trend gebrochen und es sei „eigentlich schon Altcoin-Season“; einen Tag später sagt er das Gegenteil.</p>
+<h3>4. Seine „sechs Bestätigungen“</h3>
+<p><strong>Stelle:</strong> 2:19</p>
+<p><strong>Was er sagt:</strong> Vor jeder Entscheidung braucht er sechs Bestätigungen: US-Anleihen, Dollar-Index, S&amp;P 500, Bitcoin, eine weitere (im Untertitel unklar, wohl USDT-Dominanz) und Bitcoin-Dominanz.</p>
+<p><strong>Was das bedeutet:</strong> Das ist dieselbe Liste wie seine Grundanalyse. Hier sagt er zum ersten Mal ausdrücklich, dass er sie als Prüfliste benutzt. Er prüft also immer dasselbe, und zwar mit Absicht.</p>
+<h3>5. Hilfslinien kommen aus dem Kurs</h3>
+<p><strong>Stellen:</strong> 0:31 und 1:24</p>
+<p><strong>Was er sagt:</strong> Alle Indikatoren werden aus dem Kurs berechnet. Deshalb solle man lernen, die Kerzen selbst zu lesen: Hochs, Tiefs und Seitwärtsphasen. Nach zwei Jahren werfe man 90 % der Indikatoren weg.</p>
+<p><strong>Was das bedeutet:</strong> Ein Indikator zeigt nichts, was nicht schon im Kurs steckt, nur anders dargestellt und mit Verzögerung. Gleichzeitig verkauft und verschenkt er einen eigenen Indikator („Ribbon“).</p>
+<h3>6. „Müssen tut gar nichts“</h3>
+<p><strong>Stelle:</strong> 2:06</p>
+<p><strong>Was er sagt:</strong> Der Kurs muss keine Lücke füllen und keinen Boden nach Lehrbuch bilden. Wer das erwartet, ist zu festgelegt.</p>
+<p><strong>Was das bedeutet:</strong> Viele warten darauf, dass der Kurs noch einmal zu einer bestimmten Marke zurückkommt. Das kann passieren, muss aber nicht. Das passt zu seinem „nicht auf das Tief warten“.</p>
+<h3>7. Der bunte Langfrist-Chart („Rainbow-Chart“)</h3>
+<p><strong>Stelle:</strong> 0:46</p>
+<p><strong>Was er sagt:</strong> Nicht ernst nehmen. Die Kurven werden nachträglich so gelegt, dass sie zu den alten Kursen passen.</p>
+<p><strong>Was stimmt:</strong> Das ist richtig. Der „Rainbow-Chart“ ist ein Regenbogen aus Farbbändern über dem Bitcoin-Kurs und wurde mehrfach nachträglich angepasst. Dieselbe Kritik gilt für seine eigenen Zyklus-Daten, die er nach dem verfehlten 5. Oktober um 56 Tage verschoben hat.</p>
+<h3>8. Die „gute Nachricht“</h3>
+<p><strong>Stellen:</strong> 1:10, 1:33, 1:48, 3:08</p>
+<p><strong>Was passiert ist:</strong> Ein Zuschauer meldet während des Anstiegs eine Mitteilung der KI-Firma Anthropic zu Bitcoin und Quantencomputern. Er sagt erst „denke ich nicht, der Anstieg ist zu klein“, dann „diese Woche ist falsch gesagt“, am Ende „ich erwarte eine bullische News diese Woche, ob das die war, weiß ich nicht“.</p>
+<p><strong>Was das bedeutet:</strong> Er hat eine gute Nachricht angekündigt, ohne zu sagen, welche. So passt fast jede Meldung dazu. Ob es diese Mitteilung wirklich gibt und ob sie der Grund für den Anstieg war, habe ich nicht geprüft.</p>
+<h3>9. Verkaufen oder Einsatz herausnehmen?</h3>
+<p><strong>Stelle:</strong> 0:33</p>
+<p><strong>Was er sagt:</strong> Den eigenen Einsatz aus einer Hebel-Position abziehen und nur den Gewinn laufen lassen, macht er „niemals“. Börsen hätten solche Positionen schon geschlossen.</p>
+<p><strong>Was das bedeutet:</strong> Zieht man Geld aus einer Hebel-Position ab, rückt der Kurs näher, bei dem sie zwangsweise geschlossen wird. Ein kleiner Rücksetzer reicht dann, und der Rest ist weg.</p>
+</section>
+<section id="live-21-12" hidden>
+<h1>Bratan-Live vom 21.12.2026 (Montag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin jetzt doch tiefer? Boden oder nächster Drop“<br>Video: <a href="https://www.youtube.com/watch?v=ZYNwSMEncIo">https://www.youtube.com/watch?v=ZYNwSMEncIo</a> – Dauer 3:21 Std.<br>Grundlage: die automatischen YouTube-Untertitel, ausgewertet mit KI. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind an vielen Stellen verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>44.500 bis 45.700 $, am Ende etwa 44.850 $</td><td>„Wir sind auf dem Niveau vom Freitag. Nichts bestätigt, nichts passiert.“ Unten muss 43.000 $ halten, dann 41.500 $ (Tief des Absturzes), 40.000 und 38.500 $. Oben 47.730 $ (nur mit viel Handel), 48.700, 50.000, 57.000 $. „61.000 sehe ich nicht.“</td></tr><tr><th>Ethereum</th><td>Zahlen verstümmelt</td><td>„hält sich gut“. Ziel 6.000 bis 8.000 $, wenn die große Seitwärtsphase endet.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>kein Wert</td><td>seine Kästen „funktionieren sensationell“</td></tr><tr><th>Dollar-Index (DXY)</th><td>in seinem „Ribbon“</td><td>„keine Kraft mehr hochzukommen“. Steigt er doch, „ist die Kacke am Dampfen“: dann vielleicht noch diese Woche 38.500 $.</td></tr><tr><th>S&amp;P-500-Futures</th><td>Widerstand 7.344</td><td>vorher „nicht bullisch“, alles „auf der Waage“</td></tr><tr><th>USDT-Dominanz</th><td>Widerstand 10,34 bis 10,35 %</td><td>Prallt sie dort ab, wäre ein Long ab etwa 43.300 $ möglich.</td></tr><tr><th>USDC-Dominanz</th><td>Mitte der Seitwärtsphase</td><td>Hausaufgabe, siehe Teil B Punkt 2</td></tr><tr><th>Bitcoin-Dominanz</th><td>kein Wert</td><td>Trend gebrochen, „eigentlich schon Altcoin-Season“, Bestätigung fehlt</td></tr><tr><th>Gold</th><td></td><td>„sieht nicht gut aus“, „für mich immer noch teuer“. Bricht das Tief, 3.573.</td></tr><tr><th>Öl</th><td>über 81,3</td><td>steigt bis 83 $. „Wenn ihr tanken wollt, diese Woche.“</td></tr><tr><th>Angst-Index</th><td>etwa 14 (letzte Woche 5)</td><td>„verdoppelt“, für ihn ein gutes Zeichen</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>schwankt um neutral</td><td>„ein phänomenaler Indikator“</td></tr><tr><th>Zwangsverkäufe</th><td>17 bis 36 Mio. $</td><td>ruhiger Tag</td></tr><tr><th>Stimmung der YouTuber, Miner-Kosten, Nvidia</th><td>nicht gezeigt</td><td></td></tr></tbody></table></div>
+<p><strong>Die Grundanalyse</strong> lief von Minute 16 bis 21, also etwa fünf Minuten, in der Reihenfolge US-Anleihen, Dollar-Index, S&amp;P 500, USDC-Dominanz, USDT-Dominanz.</p>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Keine Shorts mehr. Im Stream hat er nichts eröffnet und nichts geschlossen.</li><li>Ein Bitcoin-Long mit Hebel 2x, seit etwa zwei Wochen. „Mein erster Long seit ein, zwei Jahren.“</li><li>Zehn Longs auf andere Coins, vor etwa zwei Wochen eröffnet, je etwa 1 % seines Handelsgeldes. Drei sind im Minus, darunter Atom (etwa minus 30 %) und Ondo.</li><li>Ondo hat er am Vortag stärker nachgekauft als geplant. Er nennt minus 104 bis 109 %, „nur 1.700 $“. (Bei Hebel 2x ist mehr als 100 % Verlust eigentlich nicht möglich; die Zahl ist unklar.)</li><li>Bei den meisten Positionen kein Stop.</li><li>Gemeinsames Depot: gestartet mit 32.000 bis 35.000 $, heute 0,6927 Bitcoin wert.</li><li>10 bis 15 % Geld zurückgehalten.</li><li>Ethereum will er bei 1.071 und 854 nachkaufen, aber nur bis zum 1. Januar 2027. Danach keine direkten Käufe mehr, wegen einer möglichen Steuer von 25 % (siehe Teil B Punkt 6).</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>„In 10 Tagen ist das Bärenmarkt-Tief erreicht und bestätigt“, Entscheidung „nächste oder übernächste Woche Mittwoch“.</li><li>Die gute Nachricht kommt weiterhin „diese Woche“.</li><li>„Glaubt ihr wirklich, dass das der letzte Docht nach unten war? Nein.“ Ein tieferer Kurs ist für ihn möglich, 38.500 $ vielleicht noch diese Woche.</li><li>Bitcoin am 1. Februar 2027 höher als heute: „Ja.“ „Der nächste größere Schritt wird nach oben sein.“</li><li>Die anderen Coins steigen in 10 bis 14 Tagen stark. Ondo mindestens plus 256 %.</li><li>Bitcoin 150.000 bis 200.000 $, Rekordhoch zwischen 3. September und 24. Oktober 2029.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Seine Tief-Daten 5. Oktober und 9. November: „Da lag ich falsch.“</li><li>Ondo zu stark nachgekauft.</li><li>Bei XRP den Stop vergessen und zwangsweise verloren, „vor kurzem wieder passiert“.</li><li>Die Altcoin-Season im letzten Jahr war eine Fehlprognose.</li><li>Er weiß nicht mehr, welche drei Positionen er geplant hatte.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket (mit Bewerbung), Intensivkurs, Kraken („registriert euch über unseren Link“), Indikator im Discord, Geschenke zu Weihnachten, Adventskalender.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Was aus den Aussagen vom Wochenende geworden ist</h3>
+<p><strong>Am 19.12. sagte er:</strong> Der Anstieg am Wochenende ist nicht nachhaltig. Der Boden ist zu 99 % drin. Entscheidung in 10 bis 14 Tagen. Gute Nachricht nächste Woche.</p>
+<p><strong>Am 21.12.:</strong></p>
+<ul><li><strong>Eingetroffen:</strong> Der Wochenend-Anstieg hielt nicht, Bitcoin ist zurück auf dem Stand vom Freitag.</li><li><strong>Abgeschwächt:</strong> Statt „Boden zu 99 % drin“ jetzt „das war nicht der letzte Docht nach unten“. Ein Tief bei 38.500 $ hält er für möglich.</li><li><strong>Verschoben:</strong> Die Bestätigung kommt jetzt „in 10 bis 12 Tagen ab heute“. Die Marke von rund 59.700 $ für die Bestätigung nennt er nicht mehr.</li><li><strong>Offen:</strong> Die gute Nachricht soll weiter in dieser Woche kommen.</li></ul>
+<p><strong>Zur Titelfrage „jetzt doch tiefer?“:</strong> Eine klare Antwort gibt er nicht. Er sagt „nicht zu bärisch sein“ und richtet sich nach dem 4-Stunden-Chart.</p>
+<h3>2. Die Hausaufgabe mit der USDC-Dominanz</h3>
+<p><strong>Stelle:</strong> 0:20:00</p>
+<p><strong>Was er sagt:</strong> Er hat eine mögliche Aufwärtslinie absichtlich nicht eingezeichnet, „damit ihr euch die Mühe macht“.</p>
+<p><strong>Was das bedeutet:</strong> Steigt der Anteil der Dollar-Coins, fließt Geld aus Bitcoin heraus. Er will, dass die Zuschauer selbst sehen, ab wann die USDC-Dominanz steigen könnte, weil das schlecht für Bitcoin wäre.</p>
+<h3>3. Andere Coins nicht im Wochen-Chart anschauen</h3>
+<p><strong>Stelle:</strong> 0:25:13</p>
+<p><strong>Was er sagt:</strong> „Das könnte dich manipulieren.“</p>
+<p><strong>Was das bedeutet:</strong> Die anderen Coins folgen nach seinen Worten zu 80 % Bitcoin. Wer zuerst ihren langfristigen Chart sieht, lässt sich leicht von einem Bild täuschen, das nur Bitcoin nachmacht. Deshalb schaut er zuerst auf Bitcoin.</p>
+<h3>4. Muster im Chart</h3>
+<p><strong>Stelle:</strong> 0:38:46 bis 0:40:55</p>
+<p><strong>Was er sagt:</strong> Viele legen Muster wie „Bärenflagge“ oder „W“ dahin, „wo es passt“. Er sammelt Bestätigung nach Bestätigung und tut sonst nichts.</p>
+<p><strong>Was das bedeutet:</strong> Ein Muster allein ist für ihn kein Grund zu handeln. Er wartet, bis mehrere seiner Charts dasselbe zeigen.</p>
+<h3>5. Wann die „Altcoin-Season“ beginnt</h3>
+<p><strong>Stelle:</strong> 1:08:22 bis 1:11:31</p>
+<p><strong>Was er sagt:</strong> Er erklärt es erst, als genug Zuschauer „1“ in den Chat schreiben. Die Altcoin-Season ist bestätigt, wenn die Bitcoin-Dominanz ihren Trend bricht und unter ihr letztes Tief fällt.</p>
+<p><strong>Was das bedeutet:</strong> „Altcoin-Season“ heißt, die anderen Coins steigen stärker als Bitcoin. Das sieht man daran, dass der Anteil von Bitcoin am ganzen Markt fällt. Ob ein Coin besser läuft als Bitcoin, zeigt der Chart „Coin gegen Bitcoin“ (zum Beispiel Solana/BTC).</p>
+<h3>6. Die mögliche Steuer ab 1. Januar</h3>
+<p><strong>Stelle:</strong> 0:35:39 und 2:12:08</p>
+<p><strong>Was er sagt:</strong> Ab 1. Januar 2027 könnte eine Steuer von 25 % kommen. Deshalb kauft er danach keine Coins mehr direkt.</p>
+<p><strong>Was man wissen muss:</strong> Gemeint ist wohl, dass die steuerfreie Haltefrist von einem Jahr wegfallen und Krypto-Gewinne wie Aktiengewinne mit etwa 25 % besteuert werden könnten. Darüber wird in der Politik gesprochen. Ob und ab wann das gilt, habe ich nicht geprüft; er sagt selbst „könnte“. Vor einer Entscheidung sollte man das bei einem Steuerberater klären.</p>
+<h3>7. Kleiner Hebel als Zeichen von Erfahrung</h3>
+<p><strong>Stelle:</strong> 1:37:16</p>
+<p><strong>Was er sagt:</strong> 1.050 % Gewinn mit Hebel 3x seien schwerer als 636 % mit Hebel 100x.</p>
+<p><strong>Was das bedeutet:</strong> Mit Hebel 3x braucht man eine sehr große Kursbewegung für so viel Gewinn, wird aber selten zwangsweise geschlossen. Mit Hebel 100x reicht eine winzige Bewegung, aber auch eine winzige Gegenbewegung löscht alles aus.</p>
+<h3>8. Short laufen lassen und daraus einen Long bezahlen</h3>
+<p><strong>Stelle:</strong> 1:41:27 und 1:48:56</p>
+<p><strong>Was er sagt:</strong> Teilgewinne aus dem Short nehmen und damit eine „kostenlose“ Gegen-Position eröffnen. Am Ziel im Bullenmarkt Longs schließen und dort einen Short mit Hebel 2x setzen. „Das verstehen viele auf dem Kanal nicht.“ „Ich werde es dieses Jahr nicht noch mal sagen.“</p>
+<p><strong>Was das bedeutet:</strong> Das ist dieselbe Absicherung wie in allen anderen Streams (siehe 19.12., Punkt 7). „Kostenlos“ heißt nur, dass sie aus bereits gemachtem Gewinn bezahlt wird. Verlieren kann man dieses Geld trotzdem.</p>
+<h3>9. Die Hausaufgabe mit dem „Grundpreis“</h3>
+<p><strong>Stelle:</strong> 2:03:45 bis 2:05:54</p>
+<p><strong>Was er sagt:</strong> Die Zuschauer sollen mit einer KI aus den bewegten Bitcoin einen „Grundpreis“ ausrechnen. Mehr verrät er nicht, „viel zu viel Information, könnte euch manipulieren“.</p>
+<p><strong>Was das bedeutet:</strong> Vermutlich meint er einen Durchschnittspreis, zu dem die Bitcoin zuletzt bewegt wurden (siehe 11.12., Punkt 3, der Wert „MVRV“). Liegt der Kurs darunter, sind die Besitzer im Schnitt im Minus.</p>
+<h3>10. Wann Nachkaufen keinen Sinn mehr hat</h3>
+<p><strong>Stelle:</strong> 1:05:11 bis 1:06:14</p>
+<p><strong>Was er sagt:</strong> Er hat den Coin IOTA ganz oben gekauft. An diesem Beispiel zeigt er, dass Nachkaufen nicht mehr hilft, wenn ein Coin zu tief gefallen ist.</p>
+<p><strong>Was das bedeutet:</strong> Ist ein Coin um 90 % oder mehr gefallen, müsste man riesige Beträge nachkaufen, um den Durchschnittspreis spürbar zu senken. Dann ist es besser, den Verlust hinzunehmen, statt weiteres Geld hineinzustecken.</p>
+</section>
+<section id="live-20-12-wolf" hidden>
+<h1>Wolf-Video vom 20.12.2026 (anderer Kanal, kein Live)</h1>
+<p>Titel: „Bitcoin: Schaut euch an WAS ausgerechnet jetzt PASSIERT ist!“<br>Kanal: Wolf (nicht BitcoinBratan)<br>Video: <a href="https://www.youtube.com/watch?v=I6FIx4F39t8">https://www.youtube.com/watch?v=I6FIx4F39t8</a> – Dauer 14 Min.<br>Grundlage: die automatischen YouTube-Untertitel, vollständig gelesen. Die Charts habe ich nicht gesehen. Seine Aussagen habe ich mit Web-Suche und bekannten Kursdaten geprüft; das Ergebnis steht in Teil B.</p>
+<p>Das hier erklärt, <strong>was er sagt und ob es stimmt</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Aussagen</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Marktphase</th><td>„Kapitulation“: Die Leute verkaufen aus Angst mit Verlust und kehren Krypto den Rücken. Er erwartet das Ende des Bärenmarkts.</td></tr><tr><th>Verluste</th><td>Im Dezember seien 1,5 Millionen Bitcoin mit Verlust verkauft worden, so viele wie seit 2011 nicht.</td></tr><tr><th>Zeitungsartikel</th><td>Der Tages-Anzeiger schreibe, Bitcoin sei unzuverlässig, ein Stromfresser und brauche es nicht mehr. Für ihn ein typisches Zeichen für das Tief.</td></tr><tr><th>Dollar</th><td>In jedem „Midterm-Jahr“ (2010, 2014, 2018, 2022, 2026) werde der Dollar stärker, und das sei schlecht für Krypto. In den Bullenjahren werde er schwächer.</td></tr><tr><th>Bitcoin schlimmster Fall</th><td>rund 35.000 $, „eine Drei vorne“</td></tr><tr><th>Bitcoin nächste Monate</th><td>Ausbruch auf 60.000 bis 70.000 $ im ersten Quartal 2027</td></tr><tr><th>Bitcoin in einem Jahr</th><td>80.000 bis 100.000 $</td></tr><tr><th>Seine Strategie</th><td>täglicher Sparplan bis Februar: 70 % Bitcoin, je 10 % Hyperliquid, Solana und BNB. Stopp, sobald Bitcoin über 60.000 $ steigt (vielleicht schon über 50.000 $).</td></tr><tr><th>Werbung</th><td>Bitget (20 € Bonus über seinen Link), Kraken Pro für Hebelgeschäfte</td></tr></tbody></table></div>
+<p><strong>Unterschied zu Bratan:</strong> Wolf handelt nicht kurzfristig und macht keine Shorts. Er kauft jeden Tag einen festen Betrag und richtet sich nach dem Vier-Jahres-Ablauf von Bitcoin.</p>
+<p><strong>Gemeinsam mit Bratan:</strong> Beide sehen das Tief nahe, beide nennen rund 35.000 $ als schlimmsten Fall, beide halten einen starken Dollar für schlecht für Bitcoin, beide werben für Kraken.</p>
+<hr>
+<h2>Teil B – Was stimmt und was nicht</h2>
+<h3>1. „1,5 Millionen Bitcoin mit Verlust verkauft, Rekord seit 2011“</h3>
+<p><strong>Prüfung:</strong> Diese Zahl habe ich nicht gefunden. Gefunden habe ich Rekorde in Dollar, nicht in Bitcoin:</p>
+<ul><li>Am 3. und 4. Dezember 2026 wurden laut Glassnode an einem Tag rund 4 bis 5 Milliarden $ Verlust verbucht, so viel wie nie (alter Rekord Juni 2022: 3,2 Milliarden $).</li><li>Laut CryptoQuant lag der Wochenschnitt bis 9. Dezember bei 5,15 Milliarden $ am Tag, der höchste Wert seit Beginn ihrer Daten 2016.</li></ul>
+<p><strong>Ergebnis:</strong> Die Richtung stimmt, es gab im Dezember einen Rekord an Verlustverkäufen. Seine genaue Zahl und der Vergleich mit 2011 sind nicht belegt; er nennt keine Quelle für seinen Chart.</p>
+<h3>2. Der Zeitungsartikel</h3>
+<p><strong>Prüfung:</strong> Den Artikel gibt es. Der Tages-Anzeiger (Schweiz) schrieb um den 16.12.2026 „Bitcoin-Crash: Hat die Mutter aller Kryptowährungen ausgedient?“. Im Untertitel steht, Bitcoin sei unzuverlässig, ein Stromfresser und womöglich kryptografisch gefährdet.</p>
+<p><strong>Kleiner Fehler:</strong> Am Anfang sagt er „Tagesspiegel“ (Berliner Zeitung), später richtig „Tages-Anzeiger“.</p>
+<p><strong>Den Artikel von 2022</strong> („Anlageprofis fielen auf den Krypto-Heilsbringer herein“) habe ich nicht gefunden. Er ist vermutlich hinter einer Bezahlschranke. Inhaltlich passt er: Im November 2022 ging die Börse FTX von Sam Bankman-Fried pleite, das war kurz vor dem damaligen Tief.</p>
+<p><strong>Was man wissen muss:</strong> Der Gedanke „Wenn die Zeitungen Bitcoin abschreiben, ist das Tief nah“ hat früher oft gepasst. Ein Beweis ist es nicht. Man merkt sich die Fälle, in denen es gepasst hat, und vergisst die anderen.</p>
+<h3>3. „Der Dollar wird in jedem Midterm-Jahr stärker“</h3>
+<p>„Midterm-Jahr“ heißt: das Jahr der Zwischenwahlen in den USA, zwei Jahre nach der Präsidentenwahl.</p>
+<p><strong>Prüfung mit den Jahresschlusswerten des Dollar-Index (gerundet):</strong></p>
+<div class="tabelle"><table><thead><tr><th>Jahr</th><th>Dollar-Index im Jahr</th><th>Bitcoin im Jahr</th></tr></thead><tbody><tr><th>2010 (Midterm)</th><td>etwa +1 %</td><td>gerade erst entstanden</td></tr><tr><th>2014 (Midterm)</th><td>etwa +13 %</td><td>stark gefallen</td></tr><tr><th>2018 (Midterm)</th><td>etwa +4 %</td><td>stark gefallen</td></tr><tr><th>2022 (Midterm)</th><td>etwa +8 %</td><td>stark gefallen</td></tr><tr><th>2026 (Midterm)</th><td>von etwa 98 auf etwa 106, also rund +8 % (Stand Dezember)</td><td>stark gefallen</td></tr></tbody></table></div>
+<p><strong>Das stimmt:</strong> In allen fünf Midterm-Jahren ist der Dollar gestiegen, und in den letzten vier ist Bitcoin gefallen.</p>
+<p><strong>Was er weglässt:</strong> Der Dollar ist auch in vielen anderen Jahren gestiegen, auch in guten Bitcoin-Jahren:</p>
+<ul><li>2015 etwa +9 % und 2016 etwa +4 %: Bitcoin stieg in beiden Jahren.</li><li>2021 etwa +6 %: Bitcoin erreichte ein Rekordhoch.</li><li>2024 etwa +7 %: Bitcoin stieg auf über 100.000 $.</li><li>2025 fiel der Dollar um etwa 9 %, und Bitcoin fiel trotzdem.</li></ul>
+<p><strong>Ergebnis:</strong> Ein steigender Dollar ist oft schlecht für Bitcoin, das sieht auch Bratan so. Die Regel „Midterm-Jahr = starker Dollar = Bitcoin-Tief“ passt aber nur, weil er genau diese Jahre auswählt. In den Bullenjahren ist der Dollar nicht zuverlässig gefallen.</p>
+<h3>4. „Bitcoin bestätigt immer seinen Zyklus“</h3>
+<p><strong>Was er meint:</strong> Bitcoin lief bisher in einem Vier-Jahres-Takt: ein Jahr mit starkem Absturz (2014, 2018, 2022, 2026), danach drei bessere Jahre.</p>
+<p><strong>Was stimmt:</strong> Die Tiefs lagen im Januar 2015, im Dezember 2018 und im November 2022, also jeweils etwa vier Jahre auseinander. 2026 passt bisher ins Muster.</p>
+<p><strong>Was man wissen muss:</strong> Er sagt selbst: „Irgendwann wird der Zyklus brechen.“ Vier Durchläufe sind wenig, um sich darauf zu verlassen.</p>
+<h3>5. 2011 „bei 2 bis 3 $“</h3>
+<p><strong>Prüfung:</strong> Stimmt ungefähr. Bitcoin stieg 2011 bis etwa 31 $ und fiel bis November auf etwa 2 $.</p>
+<h3>6. Die Werbung am Ende</h3>
+<p><strong>Was er sagt:</strong> Bitget habe bis zu zehnmal niedrigere Gebühren (0,25 %), das habe Statista „unabhängig geprüft“. Es gebe eine „Kontogarantie bis 100.000 Euro“ und 20 € Bonus über seinen Link. Für Hebelgeschäfte empfiehlt er Kraken Pro.</p>
+<p><strong>Was man wissen muss:</strong></p>
+<ul><li>Er verdient an jeder Anmeldung über seinen Link. Das ist Werbung, keine neutrale Empfehlung.</li><li>Eine „Garantie bis 100.000 Euro“ gilt bei Banken für Euro-Guthaben. Für Krypto-Coins gilt sie nicht. Was genau gemeint ist, steht nur in den Bedingungen der Börse.</li><li>Die Gebühren und die angebliche Statista-Prüfung habe ich nicht nachgeprüft.</li><li>Er empfiehlt Hebelgeschäfte bei Kraken, obwohl er selbst nur mit Sparplan kauft.</li></ul>
+<hr>
+<h2>Kurz gesagt</h2>
+<p>Die Grundaussagen sind belegt: Im Dezember gab es Rekord-Verlustverkäufe, der Zeitungsartikel existiert, der Dollar ist 2026 gestiegen. Seine genaue Zahl „1,5 Millionen Bitcoin seit 2011“ ist nicht belegt, und die Dollar-Regel ist nur halb richtig. Seine Kursziele sind wie bei Bratan Meinung, keine Tatsache.</p>
+<p><strong>Quellen der Prüfung:</strong></p>
+<ul><li><a href="https://www.tagesanzeiger.ch/bitcoin-crash-warum-die-kryptowaehrung-ausgedient-hat-114174521123">Tages-Anzeiger: Bitcoin-Crash – Hat die Mutter aller Kryptowährungen ausgedient?</a></li><li><a href="https://cryptoslate.com/bitcoin-breaks-below-50000-for-the-first-time-since-2024-after-record-4-billion-capitulation/">CryptoSlate: Rekord von 4 Milliarden $ Verlust an einem Tag</a></li><li><a href="https://www.forexcrunch.com/blog/2026/12/06/bitcoin-record-4-billion-realized-losses-glassnode/">Forexcrunch: Glassnode-Rekord 6.12.2026</a></li><li><a href="https://www.roic.ai/news/bitcoin-realized-losses-hit-record-515b-per-day-as-selloff-deepens-12-15-2026">roic.ai: 5,15 Milliarden $ am Tag laut CryptoQuant</a></li><li><a href="https://news.bitcoin.com/de/crypto-news/bitcoin-steigt-wieder-auf-47-000-dollar-nach-2-wochiger-angstphase">Bitcoin.com: Bitcoin wieder auf 47.000 $</a></li><li>Dollar-Index-Werte der Jahre 2009 bis 2025: aus meinem Wissen, gerundet</li></ul>
+</section>
+<section id="live-19-12" hidden>
+<h1>Bratan-Live vom 19.12.2026 (Samstag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin Fakeout – echte Bewegung oder Falle?“<br>Video: <a href="https://www.youtube.com/watch?v=3TYilx1FU-0">https://www.youtube.com/watch?v=3TYilx1FU-0</a> – Dauer 2:05 Std.<br>Grundlage: die automatischen YouTube-Untertitel. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind in den Untertiteln teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 47.000 $ (46.931 bis 47.260)</td><td>Wochenend-Anstieg „nicht nachhaltig“. Nach oben 47.713 und rund 48.300 $. Nach unten 46.170, dann 43.700 und 42.400 $. Trendziel rund 55.000 $.</td></tr><tr><th>Ethereum</th><td>etwa 1.550 $ (geschätzt)</td><td>sein Einstieg lag bei rund 1.312 $. Nächstes Ziel die blaue Trendlinie (Zahl im Untertitel unklar).</td></tr><tr><th>US-Anleihen (Rendite)</th><td>am oberen Rand der Seitwärtsphase</td><td>Ausbruch nach oben „wahrscheinlicher“. Am Wochenende schaut er ihn kaum an.</td></tr><tr><th>Dollar-Index (DXY)</th><td>106,461</td><td>kurz vor Ausbruch nach oben. Das macht ihm Sorge: noch etwa 8 % Luft.</td></tr><tr><th>S&amp;P 500</th><td>nicht genau genannt</td><td>würde bei starkem Dollar fallen</td></tr><tr><th>USDT-Dominanz</th><td>9,91 %, wichtige Marke 9,64 %</td><td>sein Hauptchart bis Montag</td></tr><tr><th>USDC-Dominanz</th><td>Ziel „noch nicht erreicht“</td><td>weiter beobachten</td></tr><tr><th>Bitcoin-Dominanz</th><td>Reaktion an seinem „Ribbon“</td><td>wichtig für die anderen Coins</td></tr><tr><th>Gold, Öl, Euro/Dollar</th><td>nicht angeschaut</td><td>erst wieder ab Montag</td></tr><tr><th>Stimmung der YouTuber</th><td>723 Kanäle: 49 % neutral, 24 % positiv, 27 % negativ</td><td>Markt unentschlossen</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>schwankt zwischen Plus und Minus</td><td>seine Longs wurden meist bezahlt</td></tr><tr><th>Kosten der Miner</th><td>59.286 $ je Bitcoin</td><td>über dem Kurs, siehe Teil B Punkt 11</td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Shorts vor drei Tagen geschlossen (an einer Stelle sagt er im Scherz oder Widerspruch, sie seien noch offen).</li><li>Longs mit Hebel 2x; Bitcoin-Position seit etwa 2. Dezember. Frühere Longs, die er „dreimal zu sehr“ aufgestockt hatte, hat er geschlossen und neu eröffnet.</li><li>Geplante Nachkäufe bei etwa 38.500 $, im schlimmsten Fall um 30.000 $.</li><li>10 bis 15 % Geld zurückgehalten. Will bis Jahresende alles investiert haben.</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>Entscheidung in 10 bis 14 Tagen, vielleicht eine gute Nachricht nächste Woche.</li><li>Boden zu „99 %“ drin, dritte Bestätigung fehlt (Wochenschluss über rund 59.700 $).</li><li>Rekordhoch war am 6. Oktober 2025 (seine Rechnung), die meisten Coins 5-fach im nächsten Bullenmarkt.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Er hatte 10 % Rückgang erwartet, es wurden 20 %.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket, Intensivkurs für 3.690 €, Kraken, angekündigtes Update der Webseite, Adventskalender.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h2>1. In Bitcoin rechnen statt in Dollar</h2>
+<p><strong>Stellen:</strong> 0:31:40 („Verstehen jetzt viele nicht, weil es einfach zu tief war“), 0:44:20 („ich glaube, du wirst das nicht verstehen“), 0:46:32 („das verstehen ja viele nicht“)</p>
+<p><strong>Was er sagt:</strong> Sein Ziel ist nicht „mehr Dollar“, sondern „mehr Bitcoin“. Dafür tauscht er Bitcoin zeitweise in einen anderen Coin (einen „Swap“), wenn er glaubt, dass dieser Coin stärker läuft als Bitcoin. Später tauscht er zurück und hat dann mehr Bitcoin als vorher.</p>
+<p><strong>Sein Beispiel:</strong></p>
+<ul><li>Am 12.05. hat er 1 Bitcoin (damals rund 100.000 $) in etwa 41,7 Ethereum getauscht.</li><li>Seitdem ist Ethereum <strong>gemessen in Bitcoin</strong> um rund 44 % gestiegen.</li><li>Würde er heute zurücktauschen, bekäme er etwa 1,36 Bitcoin. Also 0,36 Bitcoin „geschenkt“.</li></ul>
+<p><strong>Nachgerechnet:</strong> 41,7 Ethereum × 0,0329 (heutiger Preis von Ethereum in Bitcoin) = rund 1,37 Bitcoin. Seine Rechnung stimmt.</p>
+<p><strong>Was er dabei nicht sagt:</strong> In Dollar sieht es anders aus. 1,36 Bitcoin sind beim Kurs von rund 47.000 $ etwa 64.000 $. Aus 100.000 $ sind also etwa 64.000 $ geworden. Er hat <strong>in Bitcoin gewonnen, in Dollar verloren</strong>. Sein Punkt ist nur: Wer einfach den 1 Bitcoin behalten hätte, hätte jetzt 47.000 $, also noch weniger.</p>
+<p><strong>Der Haken:</strong> Das klappt nur, wenn der andere Coin wirklich besser läuft als Bitcoin. Läuft er schlechter, hat man am Ende weniger Bitcoin.</p>
+<hr>
+<h2>2. Vor dem Kauf den Coin gegen Bitcoin prüfen</h2>
+<p><strong>Stelle:</strong> 1:01:19</p>
+<p><strong>Was er sagt:</strong> Bevor man seinen Lieblingscoin kauft, soll man nicht den Chart „Coin gegen Dollar“ anschauen, sondern „Coin gegen Bitcoin“, zum Beispiel XRP/BTC.</p>
+<p><strong>Was das bedeutet:</strong> Dieser Chart zeigt, ob der Coin stärker oder schwächer ist als Bitcoin. Steigt die Linie, wäre der Coin die bessere Wahl gewesen. Fällt sie, wäre man mit Bitcoin besser gefahren, selbst wenn der Coin in Dollar gestiegen ist.</p>
+<hr>
+<h2>3. Am Hoch in „Dollar-Coins“ parken</h2>
+<p><strong>Stelle:</strong> 0:49:43 („das wirst du glaube ich noch nicht verstehen“)</p>
+<p><strong>Was er sagt:</strong> Man kann nicht nur zwischen Bitcoin und Ethereum tauschen, sondern auch in USDT oder USDC. Das sind Coins, die immer etwa 1 Dollar wert sind (Stablecoins).</p>
+<p><strong>Was das bedeutet:</strong> Glaubt er, dass der Markt oben ist, tauscht er in so einen Dollar-Coin und wartet. Fällt der Markt, kauft er mit denselben Dollar mehr Bitcoin zurück. Er nennt ausdrücklich auch USDC, weil USDT „Probleme bekommen“ könnte, er will also nicht alles bei einem Anbieter haben.</p>
+<hr>
+<h2>4. Steuer: warum ihn die Haltefrist beim Tauschen stört</h2>
+<p><strong>Stelle:</strong> 0:40:05 bis 0:43:19</p>
+<p><strong>Was er sagt:</strong></p>
+<ul><li>In Deutschland sind Gewinne aus Coins steuerfrei, wenn man sie länger als ein Jahr gehalten hat.</li><li>Ein Tausch von Coin zu Coin zählt steuerlich wie ein Verkauf. Tauscht er vor Ablauf des Jahres, zahlt er auf den Gewinn seinen persönlichen Steuersatz (er nennt 40 %).</li><li>Deshalb kann er mit den jetzt gekauften Coins frühestens im Herbst/Winter 2027 steuerfrei tauschen. Kommt sein Wunschkurs früher, steht er vor der Wahl: tauschen und Steuer zahlen, oder warten und die Gelegenheit verpassen.</li><li>Darum fände er eine neue Regel „25 % Steuer, dafür keine Haltefrist“ für sich gar nicht schlecht: Er könnte jederzeit tauschen.</li></ul>
+<p><strong>Wichtig:</strong> Die neue Regel ab 2027 ist seine Vermutung, er sagt selbst „es ist noch nichts entschieden“. Ob es dazu einen Gesetzentwurf gibt, habe ich nicht geprüft.</p>
+<hr>
+<h2>5. „Folge dem Geld“</h2>
+<p><strong>Stelle:</strong> 0:46:32 bis 0:48:37</p>
+<p><strong>Was er sagt:</strong> Kleine Anleger haben Bitcoin bei 83.000 bis 86.000 $ gekauft, dann beim Absturz verkauft und ihr Geld in andere Coins geschoben. Deshalb hätten sich die anderen Coins so gut gehalten. Große Anleger kaufen genau diese billigen Bitcoin jetzt auf.</p>
+<p><strong>Was das bedeutet:</strong> Er liest das aus einem Chart, der zeigt, wie viel Geld in Bitcoin und wie viel in den anderen Coins steckt. Seine Folgerung: kaufen, wenn alle aufgeben. Das ist seine Deutung, beweisen lässt sich das aus dem Stream nicht.</p>
+<hr>
+<h2>6. Gebühren bei Hebel-Positionen (Funding)</h2>
+<p><strong>Stellen:</strong> 0:09:45 bis 0:10:47 und 1:31:42</p>
+<p><strong>Was er sagt:</strong> Wer mit Hebel handelt, zahlt oder bekommt alle paar Stunden (meist alle 8) eine Gebühr, die „Funding“ heißt.</p>
+<p><strong>Wie das funktioniert:</strong></p>
+<ul><li>Wetten mehr Leute auf steigende Kurse, zahlen die „Longs“ (Wette auf steigend) an die „Shorts“ (Wette auf fallend).</li><li>Wetten mehr auf fallende Kurse, ist es umgekehrt.</li><li>Seine Longs laufen seit Anfang Dezember, und bisher hat er meistens Geld bekommen statt gezahlt. Das heißt: Viele wetten gerade auf fallende Kurse.</li></ul>
+<p><strong>Warum das wichtig ist:</strong> Läuft der Kurs monatelang seitwärts, frisst diese Gebühr langsam den Einsatz auf. Reicht der Einsatz nicht mehr, schließt die Börse die Position von selbst. Deshalb sagt er auf die Frage „2x Hebel fünf Monate laufen lassen?“: So einfach geht das nicht.</p>
+<hr>
+<h2>7. Der Short „bezahlt“ den Long (Absichern)</h2>
+<p><strong>Stellen:</strong> 0:53:04 bis 0:54:07 und 1:32:45 bis 1:33:46</p>
+<p><strong>Was er sagt:</strong> Hat er einen Long, der gut im Gewinn ist, und der Kurs kommt an einen starken Widerstand, dann schließt er den Long nicht. Er nimmt einen Teil Gewinn mit und eröffnet zusätzlich einen Short.</p>
+<p><strong>Was das bringt:</strong></p>
+<ul><li>Fällt der Kurs, verdient der Short. Diesen Gewinn steckt er als zusätzlichen Einsatz in den Long. So hält der Long auch lange Durststrecken durch.</li><li>Steigt der Kurs weiter, schließt er den Short wieder und der Long läuft weiter.</li><li>Bei den Gebühren aus Punkt 6 zahlt die eine Seite, die andere bekommt. Das hebt sich ungefähr auf.</li></ul>
+<p><strong>Der Haken:</strong> Solange Long und Short gleichzeitig laufen, heben sich auch Gewinn und Verlust weitgehend auf. Man verdient nur, wenn man den Short zum richtigen Zeitpunkt auf- und wieder zumacht. Er sagt selbst: Einem Neuling würde er das „auf gar keinen Fall“ raten.</p>
+<hr>
+<h2>8. Kleiner Hebel statt großer Hebel</h2>
+<p><strong>Stelle:</strong> 1:28:37 bis 1:30:40</p>
+<p><strong>Was er sagt:</strong> Mit 2x oder 3x Hebel große Gewinne zu machen ist schwerer, aber viel sicherer als mit 40x oder 50x.</p>
+<p><strong>Was das bedeutet:</strong> Bei 2x Hebel muss der Kurs etwa 50 % gegen einen laufen, bis alles weg ist. Bei 50x reichen etwa 2 %. Mit kleinem Hebel überlebt die Position normale Schwankungen. Deshalb kann er bei tieferen Kursen nachkaufen und so seinen Durchschnittspreis senken (er nennt Stufen 2x, 3x bzw. 2x, 4x, 6x), statt rausgeworfen zu werden.</p>
+<hr>
+<h2>9. Die „Liquidationsmauer“</h2>
+<p><strong>Stellen:</strong> 1:20:12 („Das verstehen ja viele nicht“) und 1:48:23 bis 1:49:26</p>
+<p><strong>Was er sagt:</strong> Auf seiner Webseite sieht man, bei welchen Kursen besonders viele Hebel-Positionen zwangsweise geschlossen würden. Knapp unter dem aktuellen Kurs liegen nach seiner Anzeige rund 400 Millionen $, darunter noch mehr.</p>
+<p><strong>Was das bedeutet:</strong> Fällt der Kurs bis dorthin, werden diese Positionen automatisch verkauft. Das drückt den Kurs kurz noch tiefer, es entsteht ein schneller Ausschlag nach unten, der oft gleich wieder aufgeholt wird. Wer seinen Stop (automatischer Verkauf bei Verlust) knapp darunter hat, fliegt dabei raus. Deshalb würde er bei 43.000 $ keinen neuen Long eröffnen.</p>
+<hr>
+<h2>10. „Zu 99 % ist der Boden drin“</h2>
+<p><strong>Stellen:</strong> 1:05:36 bis 1:06:38 und 1:39:02 („das verstehen jetzt viele nicht“)</p>
+<p><strong>Was er sagt:</strong> Sein Indikator braucht drei Bestätigungen, dass der Bärenmarkt (lange Phase fallender Kurse) vorbei ist. Zwei sind da. Die dritte fehlt.</p>
+<p><strong>Die fehlende Bestätigung:</strong> Bitcoin muss im Wochen-Chart über eine bestimmte Marke steigen und dort schließen. Die Zahl ist im Untertitel verstümmelt, vermutlich rund 59.700 $. Das wären vom Stand im Stream etwa 27 % nach oben.</p>
+<p><strong>Was „99 %“ heißt:</strong> Er glaubt, das Tief liegt hinter uns, will es aber erst sagen, wenn diese Marke geschafft ist. Bis dahin hält er Geld zurück für den Fall, dass es noch einmal fällt.</p>
+<hr>
+<h2>11. Die Miner und die Kettenreaktion</h2>
+<p><strong>Stelle:</strong> 1:54:34 bis 1:55:36 („Macht euch mal Gedanken“)</p>
+<p><strong>Was er sagt:</strong> Die Herstellung eines Bitcoin kostet die Miner (Firmen, die Bitcoin mit Rechnern erzeugen) im Schnitt rund 59.300 $. Der Kurs liegt bei rund 47.000 $. Er löst das Rätsel nicht auf.</p>
+<p><strong>Was dahintersteckt:</strong></p>
+<ol><li>Die Miner machen mit jedem Bitcoin Verlust. Es wäre billiger, Bitcoin einfach zu kaufen.</li><li>Die schwächsten Miner schalten ihre Geräte ab.</li><li>Dadurch sinkt die gesamte Rechenleistung im Netz (die „Hashrate“).</li><li>Bitcoin passt etwa alle zwei Wochen automatisch die Schwierigkeit an: Bei weniger Rechenleistung wird das Erzeugen leichter und billiger.</li><li>Die übrigen Miner verdienen wieder und müssen weniger Bitcoin verkaufen, um ihre Kosten zu decken. Der Verkaufsdruck lässt nach.</li></ol>
+<p>In früheren Bärenmärkten lag so eine Phase oft in der Nähe des Tiefs. Darauf spielt er an. Eine Garantie ist das nicht.</p>
+<hr>
+<h2>12. Das Rätsel mit dem „Cross“</h2>
+<p><strong>Stelle:</strong> 1:07:39 bis 1:09:51</p>
+<p><strong>Was er sagt:</strong> Schafft Bitcoin es nach oben, entsteht ein Kreuz im Chart, über das dann alle YouTuber berichten werden. Er lässt offen, welches.</p>
+<p><strong>Was er wohl meint:</strong> Im Chart gibt es zwei Durchschnittslinien, eine schnelle (meist 50 Tage) und eine langsame (meist 200 Tage).</p>
+<ul><li>Fällt die schnelle unter die langsame, heißt das „Death Cross“ und gilt als schlechtes Zeichen. Das ist laut ihm im Tages-Chart schon passiert.</li><li>Steigt die schnelle wieder über die langsame, heißt das „Golden Cross“ und gilt als gutes Zeichen.</li></ul>
+<p>Er meint das Golden Cross im Wochen-Chart. Das sagt er zwei Tage vorher im Stream vom 17.12. selbst (dort ab 0:55:00).</p>
+<hr>
+<h2>13. Oben in Stufen verkaufen</h2>
+<p><strong>Stelle:</strong> 1:17:06 bis 1:18:08</p>
+<p><strong>Was er sagt:</strong> Verkaufen am Hoch ist genauso einfach wie Kaufen am Tief: in Stufen. So wie er jetzt Stück für Stück kauft, verkauft er später Stück für Stück.</p>
+<p><strong>Was das bedeutet:</strong> Als Zeitmesser nimmt er das „Halving“ (alle vier Jahre halbiert sich die Menge neuer Bitcoin) und zählt von dort eine bestimmte Zahl an Tagen. Ab dann beginnt er zu verkaufen. Den höchsten Kurs trifft er so nicht, aber einen guten Durchschnitt. Die genaue Tageszahl nennt er in diesem Stream nicht.</p>
+<hr>
+<h2>14. Warum er auf den Dollar schaut</h2>
+<p><strong>Stelle:</strong> 0:56:07 bis 0:58:17</p>
+<p><strong>Was er sagt:</strong> Wichtiger als jeder Coin-Chart ist für ihn gerade der Dollar-Index (DXY), also wie stark der Dollar gegenüber anderen Währungen ist. Der steht bei 106,46 und kurz vor einem Ausbruch nach oben.</p>
+<p><strong>Was das bedeutet:</strong> Steigt der Dollar stark, fallen meistens Aktien, und Bitcoin fällt oft mit. Er sieht beim Dollar noch etwa 8 % Luft nach oben und beim Aktienindex S&amp;P 500 entsprechend Platz nach unten. Das ist der Grund, warum er trotz seiner Longs nicht „Bullenmarkt“ ruft.</p>
+</section>
+<section id="live-17-12" hidden>
+<h1>Bratan-Live vom 17.12.2026 (Donnerstag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin Ausbruch!! Gehe ich LONG oder ist es eine Falle?“<br>Video: <a href="https://www.youtube.com/watch?v=K60Zme5ZMok">https://www.youtube.com/watch?v=K60Zme5ZMok</a> – Dauer 2:15 Std.<br>Grundlage: die automatischen YouTube-Untertitel. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 46.000 $, Tageshoch etwa 46.400 bis 46.500 $</td><td>„Bullisch bin ich noch gar nicht.“ Wichtig: 47.000 $ nach oben, 45.571 $ nach unten. Bei Trendbruch Ziel rund 55.000 $. Ein schneller Ausschlag bis etwa 39.800 $ sei möglich.</td></tr><tr><th>Ethereum</th><td>etwa 1.500 $ (geschätzt)</td><td>Abwärtstrend noch nicht gültig gebrochen. Große Ziele: 2.868, dann 4.500, dann 6.000 bis 7.000, später 10.000 $.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>über Widerstand ausgebrochen</td><td>„sehr starker Chart“. Die Marke 4,969 beobachtet er seit November. Das letzte Hoch ist noch nicht gebrochen.</td></tr><tr><th>Dollar-Index (DXY)</th><td>um 106</td><td>achtet auf 106,014 (sein „Ribbon“).</td></tr><tr><th>S&amp;P-500-Futures</th><td>Widerstände nach oben gebrochen</td><td>stark, nächstes Ziel 7.260. Deshalb sei er bei Bitcoin nicht negativ.</td></tr><tr><th>USDT-Dominanz</th><td>unterer Rand seines „Ribbon“</td><td>eher fallend. Ziele 9,84 % und 9,49 %. Das wären für Bitcoin „vielleicht 15 %“ nach oben.</td></tr><tr><th>Bitcoin-Dominanz</th><td>bewusst nicht gezeigt</td><td>noch „locker 20 %“ Luft nach unten, dann laufen die anderen Coins besser.</td></tr><tr><th>Gold</th><td>im Abwärtstrend</td><td>„noch nicht bullisch“</td></tr><tr><th>Nvidia</th><td>136 bis 137 $</td><td>kein Short</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>+0,0041, fast neutral</td><td></td></tr><tr><th>Stimmung</th><td>in einem anderen Stream 70 % für Short</td><td>für ihn ein gutes Zeichen</td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Bitcoin-Shorts am Vortag (16.12., 19:23 Uhr) geschlossen. Sie liefen nach seinen Worten seit 5. Februar.</li><li>Longs laufen, Stop steht auf dem Einstiegskurs. „Uns kann erstmal gar nichts passieren.“</li><li>Rund 15 % Geld zurückgehalten.</li><li>Coins direkt gekauft („Spot“): an diesem Tag +9,33 % (rund 2.700 $). Gemeinsames Ethereum-Depot: 21,8 Ethereum, Einsatz 30.000 $.</li><li>Sein Handels-Roboter: eine Position +386 %.</li></ul>
+<p><strong>Termin an diesem Abend</strong><br>Zinsentscheid in Japan, erwartet wird eine Erhöhung auf 1,5 %. Früher habe Bitcoin danach zwischen 2 % verloren und 10 % gewonnen. Er selbst handelt das nicht („zu gefährlich“).</p>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>2027: mindestens 85.000 $, er rechnet sogar damit, dass das alte Rekordhoch 2027 erreicht wird.</li><li>Bald ein „Golden Cross“ im Wochen-Chart (siehe Teil B, Punkt 3).</li><li>Tief bei 25.000 bis 31.600 $ „möglich“, aber darauf solle man nicht warten.</li><li>Nächstes Rekordhoch: 3. September 2029 plus 56 Tage.</li><li>Ethereum-Plan: aus 30.000 $ sollen 200.000 $ werden, dann durch Tauschen rund 15 Bitcoin („knapp eine Million“).</li><li>XRP 3,40 $ im Jahr 2027 „easy möglich“. Die meisten Coins 3- bis 6-fach.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Bitcoin ist stärker gefallen, als er erwartet hatte.</li><li>Sein Datum für das Tief (5. Oktober) lag daneben.</li><li>Seine Diesel-Vorhersage (4 €) war falsch.</li><li>Trading ist sein Hobby, kein Beruf.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Kraken, Paket, Kanalmitgliedschaft (6,99 €), Indikator im Discord. Er kündigt an, die Streams ab jetzt nach dem Ende offline zu nehmen, damit Zuschauer live dabei sind.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Der „Fakeout“: warum ein Ausbruch für ihn noch keiner ist</h3>
+<p><strong>Stellen:</strong> 0:09:06 bis 0:15:22 und 1:28:31 bis 1:29:33</p>
+<p><strong>Was er sagt:</strong> Viele Coins haben eine fallende Linie im Chart (Abwärtstrend). Steigt der Kurs über diese Linie, ist das für ihn noch kein echter Ausbruch.</p>
+<p><strong>Was er meint:</strong></p>
+<ul><li>Ein „Fakeout“ ist ein früherer Fehlausbruch: Der Kurs ist schon einmal kurz über die Linie gestiegen und dann wieder gefallen. Dabei ist ein kleines Hoch entstanden.</li><li>Erst wenn der Kurs über <strong>dieses alte Hoch</strong> steigt, zählt der Ausbruch für ihn.</li><li>Zwischen der Linie und diesem Hoch liegen bei Ethereum etwa 6 %. In dieser Zeit schaut er, ob genug gehandelt wird (Volumen). Fehlt das Volumen, traut er dem Anstieg nicht.</li><li>Sein Kursziel nach einem echten Ausbruch ist immer der Punkt, an dem die Trendlinie zuletzt berührt wurde.</li></ul>
+<p><strong>Antwort auf die Titelfrage:</strong> Er geht nicht neu long. Wer keine Position hat, solle jetzt auch keine eröffnen.</p>
+<h3>2. Long behalten und oben einen Short dazusetzen</h3>
+<p><strong>Stellen:</strong> 0:23:43 bis 0:24:45 und 0:58:09 bis 0:59:11</p>
+<p><strong>Was er sagt:</strong> Kommt der Kurs an sein Ziel und das Volumen passt nicht, schließt er den Long nicht, sondern eröffnet zusätzlich einen Short. Wird der Short mit Verlust beendet, zieht er den Stop des Longs so weit nach, dass der Gewinn dort den Verlust ausgleicht.</p>
+<p><strong>Was das bedeutet:</strong> Das ist dieselbe Absicherung wie in den anderen Streams. Neu ist hier der Teil mit der langen Seitwärtsphase: Nach dem letzten „Golden Cross“ lief Bitcoin 224 Tage seitwärts. In so einer Zeit zahlt ein Long alle 8 Stunden Gebühr. Deshalb nimmt er vorher Gewinn heraus und verdient in der Seitwärtsphase mit kurzen Shorts das Geld für die Gebühren.</p>
+<p>Er sagt selbst dazu: In Seitwärtsphasen „verbrennen sich mehr Leute, als gewinnen“.</p>
+<h3>3. Das „Golden Cross“ (Auflösung des Rätsels vom 19.12.)</h3>
+<p><strong>Stelle:</strong> 0:55:00 bis 0:58:09</p>
+<p><strong>Was er sagt:</strong> Im Wochen-Chart fehlt nicht mehr viel, bis die grüne Linie die blaue von unten nach oben kreuzt. Das heißt „Golden Cross“.</p>
+<p><strong>Was das bedeutet:</strong> Die Linien sind Durchschnittskurse über verschieden lange Zeiträume. Kreuzt die schnellere die langsamere nach oben, gilt das als Zeichen für einen beginnenden Aufwärtstrend. Er warnt aber: Danach kam früher erst ein Anstieg, dann ein Rückfall und eine monatelange Seitwärtsphase.</p>
+<h3>4. Warum er nicht auf 30.000 $ wartet</h3>
+<p><strong>Stelle:</strong> 1:01:14 bis 1:08:37</p>
+<p><strong>Was er sagt:</strong> Andere große Kanäle nennen 30.000 bis 35.000 $ als Ziel. Er hält das für möglich, schaut aber nur auf die nächste Marke (45.571 $).</p>
+<p><strong>Seine Begründung:</strong> Wer auf einen tiefen Kurs wartet, kauft oft gar nicht. Erst will man bei 75.000 kaufen, dann bei 69.000, dann sind die Nachrichten immer noch schlecht und man wartet weiter. Steigt der Kurs dann, kauft man teuer aus Angst, etwas zu verpassen.</p>
+<p><strong>Was er nicht dazusagt:</strong> Wer zwischen 85.000 und 60.000 $ in Stufen gekauft hat, ist bei 46.000 $ deutlich im Minus. Sein Verfahren schützt nicht vor Verlust, es verteilt nur den Einstieg.</p>
+<h3>5. Warum er Kaufaufträgen im Orderbuch nicht traut</h3>
+<p><strong>Stelle:</strong> 2:09:23 bis 2:11:28</p>
+<p><strong>Was er sagt:</strong> Im Orderbuch sieht man, bei welchem Kurs große Kaufaufträge warten, zum Beispiel bei 38.400 $. Viele glauben, der Kurs müsse dorthin fallen.</p>
+<p><strong>Was er meint:</strong> Solche Aufträge kann der Besitzer jederzeit wieder löschen. Große Händler stellen sie manchmal nur hinein, um andere zum Warten oder Verkaufen zu bringen, kaufen selbst weiter oben und nehmen den Auftrag dann weg. Deshalb verlässt er sich nicht darauf und verteilt seine Käufe lieber auf mehrere Kurse.</p>
+<h3>6. Die Angst vor dem „Halving“</h3>
+<p><strong>Stelle:</strong> 0:51:53 bis 0:53:57</p>
+<p><strong>Was er sagt:</strong> Rund um das Halving (alle vier Jahre bekommen die Miner nur noch halb so viele neue Bitcoin) verkaufen unerfahrene Leute, weil sie glauben, ihre eigenen Bitcoin würden halbiert.</p>
+<p><strong>Was stimmt:</strong> Beim Halving passiert mit den eigenen Bitcoin nichts. Nur die Menge neu entstehender Bitcoin halbiert sich. Er erwartet deshalb rund um das nächste Halving eine Seitwärtsphase mit Rückgang.</p>
+<h3>7. Was „Wale“ machen</h3>
+<p><strong>Stellen:</strong> 1:30:35 bis 1:31:38 und 1:34:44 bis 1:36:49</p>
+<p><strong>Was er sagt:</strong> Große Anleger („Wale“) handeln nicht kurzfristig. Sie schieben ihr Geld dorthin, wo es gerade am meisten bringt, und kaufen, wenn die Masse aus Angst verkauft. Laut seinen Daten hätten Wale rund 148.000 Bitcoin gekauft, während Kleinanleger wegen der Nachricht „KI kann Bitcoin knacken“ verkauften.</p>
+<p><strong>Was das bedeutet:</strong> Das ist seine Erklärung für den Absturz und der Grund für sein „Folge dem Geld“. Die Zahl stammt aus Auswertungen der Bitcoin-Datenbank; nachprüfen konnte ich sie nicht.</p>
+<h3>8. Seine Zyklus-Rechnung</h3>
+<p><strong>Stelle:</strong> 0:39:17 bis 0:41:20</p>
+<p><strong>Was er sagt:</strong> Er zählt aus früheren Zyklen Tage ab und kommt so auf Daten für Hoch und Tief. Das Tief hatte er für den 5. Oktober erwartet, es kam später. Die 56 Tage Unterschied schlägt er jetzt einfach auf das nächste Hoch (3. September 2029) drauf.</p>
+<p><strong>Was das bedeutet:</strong> Er passt die Rechnung im Nachhinein an. Die Daten sind also grobe Zeitfenster. Er sagt das auch so: zwei Monate Zeit, um in Stufen zu verkaufen.</p>
+<h3>9. Werkzeuge, die er „nicht braucht“</h3>
+<p><strong>Stelle:</strong> 0:46:43 bis 0:49:50</p>
+<p><strong>Was er sagt:</strong> „Divergenzen“ (Kurs und ein Hilfswert laufen auseinander) und „Fibonacci“ brauche er für seine Strategie nicht.</p>
+<p><strong>Widerspruch:</strong> Am 22.11. hat er erklärt, dass er Ziele über dem Rekordhoch und sein Ziel beim Dollar-Index mit Fibonacci bestimmt.</p>
+</section>
+<section id="live-16-12" hidden>
+<h1>Bratan-Live vom 16.12.2026 (Mittwoch)</h1>
+<p>Titel: „LIVE TRADING: Ich schließe meine Shorts mit +1050% +20TPs“<br>Video: <a href="https://www.youtube.com/watch?v=l9q9ZffASHs">https://www.youtube.com/watch?v=l9q9ZffASHs</a> – Dauer 1:55 Std.<br>Grundlage: die automatischen YouTube-Untertitel. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 44.000 $</td><td>„Über den Berg sind wir noch lange nicht.“ Positiv erst über 50.000 bis 51.000 $. Kaufmarken nach unten: 40.100, 38.000, 35.000, 32.500, 25.500 $.</td></tr><tr><th>Ethereum</th><td>kein Kurs genannt</td><td>Nachkauf-Marke bei etwa 1.200 $ („Double-in“). Seine Position sei 90 % im Gewinn.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>steigt</td><td>muss 4,885 halten, dann „alles in Ordnung“</td></tr><tr><th>Dollar-Index (DXY)</th><td>Trend nach oben gebrochen, Hoch aber nicht</td><td>„gefällt mir gar nicht“</td></tr><tr><th>S&amp;P-500-Futures</th><td>steigt</td><td>eher positiv, nächstes Ziel 7.025</td></tr><tr><th>USDT-Dominanz</th><td>10,65 %</td><td>nächste Marken 10,48 % und 10,37 %</td></tr><tr><th>Bitcoin-Dominanz</th><td>kein Wert</td><td>„sehr spannend“</td></tr><tr><th>Öl / Gold</th><td>Öl-Ziel 81,3</td><td>Gold „sieht gut aus“</td></tr><tr><th>Nvidia</th><td>am Vortag Rückgang auf 113 $ erwartet</td><td>kam nicht, kein Short</td></tr><tr><th>Stimmung</th><td>721 Kanäle ausgewertet, 38 % der europäischen negativ; Angst-Index bei 6 von 100</td><td>Masse hat Angst, für ihn eher gut</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>Bitcoin +0,0130, Ethereum +0,0029</td><td>„also gar nichts“</td></tr><tr><th>Zwangsverkäufe</th><td>200 Mio. $ in vier Stunden</td><td>unter dem Kurs warten noch 160 bis 200 Mio. $</td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Alle Shorts ab 19:55 Uhr geschlossen: zwei auf Bitcoin, einer auf Ethereum, laut ihm seit Februar, zusammen +1.050 % mit über 20 Teilverkäufen. (In den Streams danach nennt er 19:23 Uhr.)</li><li>Longs laufen weiter: Bitcoin, Ethereum und neu Hedera (2x, ohne Stop).</li><li>15 bis 17 % Geld für Bitcoin zurückgehalten, dazu Geld für Ethereum und Solana.</li><li>Sein Handels-Roboter hat wieder mit sehr hohem Hebel eröffnet: „Ich habe einen Schock bekommen.“</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>Es fehlt noch ein letzter schneller Ausschlag nach unten.</li><li>Ein Fall auf 16.000 bis 20.000 $ wäre für ihn „das Gesündeste“, er wartet aber nicht darauf.</li><li>Vom Kurs aus seien noch 27 % Rückgang möglich (rund 32.000 $).</li><li>Nächstes Rekordhoch 3. September 2029.</li><li>Aus 30.000 $ sollen 200.000 $ und dann eine Million werden.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Er sagte 40 % Rückgang voraus, es wurden 47 %.</li><li>Beim Tief lag er falsch („eigentlich nicht“).</li><li>Der Coin Sui hat ihn „sehr viel gekostet“.</li><li>Von Kraken bekommt er doch etwas („vielleicht 0,2 %“), nachdem er vorher sagte, er bekomme kein Geld.</li><li>Er handle selbst nicht „vernünftig“: Er lasse Positionen bis zum Letzten laufen.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket, Intensivkurs ab Januar, Kraken, Indikator im Discord, Adventskalender. Er sagt, er wolle 2027 eine Zulassung als Anlageberater beantragen (halb im Scherz).</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Warum er die Shorts schließt, obwohl er weiter fallende Kurse für möglich hält</h3>
+<p><strong>Stellen:</strong> 0:01:02 bis 0:05:13 und 0:35:16</p>
+<p><strong>Was er sagt:</strong> Der Kurs wurde nach einem Rückgang sofort wieder gekauft. Das reichte ihm als Zeichen. Den Gewinn aus den Shorts hält er als Reserve.</p>
+<p><strong>Was das bedeutet:</strong> Fällt Bitcoin weiter, steckt er dieses Geld in seine Longs und kauft billiger nach. Er nennt das „mein Kapital, das ich schon gesichert habe, noch mal absichern“. Er ist damit nicht positiv gestimmt, er hat nur eine Wette beendet und Geld frei gemacht.</p>
+<h3>2. Nicht den tiefsten Punkt suchen</h3>
+<p><strong>Stelle:</strong> 0:11:28 bis 0:13:30</p>
+<p><strong>Was er sagt:</strong> Der eine nennt 25.000 $ als Tief, der andere 16.000 $. Wer recht hat, sei egal. Von 100 Leuten, die auf das Tief warten, würden 90 am Ende gar nicht kaufen.</p>
+<p><strong>Was das bedeutet:</strong> Wichtig ist für ihn der Durchschnittspreis aller Käufe („Gesamt-Entry“). Er kauft in Stufen an festen Marken und hält Geld für tiefere Marken zurück.</p>
+<h3>3. Die drei Charts gleichzeitig lesen</h3>
+<p><strong>Stellen:</strong> 0:03:06 bis 0:04:09 und 0:33:12 bis 0:35:16</p>
+<p><strong>Was er sagt:</strong> US-Anleihen, Dollar-Index und S&amp;P 500 steigen alle zugleich. Das sei lehrreich.</p>
+<p><strong>Was das bedeutet:</strong> Normalerweise drücken steigende Zinsen und ein starker Dollar auf die Aktien. Hier steigen Aktien trotzdem. Seine Erklärung: Der Dollar ist nur gegen den Euro gestiegen, weil der Euro schwach war. Solange der S&amp;P stark bleibt, sieht er für Bitcoin eher Luft nach oben.</p>
+<h3>4. Der Gedanke mit der Inflation</h3>
+<p><strong>Stelle:</strong> 0:29:05 bis 0:32:10</p>
+<p><strong>Was er sagt:</strong> Bitcoin könne „easy auf einer Million stehen“. Das Problem sei, was man für eine Million dann noch bekommt. Deshalb würde er 10 Bitcoin nicht gegen 10 Millionen Euro tauschen.</p>
+<p><strong>Was das bedeutet:</strong> Geld verliert jedes Jahr an Kaufkraft. Ein hoher Kurs in Dollar oder Euro sagt daher wenig, wenn die Währung selbst weniger wert ist. Deshalb rechnet er in Bitcoin.</p>
+<p><strong>Was nicht stimmt:</strong> Die „zwei Wochen“ sind eine Übertreibung, keine Vorhersage. Und seine Rechnung „noch 30 % abziehen“ ist nur grob gemeint; so rechnet man Inflation nicht aus.</p>
+<h3>5. „Die Coins sind nicht weg, sie wechseln die Tasche“</h3>
+<p><strong>Stelle:</strong> 0:26:00 bis 0:27:00</p>
+<p><strong>Was er sagt:</strong> Kurz nach seinem Schließen wurden viermal rund 5.152 Bitcoin (je etwa 200 Mio. $) verschoben. Das seien Coins von Leuten, die an den Börsen verloren haben.</p>
+<p><strong>Was das bedeutet:</strong> Verliert jemand bei einem Hebelgeschäft, bekommt die Gegenseite oder die Börse das Geld. Dass genau diese Überweisungen verlorene Kundengelder waren, ist seine Deutung. Belegt ist das im Stream nicht.</p>
+<h3>6. Shorts als Schutz für direkt gekaufte Coins</h3>
+<p><strong>Stellen:</strong> 0:59:14, 1:23:12, 1:48:12</p>
+<p><strong>Was er sagt:</strong> Unten kauft er Coins und eröffnet Longs. Im Anstieg setzt er an Widerständen zusätzlich Shorts. Fällt der Kurs zurück, verdienen die Shorts und gleichen aus, was die Coins verlieren. Die Gewinne zahlen außerdem die Gebühren der Longs. Gewinne aus Hebelgeschäften steckt er in direkt gekaufte Coins.</p>
+<p><strong>Was das bedeutet:</strong> Deshalb hat er auch im Anstieg Shorts offen, was von außen wie eine Wette gegen den Markt aussieht.</p>
+<h3>7. Anstieg ohne Volumen</h3>
+<p><strong>Stellen:</strong> 1:22:10 und 1:30:32</p>
+<p><strong>Was er sagt:</strong> Steigt der Kurs, ohne dass viel gehandelt wird, stecken dahinter meist Hebel-Wetten und keine echten Käufe. So ein Anstieg hält für ihn nicht, er sucht dann einen Short.</p>
+<h3>8. „Double-in“</h3>
+<p><strong>Stellen:</strong> 0:07:16 und 1:27:26</p>
+<p><strong>Was er sagt:</strong> Wer zu teuer gekauft hat, kommt nur dann schnell wieder ins Plus, wenn er weiter unten noch einmal denselben Betrag kauft. Bei Ethereum hat er das bei etwa 1.200 $ vor.</p>
+<p><strong>Was das bedeutet:</strong> Der Durchschnittspreis sinkt dadurch. Der Einsatz verdoppelt sich aber auch. Fällt der Kurs weiter, ist der Verlust doppelt so groß.</p>
+<h3>9. Stand seines Tauschs</h3>
+<p><strong>Stelle:</strong> 0:38:24</p>
+<p><strong>Was er sagt:</strong> Das gemeinsame Ethereum-Depot wäre beim Tausch jetzt etwa 0,64 Bitcoin wert, nach einem Double-in rund 1,2. Er tauscht aber nicht.</p>
+<p><strong>Was das bedeutet:</strong> Der Grund im Untertitel ist verstümmelt. Gemeint ist sehr wahrscheinlich die Steuer: Ein Tausch vor Ablauf eines Jahres wäre steuerpflichtig (siehe Datei vom 19.12., Punkt 4).</p>
+<h3>10. Die Paket-Rechnung</h3>
+<p><strong>Stelle:</strong> 0:40:27</p>
+<p><strong>Was er sagt:</strong> Wer das Paket günstiger bekommen hat, solle das gesparte Geld in Coins stecken. Verfünffachen sich diese, sei das Paket bezahlt.</p>
+<p><strong>Was das bedeutet:</strong> Das ist ein Verkaufsargument. Es setzt voraus, dass die Verfünffachung eintritt.</p>
+<h3>11. Warnung vor Betrügern (stimmt und ist wichtig)</h3>
+<p><strong>Stelle:</strong> 0:18:42 bis 0:20:48</p>
+<p><strong>Was er sagt:</strong> Niemals öffentlich schreiben, wie viel man besitzt. Betrüger lesen mit, schreiben einen später an und schicken Links. Keine Mails angeblicher Hersteller von Hardware-Wallets öffnen. Anrufe zum Thema Krypto sind fast immer Betrug.</p>
+</section>
+<section id="live-15-12" hidden>
+<h1>Bratan-Live vom 15.12.2026 (Dienstag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin SHORT von 86.493 – wann schließe ich?“<br>Video: <a href="https://www.youtube.com/watch?v=h4FgIMN1ygo">https://www.youtube.com/watch?v=h4FgIMN1ygo</a> – Dauer 2:37 Std.<br>Grundlage: die automatischen YouTube-Untertitel, ausgewertet mit KI. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 45.400 bis 45.700 $</td><td>im 4-Stunden-Chart „eher bullisch als bärisch“, solange das letzte Tief hält. Chance nach oben und unten „50/50“. Oben 46.000, dann 50.000 bis 56.000 $. Unten 43.600 und 41.500 $, möglicher Ausschlag bis 35.000 bis 38.000 $.</td></tr><tr><th>Ethereum</th><td>Kurs im Untertitel verstümmelt</td><td>„gut gehalten“, aber Falle möglich. Ziel 2.800 bis 2.868 $, schlimmster Fall 800 bis 895 $.</td></tr><tr><th>Dollar-Index (DXY)</th><td>noch 0,7 % bis zur Marke 107,303</td><td>„macht mir Sorgen“, schlecht für Aktien und Bitcoin</td></tr><tr><th>S&amp;P-500-Futures</th><td>Trendlinie vom Vortag bestätigt</td><td>kurzfristig schwach, 0,7 bis 0,8 % Rückgang möglich</td></tr><tr><th>US-Anleihen (Rendite)</th><td>kein Wert</td><td>„zeigt Schwäche“</td></tr><tr><th>USDT-Dominanz</th><td>Unterstützung 10,30 bis 10,35 %</td><td>für ihn der wichtigste Chart. Fällt sie darunter, steigt Bitcoin. Steigt sie, fällt Bitcoin „easy“ auf 41.500 $.</td></tr><tr><th>USDC-Dominanz</th><td>kein Wert</td><td>mehr Geld fließt in USDC</td></tr><tr><th>Bitcoin-Dominanz</th><td>um 6,12 % gefallen</td><td>deshalb halten sich die anderen Coins. Genaue Analyse „mit Absicht weggelassen“.</td></tr><tr><th>Gold / Öl</th><td>Gold-Unterstützung 3.645, Öl 74,47</td><td>Gold stark, „noch nicht bullisch“; Öl schwach</td></tr><tr><th>Nvidia</th><td>etwa 120,70 $</td><td>schwach, Unterstützung 113 $</td></tr><tr><th>Stimmung der YouTuber</th><td>715 Kanäle; europäische: 32 % negativ, 50 % neutral, 18 % positiv</td><td></td></tr><tr><th>Angst-Index</th><td>5 von 100</td><td>bei 32.000 $ erwartet er etwa 2</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>+0,0130</td><td>mehr Longs als Shorts; er zahlt die Gebühr für seinen Short bewusst</td></tr><tr><th>Zwangsverkäufe</th><td>über dem Kurs warten „locker 10 Milliarden $“ bis etwa 74.000 $</td><td>der Markt hole dieses Geld irgendwann ab</td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Zwei Bitcoin-Shorts offen, der zweite mit Hebel 3x. Den Einstieg 86.493 $ aus dem Titel nennt er im Stream nicht.</li><li>„Ich werde alle Short-Positionen diese Woche noch schließen, so wahr ich hier stehe.“ Wann genau, verrät er nicht. (Am nächsten Abend hat er geschlossen.)</li><li>Longs mit Hebel 2x auf mehrere Coins, darunter Hedera (leicht im Minus), Ondo (etwa minus 4 %), Cardano, BNB, Litecoin.</li><li>Direkt gekaufte Coins: 30.000 bis 35.000 $ eingesetzt, will in dieser Woche weitere 30.000 $ nachlegen.</li><li>10 bis 15 % Geld zurückgehalten.</li><li>Sein Handels-Roboter hat am Vortag eine Position eröffnet.</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>Spätestens in 20 bis 21 Tagen (um den 4. bis 5. Januar 2027) ein längerer Anstieg. „Ab nächstem Jahr dreht sich das Spiel.“</li><li>„Morgen“ ein Ausbruch nach oben („kann falsch liegen“). Tatsächlich stand Bitcoin am 16.12. tiefer, bei rund 44.000 $.</li><li>Bis März „definitiv etwas über dem aktuellen Preis“.</li><li>100.000 $ „vielleicht Ende nächsten Jahres“.</li><li>Nächstes Hoch um den 10. September 2029 bei etwa 150.000 $, nächstes Tief etwa Dezember 2031.</li><li>Bitcoin 5- bis 6-fach, Ethereum 3-fach.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Der 5. Oktober als Tief war falsch.</li><li>Den Short am Hoch hat er verpasst.</li><li>Frühere Longs hat er im Minus geschlossen.</li><li>Früher hat er mit Hebel 25x ohne Stop Geld verloren.</li><li>Ein gemeinsam gekaufter kleiner Coin steht 21 % im Minus.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket (mit Bewerbung), Intensivkurs, Kraken, Adventskalender-Verlosung. Wieder die Ankündigung, die Streams offline zu nehmen.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Warum er die Shorts schließen will, obwohl er tiefere Kurse für möglich hält</h3>
+<p><strong>Stellen:</strong> 0:10:46, 0:37:55, 0:52:27, 1:00:49</p>
+<p><strong>Was er sagt:</strong> Er sieht das Tief in höchstens 20 Tagen. Den Gewinn will er bei einem Rückgang in gekaufte Coins und Longs stecken. Dazu der Satz: „Dieses Jahr bezahlen wir genug Steuer.“</p>
+<p><strong>Was das bedeutet:</strong></p>
+<ul><li>Ein Short lohnt sich nur, solange der Kurs fällt. Glaubt er an ein nahes Tief, ist das meiste verdient.</li><li>Mit dem Gewinn kauft er billiger nach. Das senkt den Durchschnittspreis seiner Coins.</li><li>Der Steuer-Satz ist nicht erklärt. Vermutlich meint er: Der Gewinn fällt ohnehin an, er rechnet ihn ein.</li></ul>
+<p><strong>Widerspruch im Stream:</strong> Erst „so wahr ich hier stehe“, später „vielleicht diese Woche, ich warte auf eine Bestätigung“.</p>
+<h3>2. Das Quiz: Wann ist ein Ausbruch echt?</h3>
+<p><strong>Stelle:</strong> 0:24:13 bis 0:31:38</p>
+<p><strong>Was er sagt:</strong> Er fragt die Zuschauer nach dem Kursziel bei Ethereum, fast alle liegen falsch. Er hat sie absichtlich auf die falsche Spur gelockt, „damit es hängen bleibt“.</p>
+<p><strong>Was das bedeutet:</strong> Es ist dieselbe Regel wie am 17.12. (dort Punkt 1): Der Kurs muss über das Hoch des letzten Fehlausbruchs steigen, und es muss genug gehandelt werden. Erst dann gilt für ihn das Ziel.</p>
+<h3>3. Nicht mehr nachkaufen, wenn der Kurs über dem eigenen Durchschnitt liegt</h3>
+<p><strong>Stelle:</strong> 1:34:30</p>
+<p><strong>Was er sagt:</strong> Steigt der Kurs aus seiner Kaufzone heraus, kauft er nicht mehr.</p>
+<p><strong>Was das bedeutet:</strong> Jeder Kauf über dem eigenen Durchschnittspreis macht diesen Durchschnitt schlechter. Er kauft nur in der Zone, die er vorher festgelegt hat. Sein Durchschnitt bei Bitcoin liegt nach dem Beispiel im Stream bei 53.000 bis 59.000 $, also über dem Kurs dieses Tages.</p>
+<h3>4. Nachkaufen nur bei Bitcoin und Ethereum</h3>
+<p><strong>Stellen:</strong> 1:02:54, 1:17:41, 1:39:40</p>
+<p><strong>Was er sagt:</strong> Bei kleinen Coins würde er den Einsatz nicht verdoppeln, nur bei Bitcoin und Ethereum.</p>
+<p><strong>Was das bedeutet:</strong> Kleine Coins können dauerhaft wertlos werden. Dort schickt man mit einem Nachkauf leicht gutes Geld schlechtem hinterher. Bei den beiden größten hält er eine Erholung für sicher. Garantiert ist auch die nicht.</p>
+<h3>5. Die Steuer-Rechnung</h3>
+<p><strong>Stellen:</strong> 0:42:02, 0:52:27, 1:32:25</p>
+<p><strong>Was er sagt:</strong> Wer 300 % Gewinn behalten will, braucht je nach Steuersatz 600 %. Oben verkaufen und unten zurückkaufen lohne sich deshalb nicht.</p>
+<p><strong>Was das bedeutet:</strong> Wer Coins vor Ablauf eines Jahres verkauft, zahlt auf den Gewinn Einkommensteuer. Vom Erlös bleibt weniger zum Zurückkaufen. Das ist sein Grund, am Ziel lieber einen Short zu setzen, statt die Coins zu verkaufen (1:51:14).</p>
+<p><strong>Was fehlt:</strong> Auch Gewinne aus Shorts sind steuerpflichtig, und Verluste aus Hebelgeschäften lassen sich nur begrenzt verrechnen. Die Rechnung „600 für 300“ ist grob; genau sagt das nur ein Steuerberater.</p>
+<h3>6. Das Geld über dem Kurs</h3>
+<p><strong>Stelle:</strong> 1:21:53</p>
+<p><strong>Was er sagt:</strong> Über dem Kurs liegen bis etwa 74.000 $ „locker 10 Milliarden $“. Der Markt hole sie ab.</p>
+<p><strong>Was das bedeutet:</strong> Dort würden Shorts anderer Händler zwangsweise geschlossen. Jede solche Schließung ist ein Kauf und treibt den Kurs weiter. Deshalb glaubt er, dass der Kurs dorthin gezogen wird. Die Zahl stammt aus Schätzkarten; am 16.12. sagt er selbst, solche Karten seien „gut für Content“ und brächten wenig.</p>
+<h3>7. Der Zyklus-Chart als Hausaufgabe</h3>
+<p><strong>Stellen:</strong> 0:08:40 bis 0:10:46 und 1:59:37 bis 2:02:45</p>
+<p><strong>Was er sagt:</strong> Jeder soll einen Wochen-Chart mit allen Auf- und Abschwüngen und den Halvings bauen und selbst nachrechnen. Er richte sich nach Kalenderdaten.</p>
+<p><strong>Was das bedeutet:</strong> Er legt frühere Vier-Jahres-Abläufe übereinander und liest daraus Daten für Hoch und Tief ab. Die Rechnung zeigt er nicht. In diesem Stream nennt er den 10. September 2029 als nächstes Hoch, in anderen den 3. September.</p>
+<h3>8. Angst vor „KI knackt Bitcoin“</h3>
+<p><strong>Stellen:</strong> 1:06:01, 1:47:04, 2:33:10</p>
+<p><strong>Was er sagt:</strong> Aus Angst vor künstlicher Intelligenz und Quantencomputern sei Geld aus Bitcoin in Dollar-Coins und andere Coins geflossen. Später tauschten die Leute zurück.</p>
+<p><strong>Was das bedeutet:</strong> Deshalb fiel die Bitcoin-Dominanz, und die anderen Coins hielten sich besser als Bitcoin. Er erwartet, dass sich das umkehrt. Warum er im Bullenmarkt alle Coins nur über die USDT-Dominanz beurteilt, erklärt er nach eigenen Worten nur im bezahlten Paket.</p>
+</section>
+<section id="live-14-12" hidden>
+<h1>Bratan-Live vom 14.12.2026 (Montag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin billiger als sein Strom – Boden oder Falle?“<br>Video: <a href="https://www.youtube.com/watch?v=v6vlZfd25XE">https://www.youtube.com/watch?v=v6vlZfd25XE</a> – Dauer 2:36 Std.<br>Grundlage: die automatischen YouTube-Untertitel, ausgewertet mit KI. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 46.100 bis 46.500 $</td><td>Steigt die USDT-Dominanz weiter, Rückgang auf 41.000 bis 42.500 $. Seine Kaufmarken: 39.600, 38.000, 31.000 $. Schlimmster Fall 25.500 bis 32.500 $ („15 % Wahrscheinlichkeit“).</td></tr><tr><th>Ethereum</th><td>kein genauer Kurs, nächste Marke 1.422 $</td><td>unter seinem „Ribbon“, schwach. Schlimmster Fall 450 $. Ziel oben 2.868 und 4.800 $.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>Unterstützung 4,808</td><td>„etwas bärisch“</td></tr><tr><th>Dollar-Index (DXY)</th><td>„zeigt Stärke“</td><td>Ziel 107,3. Dreht er nicht bei 106, drohe 114 und damit Bitcoin minus 20 %.</td></tr><tr><th>S&amp;P-500-Futures</th><td>7.019</td><td>„sehr gefährlich“, wenn die letzten Tiefs brechen</td></tr><tr><th>USDT-Dominanz</th><td>10,27 %, wichtige Marke 10,35 %</td><td>„zeigt Stärke“, also schlecht für Bitcoin</td></tr><tr><th>USDC-Dominanz</th><td>an seinem „Ribbon“</td><td>neutral</td></tr><tr><th>Bitcoin-Dominanz</th><td>Seitwärtsphase nach unten verlassen</td><td>Geld floss in andere Coins und Dollar-Coins</td></tr><tr><th>Gold / Öl</th><td>Gold-Unterstützung 3.645</td><td>beide fallen leicht</td></tr><tr><th>Kosten der Miner</th><td>59.286 $ je Bitcoin</td><td>Bitcoin die dritte Woche darunter, siehe Teil B Punkt 1</td></tr><tr><th>Funding (Gebühr für Hebel)</th><td>+0,01</td><td>schwankt stark</td></tr><tr><th>Stimmung der YouTuber</th><td>nicht gezeigt</td><td></td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Bitcoin-Short bleibt offen: „Ich schließe die Shorts erstmal noch nicht.“ Er will schließen, sobald die USDT-Dominanz an 10,35 % abprallt, und das Geld dann in einen Long mit Hebel 3x stecken. (Zwei Tage später, am 16.12., hat er geschlossen.)</li><li>Longs mit Hebel 2x laufen „sehr gut“. Long auf den Coin Ondo leicht im Minus.</li><li>Gemeinsames Ethereum-Depot: 44,8 Ethereum, Durchschnittspreis etwa 1.400 $. (Am 11.12. und 17.12. nennt er rund 21,5 Ethereum für 30.000 $. Warum es hier doppelt so viel ist, bleibt unklar; vielleicht rechnet er den geplanten Nachkauf schon mit.)</li><li>15 bis 20 % Geld zurückgehalten.</li><li>Er hat Bitcoin bei 78.450 $ verkauft, weil er „eine Rechnung bezahlen musste“.</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>„Letzte Woche war das Bärenmarkt-Tief.“</li><li>In 14 bis 21 Tagen eine grüne Wochenkerze, sonst bekämen die Miner „ein großes Problem“.</li><li>Bitcoin 5- bis 6-fach vom jetzigen Kurs, also rund 250.000 $.</li><li>Ethereum 4.800 $.</li><li>Aus 0,6 Bitcoin sollen in drei Jahren 15 bis 20 Bitcoin werden.</li><li>Große Krise 2029/2030.</li><li>Solana mindestens +116 %, XRP 5,70 $.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Beim Dollar-Index hat er sich „getäuscht“.</li><li>Sein Datum für das Tief (5. Oktober, Ersatz 9. Oktober) war falsch.</li><li>Kurzfristiges Handeln hat sich für ihn nicht gelohnt.</li><li>„Ich bin nicht reich. Nicht mehr.“ und „Ich hatte nur Glück.“</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket, Kanalmitgliedschaft (6,99 €), Kraken, Intensivkurs, Indikator im Discord, Verlosung, Adventskalender. Wieder die Ankündigung, die Streams offline zu nehmen.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. „Bitcoin ist billiger als sein Strom“</h3>
+<p><strong>Stellen:</strong> 0:01:06, 0:03:11, 0:12:37, 1:14:10</p>
+<p><strong>Was er sagt:</strong> Die Herstellung eines Bitcoins kostet die Miner im Schnitt 59.286 $. Der Kurs liegt bei 46.000 $. Er nennt das eine „Hausaufgabe“ und will es nicht noch einmal erklären.</p>
+<p><strong>Was das bedeutet:</strong></p>
+<ul><li>Miner sind Firmen mit Rechenzentren. Sie bekommen neue Bitcoin als Lohn und zahlen dafür vor allem Strom.</li><li>Liegt der Kurs unter ihren Kosten, machen sie mit jedem Bitcoin Verlust. Alte Geräte (er nennt das Modell „S9“) brauchen sogar einen Kurs von 74.000 $.</li><li>Laut ihm war das bisher nur einmal so, im Corona-Absturz 2020, und nur zwei Wochen lang. Jetzt sei es die dritte Woche.</li></ul>
+<p><strong>Seine Folgerung:</strong> So ein Zustand hält nicht lange. Für ihn ist das ein weiteres Zeichen, dass das Tief nahe ist.</p>
+<p><strong>Was man wissen muss:</strong> Die Kosten sind ein Durchschnitt. Miner mit billigem Strom verdienen noch, andere schalten ab. Schalten viele ab, wird das Herstellen für die übrigen automatisch leichter und billiger. Die Zahl 59.286 $ ist deshalb keine feste Untergrenze für den Kurs.</p>
+<h3>2. Die Kettenreaktion bei den Minern</h3>
+<p><strong>Stelle:</strong> 0:27:12</p>
+<p><strong>Was er sagt:</strong> Steigt der Kurs nicht bald, geben Miner auf und verkaufen ihre Bitcoin. Dadurch fällt der Kurs, und noch mehr geben auf.</p>
+<p><strong>Was das bedeutet:</strong> Das ist sein Risiko-Fall. Deshalb nennt er die Frist von 14 bis 21 Tagen.</p>
+<p><strong>Widerspruch im selben Stream (1:15:12):</strong> Später sagt er, die Miner hätten im letzten Bullenmarkt Reserven aufgebaut, um solche Zeiten zu überstehen.</p>
+<h3>3. „Denk wie ein Miner“</h3>
+<p><strong>Stelle:</strong> 1:15:12</p>
+<p><strong>Was er sagt:</strong> Miner verkaufen oben einen Teil gegen Dollar-Coins und kaufen unten mehr zurück.</p>
+<p><strong>Was das bedeutet:</strong> Das ist dieselbe Idee wie sein „in Dollar-Coins parken“ (Datei vom 19.12., Punkt 3): oben Gewinn sichern, unten mit demselben Geld mehr Coins kaufen. Es funktioniert nur, wenn man oben und unten ungefähr trifft.</p>
+<h3>4. Warum er den Short an diesem Tag noch nicht schließt</h3>
+<p><strong>Stellen:</strong> 0:14:42 bis 0:15:46 und 0:44:58</p>
+<p><strong>Was er sagt:</strong> Er wartet auf ein Zeichen in der USDT-Dominanz. Bis dahin sei er mit gekauften Coins und Short „gewappnet, egal was passiert“.</p>
+<p><strong>Was das bedeutet:</strong> Fällt der Kurs, verdient der Short. Steigt er, verdienen die Coins. Er schaut für die Entscheidung auf die USDT-Dominanz und nicht auf den Bitcoin-Chart: Prallt sie an 10,35 % nach unten ab, fließt Geld zurück in Bitcoin.</p>
+<h3>5. Käufe auf mehrere Kurse verteilen</h3>
+<p><strong>Stelle:</strong> 1:40:12 bis 1:41:13</p>
+<p><strong>Was er sagt:</strong> Das restliche Geld legt er als feste Kaufaufträge auf mehrere Kurse, zum Beispiel 44.800 und 40.000 $.</p>
+<p><strong>Was das bedeutet:</strong> Ein solcher Auftrag („Limit-Order“) kauft automatisch, sobald der Kurs die Marke erreicht. Der Nachteil, den er selbst nennt: Tiefe Aufträge werden vielleicht nie ausgeführt, dann bleibt das Geld liegen.</p>
+<h3>6. Wenn alle denselben Kurs erwarten</h3>
+<p><strong>Stelle:</strong> 0:43:55</p>
+<p><strong>Was er sagt:</strong> Nennt der ganze Chat 35.000 bis 38.000 $ als Ziel, „wird es meist nicht passieren“.</p>
+<p><strong>Was das bedeutet:</strong> Das ist sein Grundsatz „das Gegenteil der Masse“. Wenn alle an derselben Stelle kaufen wollen, dreht der Kurs oft schon vorher. Eine Regel ist das nicht, nur seine Erfahrung.</p>
+<p><strong>Widerspruch:</strong> Seine eigenen Kaufmarken (38.000 und 39.600 $) liegen genau in diesem Bereich.</p>
+<h3>7. Steuer bei vielen kleinen Geschäften</h3>
+<p><strong>Stellen:</strong> 0:16:48, 0:46:00, 1:23:32</p>
+<p><strong>Was er sagt:</strong> Wer täglich handelt oder einen Handels-Roboter laufen lässt, muss jedes einzelne Geschäft in der Steuererklärung angeben. Das lohne sich nicht.</p>
+<p><strong>Was das bedeutet:</strong> In Deutschland zählt jeder Verkauf und jeder Tausch innerhalb eines Jahres nach dem Kauf. Wer Coins länger als ein Jahr hält, hat damit weniger Arbeit. Genaueres muss ein Steuerberater sagen.</p>
+<h3>8. Hebel 2x als „fast wie gekauft“</h3>
+<p><strong>Stelle:</strong> 1:29:52 bis 1:30:54</p>
+<p><strong>Was er sagt:</strong> Bei Hebel 2x wäre das Geld erst bei einem sehr tiefen Kurs ganz weg. Erst sagt er, wer so etwas mache, habe den direkten Kauf nicht verstanden, dann: „2x ist gar nicht verkehrt.“</p>
+<p><strong>Was das bedeutet:</strong> Bei Hebel 2x verliert man alles, wenn der Kurs sich etwa halbiert. Dazu kommen laufende Gebühren. Direkt gekaufte Coins kann man dagegen nie durch Zwangsverkauf verlieren.</p>
+</section>
+<section id="live-11-12" hidden>
+<h1>Bratan-Live vom 11.12.2026 (Freitag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin! Alle haben Angst, die Wale kaufen massiv“<br>Video: <a href="https://www.youtube.com/watch?v=XXkPF97lWdE">https://www.youtube.com/watch?v=XXkPF97lWdE</a> – Dauer 2:50 Std.<br>Grundlage: die automatischen YouTube-Untertitel, ausgewertet mit KI. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 46.500 $</td><td>„neutral“. Oben 50.000 bis 50.600 $ als starke Marke. Unten 43.200 $ (minus 7 %), dann 38.500 und 36.000 $. Negativ wird er erst, wenn das letzte Tief (etwa 41.500 $) bricht.</td></tr><tr><th>Ethereum</th><td>kein Kurs genannt</td><td>Nachkauf bei 1.000 bis 1.100 €. Ziele 7.000 und 10.000 $, Verkauf geplant bei 8.000 bis 9.000 $.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>Seitwärtsphase nach unten verlassen</td><td>„gefällt mir gut“</td></tr><tr><th>Dollar-Index (DXY)</th><td>noch knapp 1 % Luft nach oben</td><td>dann könnte der S&amp;P 2 % fallen</td></tr><tr><th>S&amp;P-500-Futures</th><td>Hoch gebrochen</td><td>„eher bullisch“, deshalb „leicht bullisch beim Bitcoin“</td></tr><tr><th>USDT-Dominanz</th><td>9,96 % bis 10,2 %</td><td>steigt, Bitcoin könnte deshalb 7 % fallen</td></tr><tr><th>Bitcoin-Dominanz</th><td>kein Wert</td><td>fällt, Geld fließt in andere Coins</td></tr><tr><th>Nvidia</th><td>128 $</td><td>„nichts Spannendes“</td></tr><tr><th>Stimmung der YouTuber</th><td>664 Kanäle; europäische: 37 % negativ, 45 % neutral, 18 % positiv</td><td></td></tr><tr><th>Zwangsverkäufe</th><td>bis 70.000 $ warten „über 10 Milliarden $“</td><td></td></tr><tr><th>Gold, Öl, Miner-Kosten</th><td>nicht angeschaut</td><td></td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>Shorts laufen weiter, einer „seit Februar“. „Kein einziger Grund“ zu schließen. (Fünf Tage später hat er geschlossen.)</li><li>Einen Long hat er vor kurzem im Minus geschlossen und einen neuen eröffnet.</li><li>Gemeinsames Ethereum-Depot: etwa 21,5 Ethereum für 30.000 bis 40.000 $ (er weiß die Summe nicht genau).</li><li>Bitcoin direkt gekauft: bisher 17 Käufe nach seinem Plan vom 5. Februar.</li><li>10 bis 15 % Geld zurückgehalten.</li><li>Sein Handels-Roboter ist nach einem Jahr Arbeit nicht fertig. Er hat eine Position über 124.000 $ mit Hebel 30x eröffnet.</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>Bitcoin könnte „in den nächsten zwei Wochen“ steigen.</li><li>60.000 $ in der nächsten Woche: „eher nicht“.</li><li>Ethereum mindestens 6-fach. Aus 30.000 $ sollen 200.000 $ und dann eine Million werden.</li><li>Bullenmarkt „in ein, zwei Jährchen“.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Sein Tausch vom 12. Mai (Bitcoin in Ethereum) steht in Dollar gerechnet 50.000 $ im Minus.</li><li>Ein Long wurde im Minus geschlossen.</li><li>Auf sein Zyklus-Datum könne man sich „nicht zu 100 % verlassen“.</li><li>Der Coin Sui hat ihn Geld gekostet.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket, Intensivkurs, Kraken, Indikator im Discord, Verlosung unter Paket-Mitgliedern, angekündigte Überraschung „in den nächsten Tagen“. Auch hier die Ankündigung, die Streams offline zu nehmen.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. „Die Wale kaufen massiv“</h3>
+<p><strong>Stellen:</strong> 0:02:07, 0:17:45, 0:35:33, 0:49:24, 1:18:59</p>
+<p><strong>Was er sagt:</strong> Große Anleger kaufen so viel wie noch nie, während die Masse aus Angst verkauft. Bei 85.000 $ sei Bitcoin den Großen zu teuer gewesen, also habe man die Kleinen zum Verkaufen gebracht.</p>
+<p><strong>Woher er das hat:</strong> Aus Auswertungen der Bitcoin-Datenbank, in der jede Überweisung öffentlich steht. Dort sieht man, ob Adressen mit viel Bitcoin mehr oder weniger besitzen. Eine Menge nennt er in diesem Stream nicht; die 148.000 Bitcoin kommen erst am 17.12.</p>
+<p><strong>Was man wissen muss:</strong></p>
+<ul><li>Wem eine Adresse gehört, steht dort nicht. Große Adressen sind oft Börsen oder Fonds, die Geld vieler kleiner Kunden verwalten.</li><li>Dass jemand den Absturz absichtlich ausgelöst hat, ist seine Deutung. Einen Beleg zeigt er nicht.</li><li>Er selbst zieht daraus an diesem Tag keine Folgerung: Seine Shorts bleiben offen.</li></ul>
+<h3>2. Was den Absturz ausgelöst hat</h3>
+<p><strong>Stelle:</strong> 1:18:59</p>
+<p><strong>Was er sagt:</strong> Es war eine Kettenreaktion, nachdem eine wichtige Marke gebrochen war. Die Masse sage, die künstliche Intelligenz sei schuld. Ihm sei egal, wer schuld ist.</p>
+<p><strong>Was das bedeutet:</strong> Bricht eine Marke, werden viele Hebel-Positionen zwangsweise verkauft. Das drückt den Kurs weiter und löst die nächsten Verkäufe aus. Die Nachricht dazu ist für ihn nur die Erklärung, die die Leute sich hinterher suchen.</p>
+<h3>3. Der Wert „MVRV“</h3>
+<p><strong>Stelle:</strong> 0:04:12</p>
+<p><strong>Was er sagt:</strong> Tiefe Werte dieses Messwerts haben frühere Tiefs getroffen.</p>
+<p><strong>Was das bedeutet:</strong> Der Wert vergleicht den heutigen Kurs mit dem Preis, zu dem alle Bitcoin im Schnitt zuletzt gekauft wurden. Liegt der Kurs darunter, sind die Besitzer im Schnitt im Minus. Das war früher oft nahe am Tief. Wie lange so ein Zustand dauert, sagt der Wert nicht.</p>
+<h3>4. Absichern in kleinen Schritten</h3>
+<p><strong>Stellen:</strong> 0:28:13 bis 0:29:17 und 0:38:45</p>
+<p><strong>Was er sagt:</strong> Der Short von weit oben bleibt stehen. An starken Unterstützungen versucht er kleine Longs. Wird so ein Long mit Verlust beendet, habe er „nichts verloren“, weil der Short im Gewinn ist.</p>
+<p><strong>Was das bedeutet:</strong> Der Verlust ist echt, er wird nur vom Gewinn des Shorts gedeckt. Wer keinen alten Short im Gewinn hat, kann das so nicht nachmachen.</p>
+<h3>5. Wann das Tief für ihn bestätigt wäre</h3>
+<p><strong>Stellen:</strong> 0:12:31 und 0:37:42</p>
+<p><strong>Was er sagt:</strong> Sein Indikator stehe auf „99,99 %“. Es fehle ein Wochenschluss über rund 60.200 $. Das hält er für „sehr schwierig“.</p>
+<p><strong>Was das bedeutet:</strong> Der Kurs müsste dafür von 46.500 $ um fast 30 % steigen. Solange das nicht passiert, gilt das Tief nach seiner eigenen Regel nicht als bestätigt. Am 19.12. nennt er dafür rund 59.700 $.</p>
+<h3>6. Der Tausch in zwei Rechnungen</h3>
+<p><strong>Stellen:</strong> 2:37:06 bis 2:39:10 und 2:43:23</p>
+<p><strong>Was er sagt:</strong> In Dollar ist der Tausch 50.000 $ im Minus. In Bitcoin gerechnet sei er im Gewinn.</p>
+<p><strong>Was das bedeutet:</strong> Beides stimmt gleichzeitig. Bitcoin ist seit dem Tausch stärker gefallen als Ethereum. Wer zurücktauscht, bekommt mehr Bitcoin als vorher, die aber weniger Dollar wert sind. Die genaue Erklärung steht in der Datei vom 19.12., Punkt 1.</p>
+<p><strong>Unstimmig:</strong> Er nennt mal „1,2 Bitcoin geschenkt“, mal „0,23“, und beim Rücktausch 0,64 Bitcoin. Es geht dabei um verschiedene Depots, sauber getrennt hat er sie nicht.</p>
+<h3>7. Steuer: warum er Coins nur kauft und liegen lässt</h3>
+<p><strong>Stelle:</strong> 1:42:02 bis 1:51:30</p>
+<p><strong>Was er sagt:</strong> Kein „Staking“ (Coins gegen Zinsen verleihen), kein ständiges Handeln. Ein Kauf, ein Verkauf, dann könne man die Steuer selbst machen. Das Aufbereiten vieler Geschäfte koste 250 € je Stunde.</p>
+<p><strong>Was das bedeutet:</strong> Jede Zinszahlung und jeder Tausch ist ein eigener steuerlicher Vorgang. Wer wenig bewegt, hat wenig Arbeit. „FIFO“ heißt: Beim Verkauf gelten die zuerst gekauften Coins als zuerst verkauft.</p>
+<h3>8. Was er bewusst nicht erklärt</h3>
+<p><strong>Stellen:</strong> 0:57:44, 1:59:00, 2:22:17, 2:36:00</p>
+<p><strong>Was er sagt:</strong> Wann genau er zurücktauscht, entscheide er „nach den zwei anderen Charts. Ich kann ja nicht alles verraten.“ Das Kursziel nach einem Trendbruch wolle er „heute nicht erklären“.</p>
+<p><strong>Auflösung aus den anderen Streams:</strong> Die zwei Charts sind die Bitcoin-Dominanz und Ethereum gegen Bitcoin (Datei vom 22.11., Punkt 2). Das Kursziel ist der Punkt, an dem die Trendlinie zuletzt berührt wurde (Datei vom 17.12., Punkt 1).</p>
+</section>
+<section id="live-22-11" hidden>
+<h1>Bratan-Live vom 22.11.2026 (Sonntag)</h1>
+<p>Titel: „LIVE TRADING: Bitcoin vor der Explosion? Diese Levels entscheiden“<br>Video: <a href="https://www.youtube.com/watch?v=YgEU68ZosBk">https://www.youtube.com/watch?v=YgEU68ZosBk</a> – Dauer 2:17 Std.<br>Grundlage: die automatischen YouTube-Untertitel. Die Charts auf dem Bildschirm habe ich nicht gesehen. Zahlen sind teils verstümmelt; wo ich unsicher bin, steht es dabei.</p>
+<p>Das hier erklärt, <strong>was er sagt und meint</strong>. Es ist keine Empfehlung, es nachzumachen.</p>
+<hr>
+<h2>Teil A – Die wichtigsten Daten</h2>
+<div class="tabelle"><table><thead><tr><th>Was</th><th>Stand im Stream</th><th>Seine Aussage</th></tr></thead><tbody><tr><th>Bitcoin</th><td>rund 61.000 $</td><td>Wochenschluss bei 60.770 $ entscheidet. Nach oben ca. 61.600 und 64.000 $. Nach unten nächste große Stütze 52.500 $. Großes Niveau 69.000 $.</td></tr><tr><th>Ethereum</th><td>rund 1.700 $ (geschätzt aus seinen Angaben)</td><td>Nächste Ziele laut seinem Indikator 1.822 und 2.458 $.</td></tr><tr><th>US-Anleihen (Rendite)</th><td>4,969</td><td>„leicht bullisch“, also eher steigend. Aufwärtstrend nicht gebrochen.</td></tr><tr><th>Dollar-Index (DXY)</th><td>in Seitwärtsphase</td><td>neutral. Ziel im Hinterkopf: 104,683.</td></tr><tr><th>S&amp;P-500-Futures</th><td>Stützen nach unten gebrochen</td><td>kleiner Anstieg von etwa 1 % möglich, das könnte Bitcoin etwas helfen.</td></tr><tr><th>USDT-Dominanz</th><td>Widerstand 8,694 %</td><td>für ihn der wichtigste Chart. Abgeprallt, also gut für Bitcoin. Am Wochenende aber „nicht gültig“.</td></tr><tr><th>USDC-Dominanz</th><td>im Abwärtstrend</td><td>noch etwa 1 % Luft nach unten, also gut für Bitcoin.</td></tr><tr><th>Bitcoin-Dominanz</th><td>Widerstand 59,38 %</td><td>abgeprallt, also gut für die anderen Coins.</td></tr><tr><th>Stimmung der YouTuber</th><td>516 Kanäle ausgewertet</td><td>überwiegend negativ, wird langsam positiver. Für ihn ein gutes Zeichen. (Prozentzahlen im Untertitel unklar.)</td></tr><tr><th>Zwangsverkäufe (Liquidationen)</th><td>rund 60 Mio. $ in 24 Std.</td><td>„da geht noch was“</td></tr></tbody></table></div>
+<p><strong>Seine Positionen an diesem Tag</strong></p>
+<ul><li>46 offene Positionen, etwa 70 % davon Shorts (Wetten auf fallende Kurse). Er sagt selbst: „viel zu viel“.</li><li>Großer Bitcoin-Short seit Anfang Oktober, läuft weiter. 25 % Gewinn hat er herausgenommen.</li><li>Neue Longs (Wetten auf steigende Kurse) seit Donnerstag davor, mit Hebel 2x, dann 4x, dann 6x aufgestockt.</li><li>Geld zurückgehalten: 20 bis 25 %.</li><li>Sein Handels-Roboter („Bot“) läuft im Test und nach seinen Worten „nicht so, wie erhofft“ (zu große Hebel).</li></ul>
+<p><strong>Seine Vorhersagen in diesem Stream</strong></p>
+<ul><li>Nächste Woche könnte eine gute Nachricht kommen (er nennt Frieden USA/Iran und Ukraine/Russland). „Wir sind eigentlich schon eine Woche zu spät.“</li><li>Ein „Black Swan“ (plötzlicher Absturz) noch in diesem Jahr ist für ihn wahrscheinlicher geworden.</li><li>Boden: noch nicht bestätigt. Ein Ausschlag bis 25.000 $ würde ihn freuen.</li><li>Nächstes Rekordhoch von Bitcoin: um den 3. September 2029, bei rund 220.000 $.</li><li>Großer Absturz an allen Märkten: zwischen 2. September und 21. Oktober 2030.</li><li>Ethereum und die meisten anderen Coins: 5- bis 6-fach im nächsten Bullenmarkt.</li></ul>
+<p><strong>Was er zugibt</strong></p>
+<ul><li>Seine Daten für das Tief (5. und 9. Oktober) waren falsch.</li><li>Seine Trefferquote schätzt er auf etwa 40 %. Er verdiene trotzdem, weil die Gewinner größer seien als die Verlierer.</li><li>Trading sei sein Hobby, er verdiene sein Geld nicht damit.</li></ul>
+<p><strong>Werbung im Stream</strong><br>Paket (Bewerbung nötig, „nur noch neun Plätze“), zwei Indikatoren als Geschenk nur für Paket-Mitglieder, Kraken (1 € einzahlen für eine Discord-Rolle), T-Shirts, Kanalmitgliedschaft.</p>
+<hr>
+<h2>Teil B – Die schwierigen Stellen erklärt</h2>
+<h3>1. Warum er auf fünf Charts schaut und nicht auf Bitcoin</h3>
+<p><strong>Stellen:</strong> 0:06:24 bis 0:12:37, 0:48:10, 1:24:51</p>
+<p><strong>Was er sagt:</strong> „Bitcoin ist mir scheißegal.“ Er entscheidet nach diesen Charts, immer in dieser Reihenfolge:</p>
+<ol><li><strong>US-Anleihen (Rendite):</strong> Das ist der Zins, den die USA für geliehenes Geld zahlen. In den Untertiteln steht oft „US Online Chart“ oder „USline“, gemeint ist dieser Chart. Der Wert 4,969 passt zur 10-jährigen US-Anleihe. Steigt der Zins, lohnt sich sicheres Sparen mehr und riskante Anlagen wie Bitcoin leiden.</li><li><strong>Dollar-Index (DXY):</strong> Wie stark der Dollar gegen andere Währungen ist. Starker Dollar ist meist schlecht für Bitcoin.</li><li><strong>S&amp;P 500:</strong> Der wichtigste US-Aktienindex. Fällt er, fällt Bitcoin oft mit.</li><li><strong>USDT- und USDC-Dominanz:</strong> Wie viel Prozent des gesamten Krypto-Geldes in Dollar-Coins geparkt ist. Steigt die Zahl, flüchten Leute aus Bitcoin in Sicherheit, Bitcoin fällt. Fällt die Zahl, wird Bitcoin gekauft.</li><li><strong>Bitcoin-Dominanz:</strong> Wie viel Prozent des Krypto-Geldes in Bitcoin steckt. Fällt sie, fließt Geld in die anderen Coins.</li></ol>
+<p><strong>Der Kniff (1:23:47):</strong> Er zeichnet seine Longs in den Chart der USDT-Dominanz ein. Dort sieht es aus wie ein Short, weil dieser Chart umgekehrt zu Bitcoin läuft. Trifft die USDT-Dominanz oben auf einen Widerstand, ist das für ihn das Signal, Bitcoin zu kaufen.</p>
+<h3>2. Die Swap-Strategie ausführlich</h3>
+<p><strong>Stelle:</strong> 0:40:49 bis 0:45:02 (er lässt erst 20 Zuschauer „1“ schreiben)</p>
+<p><strong>Was er sagt, Schritt für Schritt:</strong></p>
+<ol><li>Im Bärenmarkt Bitcoin kaufen und liegen lassen.</li><li>Im späteren Anstieg die Bitcoin-Dominanz beobachten. Bricht sie nach unten durch eine wichtige Stütze, beginnt die Zeit der anderen Coins.</li><li>Dann Bitcoin in einen anderen Coin tauschen, in Teilen (er nennt dreimal 0,25 Bitcoin).</li><li>Steigt dieser Coin stärker als Bitcoin, zurücktauschen. Dann hat man mehr Bitcoin.</li><li>Welcher Coin, sei egal. „Die Bitcoin-Dominanz ist der ausschlaggebende Punkt.“</li></ol>
+<p><strong>Seine Versprechen:</strong> Aus 1 Bitcoin würden so 5 bis 8, und zusammen mit dem Kursanstieg ein 24- bis 28-faches. Das ist eine Hoffnung, kein Ergebnis. Sein eigener Tausch aus dem Mai 2026 stand im Dezember bei 1,36 Bitcoin (siehe Datei vom 19.12.).</p>
+<p><strong>Steuer (0:35:25):</strong> Er sagt dazu selbst, jeder Tausch sei ein steuerlicher Vorgang, er sei kein Steuerberater.</p>
+<h3>3. Warum er nicht auf ein Datum wartet</h3>
+<p><strong>Stelle:</strong> 0:26:04 bis 0:29:12</p>
+<p><strong>Was er sagt:</strong> Er rechnet aus früheren Zyklen Tage für Hoch und Tief aus. Die Daten für das Tief (5. und 9. Oktober) waren falsch. Daraus zieht er: Ein Datum ist nur ein Anhaltspunkt. Er kauft und verkauft in Stufen rund um das Datum, nie alles an einem Tag.</p>
+<p><strong>Was das bedeutet:</strong> Auch seine Daten für 2029 und 2030 sind so zu lesen: ungefähre Zeiträume, keine Termine. Er regt sich über einen Paket-Kunden auf, der genau am errechneten Tag kaufen wollte.</p>
+<h3>4. Wann der Bärenmarkt für ihn vorbei ist</h3>
+<p><strong>Stelle:</strong> 1:52:56 bis 1:55:17</p>
+<p><strong>Was er sagt:</strong> Er erklärt es absichtlich nur halb („denk selber“).</p>
+<p><strong>Was er meint:</strong> Im Wochen-Chart gibt es ein letztes Zwischenhoch von der Stelle, an der der Bärenmarkt begann. Erst wenn Bitcoin dieses Hoch nach oben durchbricht, gilt der Bärenmarkt als beendet. Solange das nicht passiert, ist jeder Anstieg nur eine Erholung. Das ist dieselbe „fehlende Bestätigung“ wie im Stream vom 19.12.</p>
+<h3>5. Ziele über dem Rekordhoch</h3>
+<p><strong>Stelle:</strong> 1:42:33 bis 1:44:37</p>
+<p><strong>Was er sagt:</strong> Über einem Rekordhoch gibt es keine alten Widerstände mehr. Er nimmt dann entweder eine Trendlinie durch mindestens drei Punkte oder „Fibonacci“.</p>
+<p><strong>Was das bedeutet:</strong> Fibonacci ist ein Zeichenwerkzeug, das aus einer früheren Kursbewegung feste Prozent-Stufen berechnet und nach oben verlängert. So kommt er auf rund 220.000 $ für Bitcoin. Es ist eine Faustregel, keine Rechnung mit Gewissheit.</p>
+<h3>6. Trefferquote 40 % und trotzdem Gewinn</h3>
+<p><strong>Stelle:</strong> 2:01:38 bis 2:03:44</p>
+<p><strong>Was er sagt:</strong> Er liegt nur in etwa 4 von 10 Fällen richtig. Er handelt aber nur starke Trends und hält den Gewinner bis zum Ziel. Beispiel Solana: 72 % Kursbewegung mal 10er-Hebel wären 720 %.</p>
+<p><strong>Was das bedeutet:</strong> Wenige große Gewinne sollen viele kleine Verluste ausgleichen. Das Rechenbeispiel mit 10er-Hebel widerspricht seinem eigenen Rat, kleine Hebel zu nehmen: Bei 10x ist der Einsatz schon nach etwa 10 % Gegenbewegung weg.</p>
+<h3>7. Erst der Chart, dann die Nachricht</h3>
+<p><strong>Stelle:</strong> 1:26:56 bis 1:31:08</p>
+<p><strong>Was er sagt:</strong> Die Nvidia-Aktie habe im Chart ein Abwärts-Muster gezeigt, bevor die schlechte Nachricht kam. Er habe das gehandelt. Die meisten suchen erst nach dem Absturz die passende Nachricht.</p>
+<p><strong>Was das bedeutet:</strong> Er glaubt, dass große Bewegungen im Chart sichtbar werden, bevor der Grund bekannt ist. Deshalb sagt er „folgt nicht den News“. Das stimmt manchmal, ist aber nicht überprüfbar, weil er die Fälle zeigt, in denen es geklappt hat.</p>
+<h3>8. „Wenn einer verliert, wandert das Geld nur“</h3>
+<p><strong>Stelle:</strong> 0:19:51</p>
+<p><strong>Was er sagt:</strong> Verkauft jemand im Minus oder wird ausgestoppt, bekommt ein anderer die Coins billiger.</p>
+<p><strong>Was das bedeutet:</strong> Bei Hebelgeschäften stimmt das direkt: Der Verlust des einen ist der Gewinn des anderen, abzüglich der Gebühren für die Börse. Sein Satz „Die Börse gewinnt immer“ (1:47:45) gehört dazu.</p>
+<h3>9. Stimmung als Gegen-Signal</h3>
+<p><strong>Stellen:</strong> 0:06:24, 0:55:27, 1:49:50</p>
+<p><strong>Was er sagt:</strong> Sein Programm wertet Hunderte YouTube-Kanäle aus. Sind fast alle negativ, kauft er. Sind fast alle begeistert, wird er vorsichtig.</p>
+<p><strong>Was das bedeutet:</strong> Wenn schon alle verkauft haben, ist kaum noch jemand übrig, der weiter verkaufen kann. Das ist eine alte Börsenregel. Sie sagt aber nichts über den Zeitpunkt: Vier Wochen nach diesem Stream stand Bitcoin rund 14.000 $ tiefer.</p>
+<h3>10. Stop „an der Struktur“</h3>
+<p><strong>Stelle:</strong> 2:05:47 bis 2:08:55</p>
+<p><strong>Was er sagt:</strong> Er setzt den Stop (automatischer Verkauf bei Verlust) nicht bei einer festen Prozentzahl, sondern unter das letzte klare Tief im Chart. Eine Stütze gilt für ihn erst als gebrochen, wenn der Kurs darunter fällt, noch einmal von unten dagegen läuft und dann ein neues Tief macht.</p>
+<p><strong>Hinweis eines Zuschauers, der stimmt:</strong> Bei direkt gekauften Coins („Spot“) gibt es bei vielen Börsen keinen solchen Stop wie bei Hebelgeschäften. Man kann sich dort nicht auf dieselbe Weise absichern.</p>
+</section>
+</main>
+<footer>Private Seite ohne Verbindung zum Streamer oder zu KryptoBOSS.</footer>
+<script>
+(function(){
+  var teile=[].slice.call(document.querySelectorAll('main > section'));
+  var reiter=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  function zeigen(){
+    var ziel=location.hash.slice(1);
+    if(!teile.some(function(s){return s.id===ziel})) ziel=teile[0].id;
+    teile.forEach(function(s){s.hidden=s.id!==ziel});
+    reiter.forEach(function(a){
+      if(a.getAttribute('href')==='#'+ziel){
+        a.setAttribute('aria-current','page');
+        var r=a.parentNode; r.scrollLeft=ziel===teile[0].id?0:a.offsetLeft-r.offsetLeft-(r.clientWidth-a.offsetWidth)/2;
+      } else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',zeigen);
+  zeigen();
+})();
+</script>
+</body>
+</html>

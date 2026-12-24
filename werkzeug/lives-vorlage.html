@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seine Lives erklärt · Bratan-Blick</title>
+<meta name="description" content="Was BitcoinBratan in seinen Livestreams sagt, einfach erklärt. Keine Anlageberatung.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Farben wie auf der Hauptseite. Feste Leiste oben, eine Lesespalte, breite Tabellen rollen im eigenen Kasten. */
+:root{
+  --grund:#edf0f3; --flaeche:#ffffff; --tinte:#15212c; --leise:#566472; --linie:#d3dae1;
+  --akzent:#0d5fae; --kopf:#dfe8f1; --gut:#16803f; --neutral:#8a5a00;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --grund:#0d141b; --flaeche:#16202a; --tinte:#e9eef3; --leise:#9aa8b6; --linie:#2b3846;
+    --akzent:#74b6ff; --kopf:#1f2d3b; --gut:#56c986; --neutral:#e6b84a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--grund);border-bottom:1px solid var(--linie)}
+.reihe{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);text-decoration:none;font-weight:600;font-size:16px}
+nav a[aria-current]{background:var(--akzent);border-color:var(--akzent);color:var(--grund)}
+main,footer{max-width:760px;margin:0 auto;padding:8px 16px 32px}
+section[hidden]{display:none}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:27px;margin:20px 0 10px}
+h2{font-size:22px;margin:30px 0 10px;color:var(--akzent)}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px;display:grid;gap:6px}
+hr{border:0;border-top:1px solid var(--linie);margin:26px 0}
+a{color:var(--akzent);overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.hinweis{font-size:16px;color:var(--leise);border-left:3px solid var(--neutral);padding:2px 0 2px 12px;margin:14px 0 0}
+.tabelle{overflow-x:auto;margin:14px 0;border:1px solid var(--linie);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;min-width:100%;background:var(--flaeche);font-size:16px;line-height:1.4}
+th,td{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:8px 10px;text-align:left;vertical-align:top;min-width:92px}
+tr>:last-child{border-right:0}
+tbody tr:last-child>*{border-bottom:0}
+thead th{background:var(--kopf);white-space:nowrap}
+tbody th{font-weight:600;min-width:120px;max-width:150px;background:var(--flaeche)}
+tr>:first-child{position:sticky;left:0;z-index:1}
+td.m{text-align:center;font-weight:700;min-width:60px}
+td.ja{color:var(--gut)}
+td.halb,td.nein{color:var(--leise)}
+footer{color:var(--leise);font-size:16px}
+</style>
+</head>
+<body>
+<nav aria-label="Ansichten"><div class="reihe"><a href="./">← Charts</a>__REITER__</div></nav>
+<main>
+<p class="hinweis">Hier steht, was der Streamer BitcoinBratan sagt und wie es gemeint ist. Das ist keine Anlageberatung und kein Kauf- oder Verkaufssignal. Die Texte hat eine KI aus den automatischen YouTube-Untertiteln geschrieben. Zahlen und Zitate können falsch sein; maßgeblich ist das jeweilige Video.</p>
+__INHALT__</main>
+<footer>Private Seite ohne Verbindung zum Streamer oder zu KryptoBOSS.</footer>
+<script>
+(function(){
+  var teile=[].slice.call(document.querySelectorAll('main > section'));
+  var reiter=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  function zeigen(){
+    var ziel=location.hash.slice(1);
+    if(!teile.some(function(s){return s.id===ziel})) ziel=teile[0].id;
+    teile.forEach(function(s){s.hidden=s.id!==ziel});
+    reiter.forEach(function(a){
+      if(a.getAttribute('href')==='#'+ziel){
+        a.setAttribute('aria-current','page');
+        var r=a.parentNode; r.scrollLeft=ziel===teile[0].id?0:a.offsetLeft-r.offsetLeft-(r.clientWidth-a.offsetWidth)/2;
+      } else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',zeigen);
+  zeigen();
+})();
+</script>
+</body>
+</html>
