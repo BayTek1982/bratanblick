@@ -59,13 +59,16 @@ def yahoo(symbol):
     r = hole_json(url)["chart"]["result"][0]
     meta = r["meta"]
     off = meta.get("gmtoffset", 0)
-    reihe = {}
-    for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
+    reihe, kerzen = {}, {}
+    q = r["indicators"]["quote"][0]
+    for t, c, o, h, l in zip(r["timestamp"], q["close"], q["open"], q["high"], q["low"]):
         if c is None:
             continue
         d = (datetime.fromtimestamp(t, UTC) + timedelta(seconds=off)).date()
         reihe[d] = float(c)
-    return dict(sorted(reihe.items())), meta.get("regularMarketTime")
+        if None not in (o, h, l):
+            kerzen[d] = (float(o), max(float(h), float(c)), min(float(l), float(c)))
+    return dict(sorted(reihe.items())), meta.get("regularMarketTime"), kerzen
 
 
 def coingecko_cache(name, url):
@@ -208,7 +211,7 @@ CHARTS = {
 }
 
 
-def kachel(kennung, reihe, stand_text, geschaetzt=False):
+def kachel(kennung, reihe, stand_text, geschaetzt=False, kerzen=None):
     c = CHARTS[kennung]
     voll = kalender(reihe)
     tage = sorted(reihe)
@@ -227,9 +230,14 @@ def kachel(kennung, reihe, stand_text, geschaetzt=False):
     urteil = r * c["wirkung"]
     ampel = {1: "gut", -1: "schlecht", 0: "neutral"}[urteil]
     ampel_text = "neutral" if urteil == 0 else f"{ampel} für {c['ziel']}"
-    start = letzter - timedelta(days=TAGE_CHART - 1)
-    punkte = [[t.isoformat(), round(voll[t], 4), round(schnitt(voll, t) or 0, 4) or None]
-              for t in sorted(voll) if t >= start]
+    # ganzer Verlauf, nur echte Tage (ohne aufgefuellte Wochenenden)
+    punkte = []
+    for t in tage:
+        p = [t.isoformat(), round(reihe[t], 4), round(schnitt(voll, t) or 0, 4) or None]
+        if kerzen is not None:
+            o, h, l = kerzen.get(t, (reihe[t],) * 3)
+            p += [round(o, 4), round(h, 4), round(l, 4)]
+        punkte.append(p)
     s = schnitt(voll, letzter)
     return dict(
         id=kennung, titel=c["titel"], unter=c["unter"],
@@ -324,7 +332,7 @@ def main():
     y = {}
     for kennung, symbol in (("us10y", "^TNX"), ("dxy", "DX-Y.NYB"), ("spx", "^GSPC"),
                             ("btc", "BTC-USD"), ("eth", "ETH-USD")):
-        y[kennung], zeit = yahoo(symbol)
+        y[kennung], zeit, y[kennung + "_kerzen"] = yahoo(symbol)
         y[kennung + "_zeit"] = zeit
         print(f"   {symbol}: {len(y[kennung])} Tage bis {max(y[kennung])}")
 
@@ -352,6 +360,8 @@ def main():
         gestern = heute - timedelta(days=1)
         if gestern not in y[k] and heute in y[k]:
             y[k][gestern] = y[k].pop(heute)
+            if heute in y[k + "_kerzen"]:
+                y[k + "_kerzen"][gestern] = y[k + "_kerzen"].pop(heute)
         for t, v in marktwerte(cid, heute, "prices").items():
             if t not in y[k] and t < heute:
                 y[k][t] = v
@@ -382,12 +392,12 @@ def main():
     krypto_stand = "Stand " + glob_zeit.strftime("%d.%m.%Y, %H:%M") + " Uhr"
     k_usdt = kachel("usdt", dom["usdt"], krypto_stand, True)
     k_usdt["neben"] = kachel("usdc", dom["usdc"], krypto_stand, True)
-    k_btc = kachel("btc", y["btc"], boerse("btc"))
-    k_btc["neben"] = kachel("eth", y["eth"], boerse("eth"))
+    k_btc = kachel("btc", y["btc"], boerse("btc"), kerzen=y["btc_kerzen"])
+    k_btc["neben"] = kachel("eth", y["eth"], boerse("eth"), kerzen=y["eth_kerzen"])
     kacheln = [
-        kachel("us10y", y["us10y"], boerse("us10y")),
-        kachel("dxy", y["dxy"], boerse("dxy")),
-        kachel("spx", y["spx"], boerse("spx")),
+        kachel("us10y", y["us10y"], boerse("us10y"), kerzen=y["us10y_kerzen"]),
+        kachel("dxy", y["dxy"], boerse("dxy"), kerzen=y["dxy_kerzen"]),
+        kachel("spx", y["spx"], boerse("spx"), kerzen=y["spx_kerzen"]),
         k_usdt,
         kachel("btcd", dom["btcd"], krypto_stand, True),
         k_btc,

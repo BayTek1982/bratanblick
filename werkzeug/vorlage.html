@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bratan-Blick</title>
-<meta name="claude:search" content="Bratan-Blick ist eine deutsche Handy-Übersicht mit sechs Kacheln: US-Rendite, Dollar-Index, S&P 500, USDT-Dominanz, Bitcoin-Dominanz und Bitcoin. Jede Kachel zeigt Wert, Änderung, einen 90-Tage-Verlauf und eine Ampel nach der Lesart eines Krypto-Streamers. Darunter steht eine Prüfung, ob diese Regeln in der Vergangenheit besser als Zufall waren. Keine Anlageberatung.">
+<meta name="claude:search" content="Bratan-Blick ist eine deutsche Handy-Übersicht mit sechs Kacheln: US-Rendite, Dollar-Index, S&P 500, USDT-Dominanz, Bitcoin-Dominanz und Bitcoin. Jede Kachel zeigt Wert, Änderung, einen beweglichen Chart zum Ablesen der Werte und eine Ampel nach der Lesart eines Krypto-Streamers. Darunter steht eine Prüfung, ob diese Regeln in der Vergangenheit besser als Zufall waren. Keine Anlageberatung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,6 +64,12 @@ p{margin:0}
 .aender{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:17px;font-variant-numeric:tabular-nums}
 .aender b{font-weight:700}
 svg.chart{display:block;width:100%;height:auto}
+.echt.an{height:280px;touch-action:pan-y}
+.ablese{font-size:16px;font-variant-numeric:tabular-nums;min-height:2.9em}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.knoepfe button{font:inherit;font-size:16px;font-weight:600;color:var(--tinte);background:var(--grund);border:1px solid var(--linie);border-radius:999px;padding:6px 14px;cursor:pointer}
+.knoepfe button[aria-pressed="true"]{background:var(--akzent);border-color:var(--akzent);color:var(--flaeche)}
+.knoepfe button:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
 .legende{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:15px;color:var(--leise)}
 .legende i{display:inline-block;width:22px;height:0;border-top:3px solid var(--akzent);vertical-align:middle;margin-right:6px}
 .legende i.d{border-top:2px dashed var(--leise)}
@@ -113,6 +119,7 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
   </section>
 </main>
 
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <script id="daten" type="application/json">__DATEN__</script>
 <script>
 (function(){
@@ -124,7 +131,7 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
   function datum(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.';}
 
   function chart(k){
-    var W=328,H=150,l=4,r=4,o=20,u=24, P=k.punkte;
+    var W=328,H=150,l=4,r=4,o=20,u=24, P=k.punkte.slice(-64);
     var werte=[]; P.forEach(function(p){werte.push(p[1]); if(p[2]!=null) werte.push(p[2]);});
     var mn=Math.min.apply(null,werte), mx=Math.max.apply(null,werte), sp=(mx-mn)||1;
     function x(i){return l+(W-l-r)*i/(P.length-1);}
@@ -136,7 +143,7 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
     });
     var fl=lin+'L'+x(P.length-1).toFixed(1)+' '+(H-u)+'L'+x(0).toFixed(1)+' '+(H-u)+'Z';
     var n=P.length-1, st=Math.max(k.stellen,sp<5?2:0);
-    return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf '+k.titel+' über '+D.tage_chart+' Tage">'
+    return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf '+k.titel+'">'
       +'<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(mx)+'" y2="'+y(mx)+'" stroke="var(--linie)"/>'
       +'<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(mn)+'" y2="'+y(mn)+'" stroke="var(--linie)"/>'
       +'<path d="'+fl+'" fill="var(--akzent)" opacity=".12"/>'
@@ -149,6 +156,79 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
       +'<text x="'+(W-r)+'" y="'+(H-6)+'" font-size="13" fill="var(--leise)" text-anchor="end">'+datum(P[n][0])+'</text>'
       +'</svg>';
   }
+  function chartBlock(k){
+    return '<div class="knoepfe" id="b-'+k.id+'" hidden>'
+      +'<button type="button" data-t="92" aria-pressed="true">3 Monate</button>'
+      +'<button type="button" data-t="366" aria-pressed="false">1 Jahr</button>'
+      +'<button type="button" data-t="0" aria-pressed="false">Alles</button></div>'
+      +'<p class="ablese" id="a-'+k.id+'" hidden></p>'
+      +'<div class="echt" id="c-'+k.id+'">'+chart(k)+'</div>'
+      +'<div class="legende"><span>'+(k.punkte[0].length>3?'Tageskerzen (grün: Tag im Plus, rot: im Minus)':'<i></i>Wert')+'</span><span><i class="d"></i>Durchschnitt '+D.sma+' Tage</span></div>';
+  }
+  var CHARTS=[];
+  function farben(){
+    var s=getComputedStyle(document.documentElement);
+    function v(n){return s.getPropertyValue(n).trim();}
+    return {leise:v('--leise'),linie:v('--linie'),akzent:v('--akzent'),gut:v('--gut'),schlecht:v('--schlecht')};
+  }
+  function faerben(c){
+    var F=farben();
+    c.chart.applyOptions({layout:{background:{type:'solid',color:'transparent'},textColor:F.leise},
+      grid:{vertLines:{color:F.linie},horzLines:{color:F.linie}},
+      rightPriceScale:{borderColor:F.linie},timeScale:{borderColor:F.linie}});
+    if(c.kerzen) c.haupt.applyOptions({upColor:F.gut,downColor:F.schlecht,wickUpColor:F.gut,wickDownColor:F.schlecht});
+    else c.haupt.applyOptions({lineColor:F.akzent,topColor:F.akzent+'44',bottomColor:F.akzent+'05'});
+    c.schnitt.applyOptions({color:F.leise});
+  }
+  function tagText(t){
+    if(typeof t==='string'){var p=t.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+    if(t&&t.year) return ('0'+t.day).slice(-2)+'.'+('0'+t.month).slice(-2)+'.'+t.year;
+    return '';
+  }
+  function echt(k){
+    var box=el('c-'+k.id), ab=el('a-'+k.id), kn=el('b-'+k.id), P=k.punkte, n=P.length-1;
+    if(!window.LightweightCharts||!box) return;
+    var kerzen=P[0].length>3, st=k.stellen;
+    function f(v){return de(v,st)+k.einheit;}
+    box.innerHTML=''; box.classList.add('an'); ab.hidden=false; kn.hidden=false;
+    var chart=LightweightCharts.createChart(box,{autoSize:true,
+      layout:{fontFamily:'Figtree, system-ui, sans-serif',fontSize:13},
+      handleScroll:{vertTouchDrag:false,mouseWheel:false},handleScale:{mouseWheel:false},
+      timeScale:{rightOffset:2,fixLeftEdge:true,fixRightEdge:false},
+      localization:{locale:'de-DE',dateFormat:'dd.MM.yyyy',priceFormatter:function(v){return de(v,st);}}});
+    var haupt=kerzen?chart.addCandlestickSeries({borderVisible:false,priceLineVisible:false})
+                    :chart.addAreaSeries({lineWidth:2,priceLineVisible:false});
+    var schnitt=chart.addLineSeries({lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+    haupt.setData(P.map(function(p){return kerzen?{time:p[0],open:p[3],high:p[4],low:p[5],close:p[1]}:{time:p[0],value:p[1]};}));
+    schnitt.setData(P.filter(function(p){return p[2]!=null;}).map(function(p){return {time:p[0],value:p[2]};}));
+    var c={chart:chart,haupt:haupt,schnitt:schnitt,kerzen:kerzen}; CHARTS.push(c); faerben(c);
+    function zeige(t,h,s){
+      var txt='<b>'+tagText(t)+':</b> '+f(kerzen?h.close:h.value);
+      if(kerzen) txt+=' · Hoch '+f(h.high)+' · Tief '+f(h.low);
+      if(s) txt+=' · Durchschnitt '+f(s.value);
+      ab.innerHTML=txt;
+    }
+    function letzter(){
+      var p=P[n]; zeige(p[0],kerzen?{close:p[1],high:p[4],low:p[5]}:{value:p[1]},p[2]!=null?{value:p[2]}:null);
+    }
+    letzter();
+    chart.subscribeCrosshairMove(function(m){
+      var h=m.time&&m.seriesData?m.seriesData.get(haupt):null;
+      if(h) zeige(m.time,h,m.seriesData.get(schnitt)); else letzter();
+    });
+    function bereich(tage){
+      if(!tage){chart.timeScale().fitContent();return;}
+      var bis=new Date(P[n][0]), von=new Date(bis.getTime()-tage*864e5).toISOString().slice(0,10);
+      if(von<P[0][0]) von=P[0][0];
+      chart.timeScale().setVisibleRange({from:von,to:P[n][0]});
+    }
+    bereich(92);
+    kn.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      kn.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      bereich(+b.dataset.t);
+    });
+  }
   function aender(k){
     return '<div class="aender"><span>zu gestern <b>'+pfeil(k.d1r)+' '+k.d1+'</b></span>'
          + '<span>zur Vorwoche <b>'+pfeil(k.d7r)+' '+k.d7+'</b></span></div>';
@@ -158,18 +238,18 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
       +'<div class="zeile1"><span class="nr">'+k.nr+'</span><div><h3>'+k.titel+'</h3><p class="leise">'+k.unter+'</p></div></div>'
       +'<span class="ampel bg-'+k.ampel+'">'+ZEICHEN[k.ampel]+' '+k.ampel_text+'</span>'
       +'<div class="wert">'+k.wert+'</div>'+aender(k)
-      +chart(k)
-      +'<div class="legende"><span><i></i>Wert</span><span><i class="d"></i>Durchschnitt '+D.sma+' Tage</span></div>'
+      +chartBlock(k)
       +'<p class="satz">'+k.satz+'</p>'
       +'<p class="leise">Wert liegt '+k.ueber+' dem Durchschnitt ('+k.schnitt+'). '+k.stand+(k.geschaetzt?'. Verlauf geschätzt, heutiger Wert echt.':'.')+'</p>';
     if(k.neben){var n=k.neben;
-      h+='<div class="neben"><h3>'+n.titel+'</h3><div class="wert">'+n.wert+'</div>'+aender(n)
+      h+='<div class="neben"><h3>'+n.titel+'</h3><div class="wert">'+n.wert+'</div>'+aender(n)+chartBlock(n)
         +'<p><b class="'+n.ampel+'">'+ZEICHEN[n.ampel]+' '+n.trend+'</b> · '+n.satz+'</p></div>';
     }
     return h+'</section>';
   }
 
-  el('stand').textContent='Daten abgerufen am '+D.stand+'. Die Seite zeigt diesen Stand, sie lädt nicht selbst nach.';
+  el('stand').textContent='Daten abgerufen am '+D.stand+'. Die Seite zeigt diesen Stand, sie lädt nicht selbst nach.'
+    +(window.LightweightCharts?' Charts: mit Maus oder Finger darüberfahren zeigt die Werte, seitlich ziehen verschiebt, mit zwei Fingern vergrößern.':'');
   var S=D.summe;
   el('summe').innerHTML='<div class="gross">'+S.rot+' von 6 Ampeln '+(S.rot===1?'steht':'stehen')+' auf Rot</div>'
     +'<p>'+S.gruen+' grün, '+S.gelb+' gelb, '+S.rot+' rot. Rot heißt: nach seiner Regel schlecht für Bitcoin (bei Chart 5: schlecht für die anderen Coins).</p>'
@@ -179,6 +259,10 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
   el('kacheln').innerHTML=D.kacheln.map(kachel).join('');
 
   var alle=[]; D.kacheln.forEach(function(k){alle.push(k); if(k.neben) alle.push(k.neben);});
+  alle.forEach(echt);
+  function neuFaerben(){CHARTS.forEach(faerben);}
+  if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change',neuFaerben);
+  new MutationObserver(neuFaerben).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   el('regeln').innerHTML=
      '<li><b>Steigt:</b> Der Wert ist in 7 Tagen um mehr als die Schwelle gestiegen und liegt über seinem Durchschnitt der letzten '+D.sma+' Tage.</li>'
     +'<li><b>Fällt:</b> Der Wert ist in 7 Tagen um mehr als die Schwelle gefallen und liegt unter diesem Durchschnitt.</li>'
