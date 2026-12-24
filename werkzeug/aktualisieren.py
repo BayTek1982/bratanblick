@@ -335,7 +335,17 @@ def gleicher_tag(dom, kurs):
 
 
 # ---------------------------------------------------------------- Hauptteil
+def schreibe_seite(daten):
+    vorlage = (ORDNER / "werkzeug" / "vorlage.html").read_text(encoding="utf-8")
+    eingebettet = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    (ORDNER / "index.html").write_text(vorlage.replace("__DATEN__", eingebettet), encoding="utf-8")
+
+
 def main():
+    if "--nur-seite" in sys.argv:      # Seite aus den zuletzt geholten Daten neu bauen
+        schreibe_seite(json.loads((ORDNER / "daten" / "daten.json").read_text(encoding="utf-8")))
+        print("Seite aus daten/daten.json neu gebaut (keine neuen Werte geholt).")
+        return
     jetzt = datetime.now().astimezone()
     heute = datetime.now(UTC).date()
     print("1/4 Yahoo Finance: Rendite, Dollar-Index, S&P 500, Bitcoin, Ethereum")
@@ -444,9 +454,7 @@ def main():
 
     (ORDNER / "daten" / "daten.json").write_text(
         json.dumps(daten, ensure_ascii=False, indent=1), encoding="utf-8")
-    vorlage = (ORDNER / "werkzeug" / "vorlage.html").read_text(encoding="utf-8")
-    eingebettet = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    (ORDNER / "index.html").write_text(vorlage.replace("__DATEN__", eingebettet), encoding="utf-8")
+    schreibe_seite(daten)
     print(f"Fertig: {rot} rot, {gelb} gelb, {gruen} grün. Seite: {ORDNER / 'index.html'}")
 
 

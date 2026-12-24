@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bratan-Blick</title>
 <meta name="claude:search" content="Bratan-Blick ist eine deutsche Handy-Übersicht mit sechs Kacheln: US-Rendite, Dollar-Index, S&P 500, USDT-Dominanz, Bitcoin-Dominanz und Bitcoin. Jede Kachel zeigt Wert, Änderung, einen beweglichen Chart zum Ablesen der Werte und eine Ampel nach der Lesart eines Krypto-Streamers. Darunter steht eine Prüfung, ob diese Regeln in der Vergangenheit besser als Zufall waren. Keine Anlageberatung.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d141b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -323,6 +327,11 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
   zeichne();
   live();
   document.addEventListener('visibilitychange',function(){if(!document.hidden) live();});
+  // Als App installierbar (nur auf der eigenen Webseite, nicht im Artefakt).
+  try{
+    if('serviceWorker' in navigator && /(^|\.)kompassapps\.de$|^localhost$/.test(location.hostname))
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+  }catch(e){}
   function neuFaerben(){CHARTS.forEach(faerben);}
   if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change',neuFaerben);
   new MutationObserver(neuFaerben).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
