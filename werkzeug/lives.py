@@ -29,11 +29,9 @@ ERSETZEN = [
     ("Die Stelle bei 2:38 (dein Sprung im Video)", "Die Stelle bei 2:38"),
     ("Das beantwortet deine Frage, ob er immer dasselbe prüft: Ja, und zwar mit Absicht.",
      "Er prüft also immer dasselbe, und zwar mit Absicht."),
-    # Zahlen im Fließtext an die Tabelle in Abschnitt 4 der Übersicht angepasst
-    ("In fünf Lives sagt er „ich bewerbe keine Börse“, wirbt aber in allen acht für Kraken",
-     "In sieben Lives sagt er „ich bewerbe keine Börse“, wirbt aber in allen zehn für Kraken"),
+    ("Für dich heißt das: ", "Das heißt: "),
 ]
-VERBOTEN = re.compile(r"krankenh|erpress|gehackt|josef|hilfs-agent|\bdeine?[rmns]?\b|tekin|bayazit|[A-Z]:\\", re.I)
+VERBOTEN = re.compile(r"krankenh|erpress|gehackt|josef|hilfs-agent|für dich|\bdeine?[rmns]?\b|tekin|bayazit|[A-Z]:\\", re.I)
 
 lives = sorted((p for p in LIVES.glob("*-erklaert.md") if seite.kennung(p.name)), reverse=True)
 ansichten = [("uebersicht", "Übersicht", LIVES / "Uebersicht.md")]
@@ -44,6 +42,21 @@ for alt, neu in ERSETZEN:
     if not any(alt in t for t in texte.values()):
         print("Hinweis: Ersetzung nicht mehr gebraucht:", alt.strip()[:60])
     texte = {k: t.replace(alt, neu) for k, t in texte.items()}
+
+# Der Kraken-Satz in der Übersicht zählt nicht mit; hier nach der Tabelle in Abschnitt 4 zählen.
+def anzahl(zeile):
+    treffer = [z for z in texte["uebersicht"].splitlines() if z.startswith("| " + zeile + " |")]
+    return sum(c == "✔" for c in seite.zellen(treffer[0]))
+
+
+texte["uebersicht"], n = re.subn(
+    r"In \w+ Lives sagt er „ich bewerbe keine Börse“, wirbt aber in allen \w+ für Kraken",
+    "In %d Lives sagt er „ich bewerbe keine Börse“, wirbt aber in %d von %d für Kraken"
+    % (anzahl("„Ich bewerbe keine Börse“"), anzahl("Werbung Kraken"), sum("wolf" not in p.name for p in lives)),
+    texte["uebersicht"])
+if not n:
+    print("Hinweis: Kraken-Satz nicht gefunden, bitte Zahlen von Hand prüfen.")
+
 funde = [(k, z) for k, t in texte.items() for z in t.splitlines() if VERBOTEN.search(z)]
 if funde:
     for k, z in funde:
